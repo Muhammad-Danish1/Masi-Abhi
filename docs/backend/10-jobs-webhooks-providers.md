@@ -4,25 +4,27 @@
 
 Every job is idempotent (safe to run twice) and works in bounded batches.
 
-| Job                     | Schedule (PKT) | What it does                                                                                         |
-| ----------------------- | -------------- | ---------------------------------------------------------------------------------------------------- |
-| `outbox.deliver`        | every minute   | Deliver pending push/SMS/WhatsApp/voice/email/realtime with backoff                                  |
-| `offers.expire`         | every minute   | Expire job offers, send the next batch, mark bookings unfulfilled                                    |
-| `payments.expire`       | every minute   | Expire 2-minute wallet-app approvals; release reserved promos                                        |
-| `attendance.watch`      | every 5 min    | Late (> 15 min) alerts, no-show (> 30 min) → absent + substitute offer                               |
-| `sla.watch`             | every 15 min   | Shortlist 24 h, replacement 48 h, police indraj 3 days, verification 48 h → alerts / needs-attention |
-| `bookings.reminders`    | every 15 min   | Trial/booking reminders (evening before, 1 h before)                                                 |
-| `day.open`              | 00:05          | Create today's attendance days and bench shifts                                                      |
-| `day.close`             | 23:30          | Standby pay for completed bench shifts; auto-offline workers (21:00 setting)                         |
-| `placements.milestones` | 06:00          | Qist 2 due (day 30), follow-up calls due (30/60/90, welfare), guarantee ended                        |
-| `salary.cycle`          | 06:00          | Freeze last month's statements (on the 1st), reminders (due −1, due, overdue)                        |
-| `bonuses.attendance`    | 1st, 07:00     | Attendance bonus for last month                                                                      |
-| `subscriptions.renew`   | 06:30          | Charge renewals, past_due → expired after 3 days, reset substitute days                              |
-| `advances.recover`      | 07:00          | Recover due advance qist from wallets; shortfall at month end → dues                                 |
-| `referrals.qualify`     | 07:30          | Saheli 30-day rule, pending customer referrals                                                       |
-| `fraud.scan`            | 03:00          | Run detection rules, open flags                                                                      |
-| `reports.send`          | hourly         | Send due report schedules                                                                            |
-| `cleanup`               | 04:00          | Prune location pings (30 d), expired OTPs/idempotency keys, stale uploads                            |
+| Job                     | Schedule (PKT) | What it does                                                                         |
+| ----------------------- | -------------- | ------------------------------------------------------------------------------------ |
+| `outbox.deliver`        | every minute   | Deliver pending push/SMS/WhatsApp/voice/email/realtime with backoff                  |
+| `bookings.dispatch`     | every minute   | Expire job offers, send the next batch, mark bookings unfulfilled                    |
+| `payments.expire`       | every minute   | Expire 2-minute wallet-app approvals; release reserved promos                        |
+| `attendance.watch`      | every 5 min    | Late (> 15 min) alerts, no-show (> 30 min) → absent + substitute offer               |
+| `hiring.sla`            | every 15 min   | Shortlist promise: warn the hiring manager 4 h before, flag breaches on the board    |
+| `sla.watch`             | every 15 min   | Replacement 48 h, police indraj 3 days, verification 48 h → alerts / needs-attention |
+| `bookings.reminders`    | every 15 min   | Trial/booking reminders (evening before, 1 h before)                                 |
+| `day.open`              | 00:05          | Create today's attendance days and bench shifts                                      |
+| `day.close`             | 23:30          | Standby pay for completed bench shifts; auto-offline workers (21:00 setting)         |
+| `hiring.daily`          | 06:00          | Qist 2 due (day 30), calls not made in 7 days → missed, invites expire               |
+| `placements.milestones` | 06:00          | Guarantee ended, placement anniversaries                                             |
+| `salary.cycle`          | 06:00          | Freeze last month's statements (on the 1st), reminders (due −1, due, overdue)        |
+| `bonuses.attendance`    | 1st, 07:00     | Attendance bonus for last month                                                      |
+| `subscriptions.renew`   | 06:30          | Charge renewals, past_due → expired after 3 days, reset substitute days              |
+| `advances.recover`      | 07:00          | Recover due advance qist from wallets; shortfall at month end → dues                 |
+| `referrals.qualify`     | 07:30          | Saheli 30-day rule, pending customer referrals                                       |
+| `fraud.scan`            | 03:00          | Run detection rules, open flags                                                      |
+| `reports.send`          | hourly         | Send due report schedules                                                            |
+| `cleanup`               | 04:00          | Prune location pings (30 d), expired OTPs/idempotency keys, stale uploads            |
 
 ## Webhooks (`/api/webhooks/*`)
 

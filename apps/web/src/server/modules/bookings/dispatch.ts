@@ -4,6 +4,7 @@ import {
   distanceMeters,
   etaMinutes,
   formatRs,
+  formatTime,
   isoWeekday,
   SENSITIVE_TASKS,
   toLocalDate,
@@ -21,6 +22,7 @@ import { enqueue } from '../../platform/outbox';
 import { topic } from '../../platform/realtime';
 import { firstRow } from '../../platform/rows';
 import { inTransaction } from '../../platform/tx';
+import { kindHandler, type WorkerLostReason } from './kinds';
 import {
   activeAssignments,
   bookingEnd,
@@ -114,6 +116,11 @@ export async function findCandidates(
   const clashFrom = addMinutes(start, -CLASH_BUFFER_MINUTES).toISOString();
   const clashTo = addMinutes(end, CLASH_BUFFER_MINUTES).toISOString();
   const workType = booking.kind === 'one_time' ? 'one_time' : null;
+  // Her monthly homes, with the same travel buffer either side.
+  const busyFrom = formatTime(Math.max(0, startMinute - CLASH_BUFFER_MINUTES));
+  const busyTo = formatTime(
+    Math.min(24 * 60 - 1, startMinute + booking.durationMinutes + CLASH_BUFFER_MINUTES),
+  );
 
   const rows = await executor.execute<{
     worker_id: string;
@@ -163,6 +170,12 @@ export async function findCandidates(
           and b2.scheduled_start < ${clashTo}::timestamptz
           and b2.scheduled_start + make_interval(mins => b2.duration_minutes + b2.extension_minutes)
               > ${clashFrom}::timestamptz)
+      and not exists (
+        select 1 from placements p
+        where p.worker_id = wp.user_id and p.status = 'active'
+          and ${isoWeekday(date)}::smallint = any(p.weekdays)
+          and (p.work_type = 'live_in'
+               or (p.start_time < ${busyTo}::time and p.end_time > ${busyFrom}::time)))
       and not exists (select 1 from user_blocks ub
                       where (ub.blocker_id = ${booking.customerId} and ub.blocked_id = wp.user_id)
                          or (ub.blocker_id = wp.user_id and ub.blocked_id = ${booking.customerId}))
@@ -210,7 +223,7 @@ export async function sendOffers(
   ctx: AppContext,
   booking: BookingRow,
   candidates: readonly Pick<Candidate, 'workerId' | 'distanceM'>[],
-  options: { sentBy?: string | null; batch?: number } = {},
+  options: { sentBy?: string | null; batch?: number; expiresAt?: Date } = {},
 ): Promise<number> {
   if (candidates.length === 0) return 0;
   const { dispatch } = await ctx.settings.get();
@@ -221,7 +234,7 @@ export async function sendOffers(
   const filled = (await activeAssignments(tx, booking.id)).length;
   const pay = slotPay(booking, filled);
   const batch = options.batch ?? booking.dispatchBatch;
-  const expiresAt = new Date(ctx.clock.now().getTime() + ttl * 1000);
+  const expiresAt = options.expiresAt ?? new Date(ctx.clock.now().getTime() + ttl * 1000);
 
   const inserted = await tx
     .insert(jo)
@@ -254,17 +267,27 @@ export async function sendOffers(
   const service = await serviceById(tx, booking.serviceId);
   const area = await areaName(tx, booking.areaId);
   for (const offer of inserted) {
-    await notify(tx, {
-      userId: offer.workerId,
-      type: 'booking.job_offer',
-      params: {
-        service: service.name['ur-Latn'],
-        area,
-        when: booking.mode === 'instant' ? 'Abhi' : whenText(booking.scheduledStart),
-        pay: formatRs(offer.payPaisa),
-      },
-      data: { screen: 'job_request', offerId: offer.id, bookingId: booking.id },
-    });
+    if (booking.kind === 'trial') {
+      // w-monthly-offer: the household chose her from the shortlist.
+      await notify(tx, {
+        userId: offer.workerId,
+        type: 'hiring.trial_offer',
+        params: { when: whenText(booking.scheduledStart), pay: formatRs(offer.payPaisa) },
+        data: { screen: 'monthly_offer', offerId: offer.id, bookingId: booking.id },
+      });
+    } else {
+      await notify(tx, {
+        userId: offer.workerId,
+        type: 'booking.job_offer',
+        params: {
+          service: service.name['ur-Latn'],
+          area,
+          when: booking.mode === 'instant' ? 'Abhi' : whenText(booking.scheduledStart),
+          pay: formatRs(offer.payPaisa),
+        },
+        data: { screen: 'job_request', offerId: offer.id, bookingId: booking.id },
+      });
+    }
     await enqueue(tx, {
       channel: 'realtime',
       topic: topic.user(offer.workerId),
@@ -324,8 +347,33 @@ export async function startSearch(tx: Transaction, ctx: AppContext, booking: Boo
     searchingSince: booking.searchingSince ?? ctx.clock.now(),
   });
   await recordEvent(tx, ctx, searching, 'searching');
-  await dispatchNext(tx, ctx, searching);
+  const handler = kindHandler(searching.kind);
+  if (handler) await handler.searchStarted(tx, ctx, searching);
+  else await dispatchNext(tx, ctx, searching);
   return searching;
+}
+
+/**
+ * A masi dropped out (cancelled, or never came): the booking looks again —
+ * one-time bookings through auto-dispatch, trials and substitutes through
+ * the module that owns them.
+ */
+export async function reopenAfterDropOut(
+  tx: Transaction,
+  ctx: AppContext,
+  booking: BookingRow,
+  reason: Extract<WorkerLostReason, 'cancelled' | 'no_show'>,
+): Promise<BookingRow> {
+  const handler = kindHandler(booking.kind);
+  const remaining = await activeAssignments(tx, booking.id);
+  const next = await setBooking(tx, booking, {
+    status: remaining.some((r) => r.status === 'working') ? 'in_progress' : 'searching',
+    autoDispatch: handler ? booking.autoDispatch : true,
+    searchingSince: ctx.clock.now(),
+  });
+  if (handler) await handler.workerLost(tx, ctx, next, reason);
+  else if (next.status === 'searching') await dispatchNext(tx, ctx, next);
+  return next;
 }
 
 /** Withdraws every waiting offer (slots filled, booking cancelled). */
@@ -476,7 +524,9 @@ export async function declineOffer(
     await tx.select().from(bk).where(eq(bk.id, offer.bookingId)).for('update'),
   );
   await recordEvent(tx, ctx, booking, 'declined', { actorId: workerId, data: { reason } });
-  await dispatchNext(tx, ctx, booking);
+  const handler = kindHandler(booking.kind);
+  if (handler) await handler.workerLost(tx, ctx, booking, 'declined');
+  else await dispatchNext(tx, ctx, booking);
 }
 
 /** Expires lapsed offers and moves each affected booking to its next batch. */
@@ -490,7 +540,13 @@ export async function expireOffers(ctx: AppContext): Promise<{ expired: number; 
   for (const bookingId of new Set(expired.map((o) => o.bookingId))) {
     offered += await inTransaction(ctx, async (tx) => {
       const [booking] = await tx.select().from(bk).where(eq(bk.id, bookingId)).for('update');
-      return booking ? dispatchNext(tx, ctx, booking) : 0;
+      if (!booking || booking.status !== 'searching') return 0;
+      const handler = kindHandler(booking.kind);
+      if (!handler) return dispatchNext(tx, ctx, booking);
+      if ((await pendingOfferCount(tx, booking.id)) === 0) {
+        await handler.workerLost(tx, ctx, booking, 'expired');
+      }
+      return 0;
     });
   }
   return { expired: expired.length, offered };

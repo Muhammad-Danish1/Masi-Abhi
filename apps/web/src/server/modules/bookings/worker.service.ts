@@ -19,7 +19,8 @@ import { notify } from '../../platform/notifications/notify';
 import { inTransaction } from '../../platform/tx';
 import { assertOwnUpload } from '../../platform/uploads';
 import { account, balanceOf } from '../money/ledger';
-import { acceptOffer, declineOffer, dispatchNext } from './dispatch';
+import { acceptOffer, declineOffer, reopenAfterDropOut } from './dispatch';
+import { kindHandler } from './kinds';
 import { completeIfDone, settleCashIfReady } from './lifecycle';
 import {
   activeAssignments,
@@ -457,23 +458,19 @@ export async function cancelJob(
       .update(schema.workerProfiles)
       .set({ reliabilityStrikes: sql`${schema.workerProfiles.reliabilityStrikes} + 1` })
       .where(eq(schema.workerProfiles.userId, principal.userId));
-    const remaining = await activeAssignments(tx, booking.id);
-    const next = await setBooking(tx, booking, {
-      status: remaining.some((r) => r.status === 'working') ? 'in_progress' : 'searching',
-      autoDispatch: true,
-      searchingSince: ctx.clock.now(),
-    });
-    await recordEvent(tx, ctx, next, 'worker_cancelled', {
+    await recordEvent(tx, ctx, booking, 'worker_cancelled', {
       actorId: principal.userId,
       data: { reason: input.reason },
     });
-    await notify(tx, {
-      userId: booking.customerId,
-      type: 'booking.worker_cancelled',
-      params: { name: await myName(tx, principal.userId) },
-      data: { screen: 'booking', bookingId: booking.id },
-    });
-    if (next.status === 'searching') await dispatchNext(tx, ctx, next);
+    if (!kindHandler(booking.kind)) {
+      await notify(tx, {
+        userId: booking.customerId,
+        type: 'booking.worker_cancelled',
+        params: { name: await myName(tx, principal.userId) },
+        data: { screen: 'booking', bookingId: booking.id },
+      });
+    }
+    await reopenAfterDropOut(tx, ctx, booking, 'cancelled');
   });
   return { ok: true as const };
 }

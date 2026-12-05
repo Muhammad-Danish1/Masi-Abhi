@@ -73,7 +73,12 @@ export interface PricedBooking {
   receivablePaisa: number;
 }
 
-async function loadAddress(executor: Executor, customerId: string, addressId: string) {
+/** The customer's own saved address, in a live area. */
+export async function loadServedAddress(
+  executor: Executor,
+  customerId: string,
+  addressId: string,
+) {
   const a = schema.addresses;
   const [row] = await executor
     .select()
@@ -186,7 +191,7 @@ export async function priceRequest(
   options: { bookingId?: string } = {},
 ): Promise<PricedBooking> {
   const settings = await ctx.settings.get();
-  const { address, area } = await loadAddress(executor, customerId, request.addressId);
+  const { address, area } = await loadServedAddress(executor, customerId, request.addressId);
   const service = await loadService(executor, request.serviceId);
   const packages = await loadPackages(executor, service.id, [
     ...(request.packageId ? [request.packageId] : []),

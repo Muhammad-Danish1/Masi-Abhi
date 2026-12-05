@@ -81,9 +81,69 @@ invited ──masi accepts──► verifying (Center, needs L1) ──► agree
 | `GET /v1/admin/placements/:id`                                               | `placements.view`   | a-placement-detail                   |
 | `POST /v1/admin/placements`                                                  | `placements.manage` | a-crm "Hiring request banayein"      |
 | `PATCH /v1/admin/placements/:id`                                             | `placements.manage` | edit requirement, assign HM          |
+| `DELETE /v1/admin/placements/:id`                                            | `placements.manage` | cancel while hiring (trial refunded) |
 | `GET /v1/admin/placements/:id/suggestions`                                   | `placements.manage` | ranked candidates                    |
 | `POST /v1/admin/placements/:id/candidates` · `PATCH .../:candidateId`        | `placements.manage` | add, consent result                  |
 | `POST /v1/admin/placements/:id/shortlist/send`                               | `placements.manage` | "Shortlist bhejein"                  |
 | `POST /v1/admin/placements/:id/delay`                                        | `placements.manage` | c-no-matches message                 |
 | `PATCH /v1/admin/police-registrations/:id`                                   | `placements.manage` | indraj filed/registered              |
 | `GET /v1/admin/follow-ups` · `POST /v1/admin/follow-ups/:id/complete`        | `placements.manage` | 30/60/90 calls                       |
+
+## Implementation notes
+
+Code: `apps/web/src/server/modules/hiring/`, tests in `hiring.test.ts` (17 end-to-end
+cases through the typed client). Salary, matching weights, trial dates and fee
+splits are pure functions in `packages/core/src/hiring.ts`.
+
+- **Salary** (`salary.ts`): the base comes from the fair hourly rate × hours ×
+  working days; every monthly service whose tasks were chosen adds its add-on for
+  the work type (khana +Rs 3,000 part-time, set per service in a-services). The
+  salary and its breakdown are frozen on the placement. Part-time over 8 h is
+  refused (`hiring.too_long`). Monthly hires need level 2 (level 3 for live-in or
+  sensitive tasks), via `hiringLevel`.
+- **Request** (`requests.ts`): the least-loaded active hiring manager covering the
+  area is assigned. Changing the work, days or times re-prices and restarts the
+  search (candidates not yet shown are dropped; they agreed to the old terms); the
+  start date, preferences and notes just update. "Nayi shortlist" marks the
+  masiyan shown and not tried as `passed` and restarts the 24 h promise.
+- **Matching** (`matching.ts`): one SQL query applies eligibility (approved, level,
+  ≥ 1 task, work type, area or radius, not blocked, preferences, and free: no
+  active or pending placement and no "mere ghar" home overlapping ±30 min, live-in
+  taking the whole day); scoring is in JS (skills 35 · distance 25 · rating 20 ·
+  timing 20). "Trained only" is stored but not enforced until ⑨ adds courses.
+- **Shortlist**: only candidates who agreed can be sent, ranked in the order sent;
+  the customer is notified. A delay extends the promise by `shortlistDelayHours`
+  and shows the hiring manager's message and suggestions (c-no-matches).
+- **Trials** (`trials.ts`): a trial is a booking of kind `trial` with
+  `requestedWorkerId`. The booking engine calls the kind handler
+  (`bookings/kinds.ts`, resolved lazily to keep the import cycle safe): the offer
+  goes only to her, with hours to answer (until min(now + 12 h, start − 2 h)); if
+  she declines, lets it expire, cancels or doesn't show, the trial is cancelled
+  without a fee and refunded, her candidacy becomes `unavailable` and the request
+  returns to `shortlist_sent`. Completion asks "hire karein?". The customer CNIC is
+  required before the first trial (`policy.customerCnicForMonthly`); it is stored
+  encrypted and `pending` until staff verify it (⑦). Trial ratings belong to the
+  booking; the placement itself is rated when it ends (④).
+- **Agreement** (`agreements.ts`): rendered in English and Urdu through the
+  documents provider; a new version voids the previous one and recreates the unpaid
+  fees. Each side signs with a 6-digit SMS code (`platform/otp.ts`: 10 min, 60 s
+  resend limit, 5 wrong tries lock it). Qist 1 (or the bring-own fee) is due at
+  signing; "Sign & pay" signs then starts a `placement_fee` payment, and a failed
+  payment keeps the signature so the retry only pays. The placement starts
+  (`activation.ts`) when both have signed and nothing is due at signing.
+- **Start**: start date = the agreed date, or the next working day if that passed;
+  guarantee window from settings; police indraj due in 3 days; 30/60/90-day calls
+  for both sides (and monthly welfare calls for live-in); qist 2 dated start + 30;
+  her other candidacies at clashing times are released; a baji invite bonus is paid
+  to the masi's wallet once (`invite:{id}:bonus`).
+- **Invites** (`invites.ts`): 8-character codes, valid 7 days, sent by WhatsApp.
+  The invitee's phone must match the signed-in user. Bring-own goes to
+  `verifying` until she is verified (the workers module advances it), otherwise
+  straight to the agreement. Baji invites create a bring-own placement for the
+  household when they accept with an address.
+- **Jobs**: `hiring.sla` (every 15 min) warns the hiring manager 4 h before the
+  promise and flags breaches for the board; `hiring.daily` makes qist 2 due (and
+  notifies), marks calls not made within 7 days as missed, and expires invites (a
+  bring-own request whose masi never joined is cancelled).
+- **Not yet**: promos on placement fees; customer CNIC verification (⑦);
+  replacement placements carry no fee schedule (④ handles moving qist 2).

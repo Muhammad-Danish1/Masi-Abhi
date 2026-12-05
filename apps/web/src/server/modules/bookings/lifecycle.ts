@@ -26,7 +26,8 @@ import type { PaymentRow } from '../money/purposes';
 import { markPromoUsed, releasePromo, reservePromo } from '../money/promos.service';
 import { rewardReferral } from '../money/referrals.service';
 import { closeUnpaid } from './close';
-import { dispatchNext, expireOffers, startSearch, withdrawOffers } from './dispatch';
+import { expireOffers, reopenAfterDropOut, startSearch, withdrawOffers } from './dispatch';
+import { kindHandler } from './kinds';
 import { priceRequest, type ItemDraft, type PricedBooking, type TaskDraft } from './pricing';
 import {
   activeAssignments,
@@ -59,6 +60,8 @@ export interface BookingDraft {
   createdBy?: string | null;
   address: { id: string | null; text: string; lat: number; lng: number; areaId: string | null };
   placementId?: string | null;
+  /** Trial: offered to this masi only, never auto-dispatched. */
+  requestedWorkerId?: string | null;
   serviceId: string;
   packageId?: string | null;
   workers: number;
@@ -101,6 +104,8 @@ export async function insertBooking(
         lng: draft.address.lng,
         areaId: draft.address.areaId,
         placementId: draft.placementId ?? null,
+        requestedWorkerId: draft.requestedWorkerId ?? null,
+        autoDispatch: !draft.requestedWorkerId,
         serviceId: draft.serviceId,
         packageId: draft.packageId ?? null,
         workersRequired: draft.workers,
@@ -236,6 +241,11 @@ export async function placeBooking(
   }
 }
 
+/** A booking nobody pays for (a replacement's trial, a plan substitute): straight to the search. */
+export async function startSearchFree(tx: Transaction, ctx: AppContext, booking: BookingRow) {
+  return startSearch(tx, ctx, await setBooking(tx, booking, { paymentStatus: 'free' }));
+}
+
 // ─── Completion ──────────────────────────────────────────────────────────────
 
 async function onPaidCompletion(tx: Transaction, ctx: AppContext, booking: BookingRow) {
@@ -299,10 +309,16 @@ export async function completeIfDone(tx: Transaction, ctx: AppContext, booking: 
     data: { screen: 'rate', bookingId: booking.id },
   });
 
-  if (completed.paymentMethod === 'cash') return settleCashIfReady(tx, ctx, completed);
-  await settleDigital(tx, ctx, completed, team);
-  await onPaidCompletion(tx, ctx, completed);
-  return completed;
+  const handler = kindHandler(completed.kind);
+  let settled = completed;
+  if (completed.paymentMethod === 'cash') {
+    settled = await settleCashIfReady(tx, ctx, completed);
+  } else {
+    await settleDigital(tx, ctx, completed, team);
+    await onPaidCompletion(tx, ctx, completed);
+  }
+  if (handler) await handler.completed(tx, ctx, settled);
+  return settled;
 }
 
 // ─── Cancellation ────────────────────────────────────────────────────────────
@@ -378,6 +394,7 @@ export async function cancelBookingTx(
       data: { screen: 'jobs', bookingId: booking.id },
     });
   }
+  await kindHandler(cancelled.kind)?.closed(tx, ctx, cancelled);
   return cancelled;
 }
 
@@ -393,6 +410,7 @@ export async function markUnfulfilled(tx: Transaction, ctx: AppContext, booking:
     paymentStatus: booking.paymentStatus === 'paid' ? 'refunded' : booking.paymentStatus,
   });
   await recordEvent(tx, ctx, closed, 'unfulfilled');
+  await kindHandler(closed.kind)?.closed(tx, ctx, closed);
   await notify(tx, {
     userId: booking.customerId,
     type: 'booking.unfulfilled',
@@ -418,20 +436,16 @@ async function handleNoShow(tx: Transaction, ctx: AppContext, assignmentId: stri
     .select({ name: schema.workerProfiles.fullName })
     .from(schema.workerProfiles)
     .where(eq(schema.workerProfiles.userId, a.workerId));
-  const remaining = await activeAssignments(tx, booking.id);
-  const reopened = await setBooking(tx, booking, {
-    status: remaining.some((r) => r.status === 'working') ? 'in_progress' : 'searching',
-    autoDispatch: true,
-    searchingSince: ctx.clock.now(),
-  });
-  await recordEvent(tx, ctx, reopened, 'no_show', { data: { workerId: a.workerId } });
-  await notify(tx, {
-    userId: booking.customerId,
-    type: 'booking.no_show',
-    params: { name: firstNameOf(profile?.name) },
-    data: { screen: 'booking', bookingId: booking.id },
-  });
-  if (reopened.status === 'searching') await dispatchNext(tx, ctx, reopened);
+  await recordEvent(tx, ctx, booking, 'no_show', { data: { workerId: a.workerId } });
+  if (!kindHandler(booking.kind)) {
+    await notify(tx, {
+      userId: booking.customerId,
+      type: 'booking.no_show',
+      params: { name: firstNameOf(profile?.name) },
+      data: { screen: 'booking', bookingId: booking.id },
+    });
+  }
+  await reopenAfterDropOut(tx, ctx, booking, 'no_show');
   return true;
 }
 

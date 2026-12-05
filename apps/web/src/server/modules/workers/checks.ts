@@ -5,10 +5,11 @@ import {
   type CheckStatus,
   type VerificationCheckKind,
 } from '@masi/core';
-import { schema, type Executor } from '@masi/db';
+import { schema, type Executor, type Transaction } from '@masi/db';
 import { and, eq, isNull } from 'drizzle-orm';
 import type { AppContext } from '../../context';
 import { notify } from '../../platform/notifications/notify';
+import { advanceVerifyingPlacements } from '../hiring/invites';
 import { checkState, findProfile, IDENTITY_DOCUMENTS } from './views';
 
 /** Sets one verification check (insert or update). */
@@ -131,7 +132,7 @@ export async function refreshContactChecks(
  * worker who gains a level is told; one who loses it (expired police
  * certificate) simply stops getting that kind of work.
  */
-export async function refreshLevel(ctx: AppContext, tx: Executor, workerId: string) {
+export async function refreshLevel(ctx: AppContext, tx: Transaction, workerId: string) {
   const profile = await findProfile(tx, workerId);
   if (!profile) return { before: 0, after: 0 } as const;
   const checks = await tx
@@ -159,6 +160,10 @@ export async function refreshLevel(ctx: AppContext, tx: Executor, workerId: stri
         params: { level: String(after) },
       });
     }
+  }
+  // A bring-own masi who just became verified can now sign with her household.
+  if (after >= 1 && profile.verificationStatus === 'approved') {
+    await advanceVerifyingPlacements(tx, ctx, workerId);
   }
   return { before: profile.level, after };
 }

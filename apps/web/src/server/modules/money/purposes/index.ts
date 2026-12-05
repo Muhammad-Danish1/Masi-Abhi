@@ -1,6 +1,7 @@
 import type { PaymentPurpose } from '@masi/core';
 import { bookingPurpose } from './booking';
 import { duesPurpose } from './dues';
+import { placementFeePurpose } from './placement-fee';
 import { receivablePurpose } from './receivable';
 import { subscriptionPurpose } from './subscription';
 import { topupPurpose } from './topup';
@@ -13,6 +14,7 @@ import type { PaymentPurposeHandler } from './types';
  */
 export const PAYMENT_PURPOSE_HANDLERS: Partial<Record<PaymentPurpose, PaymentPurposeHandler>> = {
   booking: bookingPurpose,
+  placement_fee: placementFeePurpose,
   receivable: receivablePurpose,
   topup: topupPurpose,
   dues: duesPurpose,

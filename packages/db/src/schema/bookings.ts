@@ -47,6 +47,7 @@ import {
 } from './_columns';
 import { table } from './_table';
 import { areas, packages, services } from './catalog';
+import { placements } from './hiring';
 import { addresses, users } from './identity';
 import { payments, promoCodes } from './money';
 
@@ -76,8 +77,10 @@ export const bookings = table(
       .notNull()
       .generatedAlwaysAs((): ReturnType<typeof pointFrom> => pointFrom(bookings.lat, bookings.lng)),
     areaId: ref().references(() => areas.id),
-    /** Trial / substitute: the monthly placement it belongs to (FK added with ③). */
-    placementId: ref(),
+    /** Trial / substitute: the monthly placement it belongs to. */
+    placementId: ref().references(() => placements.id),
+    /** Trial: the shortlisted masi the customer chose (offered to her alone). */
+    requestedWorkerId: ref().references(() => users.id),
     serviceId: ref()
       .notNull()
       .references(() => services.id),
@@ -335,8 +338,8 @@ export const ratings = table(
   {
     id: id(),
     bookingId: ref().references(() => bookings.id, { onDelete: 'cascade' }),
-    /** Monthly placements are rated when they end (FK added with ③). */
-    placementId: ref(),
+    /** Monthly placements are rated when they end. */
+    placementId: ref().references(() => placements.id),
     direction: enumText(RATING_DIRECTIONS).notNull(),
     raterId: ref()
       .notNull()

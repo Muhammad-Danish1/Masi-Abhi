@@ -493,3 +493,90 @@ export const BOOKING_BENEFITS = values(
   'replacement_guarantee',
 );
 export type BookingBenefit = (typeof BOOKING_BENEFITS)[number];
+
+// ─── Monthly hiring (③) ──────────────────────────────────────────────────────
+
+/** `new` hire, `replacement` for a masi who left (④), or `bring_own` (the customer's own masi). */
+export const PLACEMENT_KINDS = values('new', 'replacement', 'bring_own');
+export type PlacementKind = (typeof PLACEMENT_KINDS)[number];
+
+export const PLACEMENT_STATUSES = values(
+  'requested',
+  'shortlist_sent',
+  'trial_scheduled',
+  'trial_completed',
+  'invited',
+  'verifying',
+  'agreement_pending',
+  'active',
+  'ended',
+  'cancelled',
+);
+export type PlacementStatus = (typeof PLACEMENT_STATUSES)[number];
+
+/** Still being hired: the customer can edit or cancel the request. */
+export const HIRING_PLACEMENT_STATUSES = [
+  'requested',
+  'shortlist_sent',
+  'trial_scheduled',
+  'trial_completed',
+  'invited',
+  'verifying',
+  'agreement_pending',
+] as const satisfies readonly PlacementStatus[];
+
+/** c-hire-prefs "Umar". */
+export const AGE_BANDS = values('20_35', '35_50');
+export type AgeBand = (typeof AGE_BANDS)[number];
+
+/** c-hire-prefs "Tajurba". */
+export const EXPERIENCE_PREFS = values('2_plus', '5_plus');
+export type ExperiencePref = (typeof EXPERIENCE_PREFS)[number];
+
+/** The hiring manager's call with the masi: has she said yes to this household? */
+export const CANDIDATE_CONSENTS = values('asked', 'agreed', 'declined', 'unavailable');
+export type CandidateConsent = (typeof CANDIDATE_CONSENTS)[number];
+
+export const CANDIDATE_ACTIONS = values('trial_booked', 'passed', 'hired');
+export type CandidateAction = (typeof CANDIDATE_ACTIONS)[number];
+
+export const AGREEMENT_STATUSES = values('draft', 'partially_signed', 'signed', 'void');
+export type AgreementStatus = (typeof AGREEMENT_STATUSES)[number];
+
+export const AGREEMENT_PARTIES = values('customer', 'worker');
+export type AgreementParty = (typeof AGREEMENT_PARTIES)[number];
+
+export const OTP_PURPOSES = values('agreement_sign');
+export type OtpPurpose = (typeof OTP_PURPOSES)[number];
+
+export const PLACEMENT_FEE_STATUSES = values('scheduled', 'due', 'paid', 'waived', 'moved');
+export type PlacementFeeStatus = (typeof PLACEMENT_FEE_STATUSES)[number];
+
+export const POLICE_REGISTRATION_STATUSES = values('pending', 'filed', 'registered', 'failed');
+export type PoliceRegistrationStatus = (typeof POLICE_REGISTRATION_STATUSES)[number];
+
+export const FOLLOW_UP_MILESTONES = values('day30', 'day60', 'day90', 'welfare');
+export type FollowUpMilestone = (typeof FOLLOW_UP_MILESTONES)[number];
+
+export const FOLLOW_UP_STATUSES = values('due', 'done', 'missed');
+export type FollowUpStatus = (typeof FOLLOW_UP_STATUSES)[number];
+
+export const FOLLOW_UP_OUTCOMES = values('ok', 'issue');
+export type FollowUpOutcome = (typeof FOLLOW_UP_OUTCOMES)[number];
+
+/** `bring_own`: customer → her masi · `baji`: masi → a household she works for. */
+export const INVITE_KINDS = values('bring_own', 'baji');
+export type InviteKind = (typeof INVITE_KINDS)[number];
+
+export const INVITE_STATUSES = values('sent', 'accepted', 'expired', 'cancelled');
+export type InviteStatus = (typeof INVITE_STATUSES)[number];
+
+/** Why a placement ended (④ c-end-contract, replacement). */
+export const PLACEMENT_END_REASONS = values(
+  'customer_ended',
+  'worker_left',
+  'not_satisfied',
+  'replaced',
+  'other',
+);
+export type PlacementEndReason = (typeof PLACEMENT_END_REASONS)[number];
