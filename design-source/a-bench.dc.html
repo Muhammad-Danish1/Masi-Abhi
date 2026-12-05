@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin bench</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="bench" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top">
+      <div class="ttl"><span class="crumb">Operations · standby masiyan</span><h1>Bench (standby)</h1></div>
+      <span class="dd">Area: Sab<svg class="ic s14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+      <a href="a-workers.dc.html" class="btn btn-primary btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Masi bench pe daalein</a>
+    </header>
+    <div class="adm-body">
+      <div class="kpis">
+        <div class="kpi"><span class="k">Bench pe masiyan</span><span class="v">31</span><span class="muted t-cap w7">22 aaj free</span></div>
+        <div class="kpi"><span class="k">Bench ratio</span><span class="v">1 : 10</span><span class="muted t-cap w7">Target 1 : 8–10 placements</span></div>
+        <div class="kpi"><span class="k">Substitute aaj</span><span class="v">9</span><span class="up">8 time pe pohnchi</span></div>
+        <div class="kpi"><span class="k">Replacement SLA (48h)</span><span class="v">94%</span><span class="muted t-cap w7">2 open</span></div>
+      </div>
+      <div class="split">
+        <div class="main">
+          <section class="panel">
+            <div class="panel-h"><h2>Area ke hisaab se bench</h2><span class="t-cap muted">Har 8–10 active placements pe 1 standby masi</span></div>
+            <div class="tbl-wrap"><table class="tbl">
+              <thead><tr><th>Area</th><th>Active placements</th><th>Bench</th><th>Ratio</th><th>Aaj free</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr class="hl"><td><b>DHA Ph 5–6</b></td><td>96</td><td>9</td><td>1 : 11</td><td>0</td><td><span class="tag tag-d">Khali aaj · 2 aur chahiye</span></td></tr>
+                <tr><td><b>Gulberg</b></td><td>64</td><td>7</td><td>1 : 9</td><td>3</td><td><span class="tag tag-s">Theek</span></td></tr>
+                <tr><td><b>Cantt / Askari</b></td><td>58</td><td>6</td><td>1 : 10</td><td>2</td><td><span class="tag tag-s">Theek</span></td></tr>
+                <tr><td><b>Johar Town</b></td><td>53</td><td>5</td><td>1 : 11</td><td>2</td><td><span class="tag tag-s">Theek</span></td></tr>
+                <tr><td><b>Model Town</b></td><td>41</td><td>4</td><td>1 : 10</td><td>1</td><td><span class="tag tag-a">Kam</span></td></tr>
+              </tbody>
+            </table></div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>Aaj ke substitute aur replacement</h2><span class="tag tag-m">3 open</span></div>
+            <div class="tbl-wrap"><table class="tbl">
+              <thead><tr><th>Customer</th><th>Masi</th><th>Bench se</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><span class="who"><span class="col"><span class="n">Ayesha Khan</span><span class="s">DHA Ph 5 · Plus</span></span></span></td><td><span class="col"><b>Shazia Bibi</b><span class="t-cap muted">Chhutti · shaadi</span></span></td><td><span class="who"><img class="av av32" src="/_blob/1424eb28c0f451354b7bb8265bbc3517" alt=""><span class="n">Rubina</span></span></td><td><span class="tag tag-s">Pohnch gayi 9:02</span></td></tr>
+                <tr><td><span class="who"><span class="col"><span class="n">Nida Aslam</span><span class="s">Gulberg 2</span></span></span></td><td><span class="col"><b>Masi chhor gayi</b><span class="t-cap muted">Replacement · 48h SLA</span></span></td><td><span class="who"><img class="av av32" src="/_blob/9dfaaa2700936af62afee3a624b23a2c" alt=""><span class="n">Kulsoom</span></span></td><td><span class="tag tag-p">Raste mein</span></td></tr>
+                <tr class="hl"><td><span class="who"><span class="col"><span class="n">Faisal Mehmood</span><span class="s">Model Town</span></span></span></td><td><span class="col"><b>Nasreen Akhtar</b><span class="t-cap muted">Bimar · 2 din</span></span></td><td><span class="t-cap muted">Koi free nahi</span></td><td><a href="a-modal-assign.dc.html" class="btn btn-primary btn-xs">Assign</a></td></tr>
+              </tbody>
+            </table></div>
+          </section>
+        </div>
+        <div class="aside">
+          <section class="panel">
+            <div class="panel-h"><h2>Bench pe aaj</h2><span class="t-cap muted">DHA</span></div>
+            <div class="panel-b col g12">
+              <div class="row g10"><span class="who grow"><img class="av av32" src="/_blob/1424eb28c0f451354b7bb8265bbc3517" alt=""><span class="col"><span class="n">Rubina</span><span class="s">Level 2 · 3 saal · DHA Ph 5</span></span></span><span class="tag tag-p">Substitute pe</span></div>
+              <div class="row g10"><span class="who grow"><img class="av av32" src="/_blob/9dfaaa2700936af62afee3a624b23a2c" alt=""><span class="col"><span class="n">Kulsoom</span><span class="s">Level 3 · 8 saal · Gulberg</span></span></span><span class="tag tag-p">Replacement</span></div>
+              <div class="row g10"><span class="who grow"><img class="av av32" src="/_blob/4cde2602da3144dc6e266f1eefb39c68" alt=""><span class="col"><span class="n">Parveen</span><span class="s">Level 2 · 5 saal · DHA Ph 6</span></span></span><span class="tag tag-m">Off · Itwar</span></div>
+              <span class="t-cap muted tc">+ 6 aur · sab busy</span>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>Bench ke qawaid</h2></div>
+            <div class="panel-b col g10 t-sm">
+              <span class="row ai-s g8"><svg class="ic s16 c-success b" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>Sirf Level 2+ verified masi bench pe</span>
+              <span class="row ai-s g8"><svg class="ic s16 c-success b" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>Bench masi ko roz ki standby pay, kaam mile ya na mile</span>
+              <span class="row ai-s g8"><svg class="ic s16 c-success b" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>Substitute 2 ghante mein, replacement 48 ghante mein</span>
+              <span class="row ai-s g8"><svg class="ic s16 c-success b" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg>Khali waqt mein one-time bookings (Abhi chahiye) bench se</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1228}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>
