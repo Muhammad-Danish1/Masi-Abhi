@@ -315,3 +315,51 @@ export type AdjustmentDirection = (typeof ADJUSTMENT_DIRECTIONS)[number];
 
 export const ADJUSTMENT_STATUSES = values('applied', 'pending_approval', 'rejected');
 export type AdjustmentStatus = (typeof ADJUSTMENT_STATUSES)[number];
+
+export const PLAN_CODES = values('basic', 'plus', 'premium');
+export type PlanCode = (typeof PLAN_CODES)[number];
+
+export const BILLING_PERIODS = values('monthly', 'yearly');
+export type BillingPeriod = (typeof BILLING_PERIODS)[number];
+
+/** `incomplete` = created at checkout, waiting for its first payment. */
+export const SUBSCRIPTION_STATUSES = values(
+  'incomplete',
+  'active',
+  'past_due',
+  'cancelled',
+  'expired',
+);
+export type SubscriptionStatus = (typeof SUBSCRIPTION_STATUSES)[number];
+
+export const PROMO_KINDS = values('percent', 'fixed');
+export type PromoKind = (typeof PROMO_KINDS)[number];
+
+/** What a promo can discount. */
+export const PROMO_SCOPES = values('deep_clean', 'one_time', 'trial', 'placement_fee', 'plans');
+export type PromoScope = (typeof PROMO_SCOPES)[number];
+
+export const PROMO_AUDIENCES = values('all', 'new', 'referred');
+export type PromoAudience = (typeof PROMO_AUDIENCES)[number];
+
+export const REDEMPTION_STATUSES = values('reserved', 'used', 'released');
+export type RedemptionStatus = (typeof REDEMPTION_STATUSES)[number];
+
+export const REFERRAL_PROGRAMS = values('customer', 'saheli', 'baji');
+export type ReferralProgram = (typeof REFERRAL_PROGRAMS)[number];
+
+export const REFERRAL_STATUSES = values('joined', 'qualified', 'rewarded', 'void');
+export type ReferralStatus = (typeof REFERRAL_STATUSES)[number];
+
+export const ADVANCE_KINDS = values('advance', 'claim_recovery');
+export type AdvanceKind = (typeof ADVANCE_KINDS)[number];
+
+export const ADVANCE_STATUSES = values(
+  'requested',
+  'approved',
+  'rejected',
+  'disbursed',
+  'repaying',
+  'repaid',
+);
+export type AdvanceStatus = (typeof ADVANCE_STATUSES)[number];

@@ -1,4 +1,14 @@
 import {
+  ADVANCE_KINDS,
+  ADVANCE_STATUSES,
+  BILLING_PERIODS,
+  PLAN_CODES,
+  PROMO_AUDIENCES,
+  PROMO_KINDS,
+  PROMO_SCOPES,
+  REFERRAL_PROGRAMS,
+  REFERRAL_STATUSES,
+  SUBSCRIPTION_STATUSES,
   ADJUSTMENT_DIRECTIONS,
   ADJUSTMENT_STATUSES,
   LEDGER_TX_KINDS,
@@ -559,4 +569,343 @@ export const decideWalletAdjustment = endpoint({
   input: z.object({ approve: z.boolean() }),
   output: walletAdjustment,
   summary: 'Approves (applies) or rejects a large adjustment.',
+});
+
+// ─── Plans & subscriptions ───────────────────────────────────────────────────
+
+export const planBenefits = z.object({
+  substituteDaysPerMonth: z.int().min(0),
+  unlimitedReplacement: z.boolean(),
+  deepCleanDiscountBps: z.int().min(0).max(10_000),
+  freeDeepCleansPerMonth: z.int().min(0),
+  prioritySupport: z.boolean(),
+  accountManager: z.boolean(),
+  insuranceCoverPaisa: s.paisa,
+});
+
+export const plan = z.object({
+  id: s.id,
+  code: z.enum(PLAN_CODES),
+  name: s.localizedText,
+  monthlyPaisa: s.paisa,
+  yearlyPaisa: s.paisa,
+  benefits: planBenefits,
+  active: z.boolean(),
+});
+
+export const subscription = z.object({
+  id: s.id,
+  plan: plan.pick({ id: true, code: true, name: true }),
+  period: z.enum(BILLING_PERIODS),
+  status: z.enum(SUBSCRIPTION_STATUSES),
+  pricePaisa: s.paisa,
+  currentPeriodStart: s.localDate.nullable(),
+  currentPeriodEnd: s.localDate.nullable(),
+  cancelAtPeriodEnd: z.boolean(),
+  substituteDaysLeft: z.int(),
+});
+
+export const getSubscription = endpoint({
+  method: 'GET',
+  path: '/v1/customer/subscription',
+  audience: 'customer',
+  output: z.object({
+    plans: z.array(plan),
+    /** Null = Basic (free). */
+    current: subscription.nullable(),
+    benefits: planBenefits,
+  }),
+  summary: 'Plans and the current one (c-plans, c-plan-active).',
+});
+
+export const subscribe = endpoint({
+  method: 'POST',
+  path: '/v1/customer/subscription',
+  audience: 'customer',
+  idempotent: true,
+  input: z.intersection(
+    paymentSource,
+    z.object({
+      planCode: z.enum(['plus', 'premium']),
+      period: z.enum(BILLING_PERIODS),
+      promoCode: z.string().trim().max(30).optional(),
+    }),
+  ),
+  output: z.object({ subscription, payment }),
+  summary: 'Buys or switches plan; it starts when the payment succeeds (unused days are credited).',
+});
+
+export const cancelSubscription = endpoint({
+  method: 'DELETE',
+  path: '/v1/customer/subscription',
+  audience: 'customer',
+  output: subscription,
+  summary: 'Stops auto-renew; benefits last until the period ends.',
+});
+
+export const listPlans = endpoint({
+  method: 'GET',
+  path: '/v1/admin/plans',
+  audience: 'staff',
+  permission: 'promotions.manage',
+  output: s.list(plan.extend({ activeSubscribers: z.int() })),
+  summary: 'Plans with subscriber counts.',
+});
+
+export const updatePlan = endpoint({
+  method: 'PATCH',
+  path: '/v1/admin/plans/:planId',
+  audience: 'staff',
+  permission: 'promotions.manage',
+  params: z.object({ planId: s.id }),
+  input: z.object({
+    monthlyPaisa: s.paisa.optional(),
+    /** Defaults to 12 months − 15% when only the monthly price changes. */
+    yearlyPaisa: s.paisa.optional(),
+    benefits: planBenefits.partial().optional(),
+    active: z.boolean().optional(),
+  }),
+  output: plan,
+  summary: 'Changes a plan; existing subscribers keep their price until renewal.',
+});
+
+// ─── Promos ──────────────────────────────────────────────────────────────────
+
+export const promoOffer = z.object({
+  code: z.string(),
+  description: z.string(),
+  kind: z.enum(PROMO_KINDS),
+  value: z.int(),
+  maxDiscountPaisa: s.paisa.nullable(),
+  minOrderPaisa: s.paisa,
+  appliesTo: z.array(z.enum(PROMO_SCOPES)),
+  endsAt: s.timestamp.nullable(),
+});
+
+export const listOffers = endpoint({
+  method: 'GET',
+  path: '/v1/customer/promos',
+  audience: 'customer',
+  input: z.object({ scope: z.enum(PROMO_SCOPES).optional() }),
+  output: s.list(promoOffer),
+  summary: 'Promos this customer can use now (c-sheet-promo).',
+});
+
+export const validatePromo = endpoint({
+  method: 'POST',
+  path: '/v1/customer/promos/validate',
+  audience: 'customer',
+  input: z.object({
+    code: z.string().trim().min(2).max(30),
+    scope: z.enum(PROMO_SCOPES),
+    amountPaisa: s.paisa,
+  }),
+  output: z.object({ code: z.string(), description: z.string(), discountPaisa: s.paisa }),
+  summary: 'Checks a code against an order and returns the discount.',
+});
+
+const promoFields = z.object({
+  code: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9]{3,20}$/, '3–20 letters or digits')
+    .transform((v) => v.toUpperCase()),
+  description: z.string().trim().min(3).max(120),
+  kind: z.enum(PROMO_KINDS),
+  value: z.int().min(1),
+  maxDiscountPaisa: s.paisa.nullable().default(null),
+  minOrderPaisa: s.paisa.default(0),
+  appliesTo: z.array(z.enum(PROMO_SCOPES)).min(1),
+  audience: z.enum(PROMO_AUDIENCES).default('all'),
+  firstOrderOnly: z.boolean().default(false),
+  perCustomerLimit: z.int().min(1).max(100).default(1),
+  totalLimit: z.int().min(1).nullable().default(null),
+  startsAt: s.timestamp,
+  endsAt: s.timestamp.nullable().default(null),
+  active: z.boolean().default(true),
+  autoApplyReferred: z.boolean().default(false),
+});
+
+export const adminPromo = promoFields.extend({
+  id: s.id,
+  code: z.string(),
+  redemptions: z.int(),
+  discountGivenPaisa: s.paisa,
+  createdAt: s.timestamp,
+});
+
+export const listPromos = endpoint({
+  method: 'GET',
+  path: '/v1/admin/promos',
+  audience: 'staff',
+  permission: 'promotions.manage',
+  input: s.pageQuery.extend({ active: s.queryBool.optional() }),
+  output: s.paged(adminPromo),
+  summary: 'Promo codes with usage (a-promotions).',
+});
+
+export const createPromo = endpoint({
+  method: 'POST',
+  path: '/v1/admin/promos',
+  audience: 'staff',
+  permission: 'promotions.manage',
+  input: promoFields.refine((v) => v.kind !== 'percent' || v.value <= 10_000, {
+    message: 'A percentage is at most 10,000 bps',
+    path: ['value'],
+  }),
+  output: adminPromo,
+  summary: 'Creates a promo code (a-modal-promo).',
+});
+
+export const updatePromo = endpoint({
+  method: 'PATCH',
+  path: '/v1/admin/promos/:promoId',
+  audience: 'staff',
+  permission: 'promotions.manage',
+  params: z.object({ promoId: s.id }),
+  input: s.patchOf(promoFields.omit({ code: true, kind: true })),
+  output: adminPromo,
+  summary: 'Edits or pauses a promo (code and kind are fixed once created).',
+});
+
+// ─── Referrals ───────────────────────────────────────────────────────────────
+
+export const referral = z.object({
+  id: s.id,
+  program: z.enum(REFERRAL_PROGRAMS),
+  /** First name only, for privacy. */
+  name: z.string(),
+  status: z.enum(REFERRAL_STATUSES),
+  rewardPaisa: s.paisa,
+  createdAt: s.timestamp,
+});
+
+export const customerReferrals = endpoint({
+  method: 'GET',
+  path: '/v1/customer/referrals',
+  audience: 'customer',
+  output: z.object({
+    code: z.string(),
+    referrerRewardPaisa: s.paisa,
+    refereeRewardPaisa: s.paisa,
+    earnedPaisa: s.paisa,
+    items: z.array(referral),
+  }),
+  summary: 'Her code, rewards and invited friends (c-referral).',
+});
+
+export const workerReferrals = endpoint({
+  method: 'GET',
+  path: '/v1/worker/referrals',
+  audience: 'worker',
+  output: z.object({
+    code: z.string(),
+    saheliRewardPaisa: s.paisa,
+    qualifyingDays: z.int(),
+    bajiRewardPaisa: s.paisa,
+    earnedPaisa: s.paisa,
+    items: z.array(referral),
+  }),
+  summary: 'Saheli and Baji invites (w-refer).',
+});
+
+export const listReferrals = endpoint({
+  method: 'GET',
+  path: '/v1/admin/referrals',
+  audience: 'staff',
+  permission: 'promotions.manage',
+  input: s.pageQuery.extend({
+    program: z.enum(REFERRAL_PROGRAMS).optional(),
+    status: z.enum(REFERRAL_STATUSES).optional(),
+  }),
+  output: s.paged(
+    z.object({
+      id: s.id,
+      program: z.enum(REFERRAL_PROGRAMS),
+      referrer: personRef,
+      referee: personRef,
+      status: z.enum(REFERRAL_STATUSES),
+      referrerRewardPaisa: s.paisa,
+      refereeRewardPaisa: s.paisa,
+      createdAt: s.timestamp,
+      rewardedAt: s.timestamp.nullable(),
+    }),
+  ),
+  summary: 'Referral program activity.',
+});
+
+// ─── Masi Abhi advances ──────────────────────────────────────────────────────
+
+export const advance = z.object({
+  id: s.id,
+  kind: z.enum(ADVANCE_KINDS),
+  amountPaisa: s.paisa,
+  purpose: z.string(),
+  installments: z.int(),
+  installmentPaisa: s.paisa,
+  recoveredPaisa: s.paisa,
+  status: z.enum(ADVANCE_STATUSES),
+  nextDueOn: s.localDate.nullable(),
+  rejectionReason: z.string().nullable(),
+  createdAt: s.timestamp,
+});
+
+export const advanceEligibility = endpoint({
+  method: 'GET',
+  path: '/v1/worker/advances/eligibility',
+  audience: 'worker',
+  output: z.object({
+    eligible: z.boolean(),
+    blockers: z.array(
+      z.enum([
+        'too_new',
+        'low_attendance',
+        'low_rating',
+        'open_advance',
+        'dues_over_limit',
+        'no_payout_account',
+      ]),
+    ),
+    maxPaisa: s.paisa,
+    maxInstallments: z.int(),
+    current: advance.nullable(),
+  }),
+  summary: 'Whether she can ask for an advance, and her open one (w-advance).',
+});
+
+export const requestAdvance = endpoint({
+  method: 'POST',
+  path: '/v1/worker/advances',
+  audience: 'worker',
+  idempotent: true,
+  input: z.object({
+    amountPaisa: s.paisa.min(100_00),
+    installments: z.int().min(1).max(3),
+    purpose: z.string().trim().min(3).max(200),
+  }),
+  output: advance,
+  summary: 'Asks for an interest-free advance; finance decides within 24 hours.',
+});
+
+export const listAdvances = endpoint({
+  method: 'GET',
+  path: '/v1/admin/advances',
+  audience: 'staff',
+  permission: 'advances.approve',
+  input: s.pageQuery.extend({ status: z.enum(ADVANCE_STATUSES).optional() }),
+  output: s.paged(advance.extend({ worker: personRef })),
+  summary: 'Advance requests and repayments.',
+});
+
+export const decideAdvance = endpoint({
+  method: 'POST',
+  path: '/v1/admin/advances/:advanceId/decision',
+  audience: 'staff',
+  permission: 'advances.approve',
+  params: z.object({ advanceId: s.id }),
+  input: z
+    .object({ approve: z.boolean(), reason: z.string().trim().min(3).max(300).optional() })
+    .refine((v) => v.approve || v.reason, { message: 'Give a reason', path: ['reason'] }),
+  output: advance.extend({ worker: personRef }),
+  summary: 'Approves (and pays out) or rejects an advance.',
 });

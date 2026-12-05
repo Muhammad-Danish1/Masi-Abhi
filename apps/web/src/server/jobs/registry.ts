@@ -1,5 +1,8 @@
 import type { AppContext } from '../context';
+import { recoverDueAdvances } from '../modules/money/advances.service';
 import { expirePayments } from '../modules/money/payments.service';
+import { qualifyReferrals } from '../modules/money/referrals.service';
+import { renewSubscriptions } from '../modules/money/subscriptions.service';
 import { deliverOutbox } from '../platform/outbox';
 
 export type Job = (ctx: AppContext) => Promise<Record<string, unknown>>;
@@ -13,4 +16,7 @@ export type Job = (ctx: AppContext) => Promise<Record<string, unknown>>;
 export const JOBS: Record<string, Job> = {
   'outbox.deliver': (ctx) => deliverOutbox(ctx, { limit: 200 }),
   'payments.expire': (ctx) => expirePayments(ctx),
+  'subscriptions.renew': (ctx) => renewSubscriptions(ctx),
+  'advances.recover': (ctx) => recoverDueAdvances(ctx),
+  'referrals.qualify': (ctx) => qualifyReferrals(ctx),
 };

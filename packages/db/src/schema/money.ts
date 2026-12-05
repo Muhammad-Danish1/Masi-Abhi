@@ -1,4 +1,15 @@
 import {
+  ADVANCE_KINDS,
+  ADVANCE_STATUSES,
+  BILLING_PERIODS,
+  PLAN_CODES,
+  PROMO_AUDIENCES,
+  PROMO_KINDS,
+  REDEMPTION_STATUSES,
+  REFERRAL_PROGRAMS,
+  REFERRAL_STATUSES,
+  SUBSCRIPTION_STATUSES,
+  type PromoScope,
   ADJUSTMENT_DIRECTIONS,
   ADJUSTMENT_STATUSES,
   LEDGER_ACCOUNT_KINDS,
@@ -19,12 +30,26 @@ import {
   boolean,
   check,
   index,
+  integer,
   smallint,
   text,
   unique,
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
-import { createdAt, enumText, id, instant, json, oneOf, paisa, ref, timestamps } from './_columns';
+import {
+  createdAt,
+  enumText,
+  id,
+  inRange,
+  instant,
+  json,
+  localDate,
+  localized,
+  oneOf,
+  paisa,
+  ref,
+  timestamps,
+} from './_columns';
 import { table } from './_table';
 import { users } from './identity';
 
@@ -281,5 +306,210 @@ export const walletAdjustments = table(
     oneOf('wallet_adjustments', t.direction, ADJUSTMENT_DIRECTIONS),
     oneOf('wallet_adjustments', t.status, ADJUSTMENT_STATUSES),
     check('wallet_adjustments_amount_positive', sql`${t.amountPaisa} > 0`),
+  ],
+);
+
+// ─── Plans & subscriptions ───────────────────────────────────────────────────
+
+export interface PlanBenefits {
+  /** Free substitute days per calendar month. */
+  substituteDaysPerMonth: number;
+  /** Replacement any time, not only inside the guarantee. */
+  unlimitedReplacement: boolean;
+  deepCleanDiscountBps: number;
+  freeDeepCleansPerMonth: number;
+  prioritySupport: boolean;
+  accountManager: boolean;
+  /** Damage/theft cover per incident; 0 = none. */
+  insuranceCoverPaisa: number;
+}
+
+/** Basic (free), Plus, Premium — seeded by the migration, prices editable (c-plans). */
+export const plans = table(
+  'plans',
+  {
+    id: id(),
+    code: enumText(PLAN_CODES).notNull(),
+    name: localized().notNull(),
+    monthlyPaisa: paisa().notNull(),
+    yearlyPaisa: paisa().notNull(),
+    benefits: json<PlanBenefits>().notNull(),
+    active: boolean().notNull().default(true),
+    sortOrder: smallint().notNull().default(0),
+    ...timestamps(),
+  },
+  (t) => [uniqueIndex('plans_code_key').on(t.code), oneOf('plans', t.code, PLAN_CODES)],
+);
+
+export const subscriptions = table(
+  'subscriptions',
+  {
+    id: id(),
+    customerId: ref()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    planId: ref()
+      .notNull()
+      .references(() => plans.id),
+    period: enumText(BILLING_PERIODS).notNull(),
+    status: enumText(SUBSCRIPTION_STATUSES).notNull().default('incomplete'),
+    /** Price charged per period (snapshot, so a price change applies at renewal). */
+    pricePaisa: paisa().notNull(),
+    currentPeriodStart: localDate(),
+    /** Inclusive last day of the paid period. */
+    currentPeriodEnd: localDate(),
+    cancelAtPeriodEnd: boolean().notNull().default(false),
+    paymentMethodId: ref().references(() => paymentMethods.id),
+    pastDueSince: localDate(),
+    /** Calendar month (`YYYY-MM`) the substitute-day counter belongs to. */
+    substituteMonth: text(),
+    substituteDaysUsed: smallint().notNull().default(0),
+    cancelledAt: instant(),
+    ...timestamps(),
+  },
+  (t) => [
+    index('subscriptions_customer_idx').on(t.customerId),
+    uniqueIndex('subscriptions_one_live_idx')
+      .on(t.customerId)
+      .where(sql`${t.status} in ('active', 'past_due')`),
+    index('subscriptions_renewal_idx')
+      .on(t.currentPeriodEnd)
+      .where(sql`${t.status} in ('active', 'past_due')`),
+    oneOf('subscriptions', t.period, BILLING_PERIODS),
+    oneOf('subscriptions', t.status, SUBSCRIPTION_STATUSES),
+  ],
+);
+
+// ─── Promotions ──────────────────────────────────────────────────────────────
+
+export const promoCodes = table(
+  'promo_codes',
+  {
+    id: id(),
+    /** Upper-case, e.g. `SAFAI20`. */
+    code: text().notNull(),
+    description: text().notNull(),
+    kind: enumText(PROMO_KINDS).notNull(),
+    /** Basis points for `percent`, paisa for `fixed`. */
+    value: integer().notNull(),
+    maxDiscountPaisa: paisa(),
+    minOrderPaisa: paisa().notNull().default(0),
+    appliesTo: text().array().$type<PromoScope[]>().notNull(),
+    audience: enumText(PROMO_AUDIENCES).notNull().default('all'),
+    firstOrderOnly: boolean().notNull().default(false),
+    perCustomerLimit: smallint().notNull().default(1),
+    totalLimit: integer(),
+    startsAt: instant().notNull(),
+    endsAt: instant(),
+    active: boolean().notNull().default(true),
+    /** Applied automatically to referred customers' first booking (REFER500). */
+    autoApplyReferred: boolean().notNull().default(false),
+    createdBy: ref().references(() => users.id),
+    ...timestamps(),
+  },
+  (t) => [
+    uniqueIndex('promo_codes_code_key').on(t.code),
+    oneOf('promo_codes', t.kind, PROMO_KINDS),
+    oneOf('promo_codes', t.audience, PROMO_AUDIENCES),
+    check(
+      'promo_codes_value_check',
+      sql`${t.value} > 0 and (${t.kind} <> 'percent' or ${t.value} <= 10000)`,
+    ),
+  ],
+);
+
+export const promoRedemptions = table(
+  'promo_redemptions',
+  {
+    id: id(),
+    promoId: ref()
+      .notNull()
+      .references(() => promoCodes.id),
+    customerId: ref()
+      .notNull()
+      .references(() => users.id),
+    /** `booking`, `placement_fee`, `subscription`. */
+    subjectType: text().notNull(),
+    subjectId: ref().notNull(),
+    discountPaisa: paisa().notNull(),
+    status: enumText(REDEMPTION_STATUSES).notNull().default('reserved'),
+    createdAt: createdAt(),
+    updatedAt: instant().notNull().defaultNow(),
+  },
+  (t) => [
+    index('promo_redemptions_promo_idx').on(t.promoId, t.status),
+    index('promo_redemptions_customer_idx').on(t.customerId, t.promoId),
+    uniqueIndex('promo_redemptions_subject_idx')
+      .on(t.subjectId)
+      .where(sql`${t.status} <> 'released'`),
+    oneOf('promo_redemptions', t.status, REDEMPTION_STATUSES),
+  ],
+);
+
+// ─── Referrals ───────────────────────────────────────────────────────────────
+
+export const referrals = table(
+  'referrals',
+  {
+    id: id(),
+    program: enumText(REFERRAL_PROGRAMS).notNull(),
+    referrerId: ref()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    refereeId: ref()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    status: enumText(REFERRAL_STATUSES).notNull().default('joined'),
+    referrerRewardPaisa: paisa().notNull(),
+    refereeRewardPaisa: paisa().notNull(),
+    qualifiedAt: instant(),
+    rewardedAt: instant(),
+    voidReason: text(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('referrals_referee_key').on(t.program, t.refereeId),
+    index('referrals_referrer_idx').on(t.referrerId, t.createdAt.desc()),
+    oneOf('referrals', t.program, REFERRAL_PROGRAMS),
+    oneOf('referrals', t.status, REFERRAL_STATUSES),
+  ],
+);
+
+// ─── Masi Abhi advances ──────────────────────────────────────────────────────
+
+export const workerAdvances = table(
+  'worker_advances',
+  {
+    id: id(),
+    workerId: ref()
+      .notNull()
+      .references(() => users.id),
+    kind: enumText(ADVANCE_KINDS).notNull().default('advance'),
+    amountPaisa: paisa().notNull(),
+    purpose: text().notNull(),
+    installments: smallint().notNull(),
+    recoveredPaisa: paisa().notNull().default(0),
+    status: enumText(ADVANCE_STATUSES).notNull().default('requested'),
+    firstDueOn: localDate(),
+    nextDueOn: localDate(),
+    decidedBy: ref().references(() => users.id),
+    decidedAt: instant(),
+    rejectionReason: text(),
+    payoutId: ref().references(() => payouts.id),
+    repaidAt: instant(),
+    ...timestamps(),
+  },
+  (t) => [
+    index('worker_advances_worker_idx').on(t.workerId, t.createdAt.desc()),
+    index('worker_advances_status_idx').on(t.status, t.nextDueOn),
+    uniqueIndex('worker_advances_one_open_idx')
+      .on(t.workerId)
+      .where(
+        sql`${t.kind} = 'advance' and ${t.status} in ('requested', 'approved', 'disbursed', 'repaying')`,
+      ),
+    oneOf('worker_advances', t.kind, ADVANCE_KINDS),
+    oneOf('worker_advances', t.status, ADVANCE_STATUSES),
+    inRange('worker_advances', t.installments, 1, 5),
+    check('worker_advances_amount_positive', sql`${t.amountPaisa} > 0`),
   ],
 );

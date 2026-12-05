@@ -133,3 +133,27 @@ amountPaisa, source })` is the single checkout entry point. Each purpose has a h
 - **Cards** are tokenised at the provider through the API (the number is never stored
   or logged). Once a vendor is chosen, switch to the provider's client-side SDK so card
   numbers never reach our servers.
+- **Plans** (`subscriptions.ts`, `subscriptions.service.ts`): Basic is the implicit
+  plan (no row). Subscribing creates an `incomplete` subscription and a
+  `subscription` payment; settling it activates the plan and cancels the previous
+  one, crediting unused days (today counts as used) to the wallet. Renewals run in
+  the `subscriptions.renew` job: charged from the wallet first, then the default saved
+  method; a failure moves to `past_due` and expires after a 3-day grace.
+  `cancelAtPeriodEnd` ends the plan at the next renewal run. A promo that would make a
+  plan free is refused (`promo.not_applicable`).
+- **Promos** (`promos.service.ts`): `quotePromo` checks window, scope, minimum order,
+  audience (`new` = no successful payment yet, `referred` = has a referral) and limits;
+  `reservePromo` holds a redemption while a payment is pending (released on failure or
+  expiry) and `markPromoUsed` books the discount to `expense:promotions` on success.
+- **Referrals** (`referrals.service.ts`): recorded at sign-up from `referralCode`.
+  Customer referrals reward both wallets when module ⑤ calls `rewardReferral` after the
+  friend's first paid booking; saheli referrals are checked nightly by
+  `referrals.qualify` (days with earnings on the ledger; attendance joins once ④
+  exists). Rewards are idempotent per referral.
+- **Advances** (`advances.ts`, `advances.service.ts`): eligibility from
+  `ADVANCE_RULES` (`@masi/core`); approval posts `advance_disbursed` and sends a payout.
+  Qist fall due on the 1st of each month from the month after approval; each earning
+  credit and the `advances.recover` job recover what is due from the wallet, and once a
+  month has closed any shortfall for it moves to dues.
+- **Jobs** run through `POST /jobs/:name` with `Authorization: Bearer $CRON_SECRET`
+  (Vercel Cron / Supabase scheduler); see `jobs/registry.ts`.

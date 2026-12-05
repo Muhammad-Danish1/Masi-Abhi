@@ -10,6 +10,7 @@ import { pointSql } from '../../platform/geo';
 import { firstRow } from '../../platform/rows';
 import { inTransaction } from '../../platform/tx';
 import { assertOwnUpload } from '../../platform/uploads';
+import { recordReferral } from '../money/referrals.service';
 import { loadMe } from './me.service';
 
 type Address = z.infer<typeof identity.address>;
@@ -73,6 +74,13 @@ export async function saveProfile(ctx: AppContext, principal: Principal, input: 
       referralCode: await uniqueReferralCode(tx, input.fullName),
       referredBy,
     });
+    if (referredBy) {
+      await recordReferral(tx, ctx, {
+        program: 'customer',
+        referrerId: referredBy,
+        refereeId: principal.userId,
+      });
+    }
   });
   return loadMe(ctx, principal.userId);
 }

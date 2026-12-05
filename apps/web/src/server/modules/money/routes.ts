@@ -3,12 +3,16 @@ import type { Hono } from 'hono';
 import { route } from '../../http/route';
 import type { AppEnv } from '../../http/types';
 import * as adjustments from './adjustments.service';
+import * as advances from './advances.service';
 import * as customer from './customer-money.service';
 import * as finance from './finance.service';
 import * as accounts from './payout-accounts.service';
 import * as payments from './payments.service';
 import * as payouts from './payouts.service';
+import * as promos from './promos.service';
+import * as referrals from './referrals.service';
 import { customerTransactions, workerTransactions } from './statements';
+import * as plans from './subscriptions.service';
 import * as worker from './worker-money.service';
 
 export function registerMoneyRoutes(app: Hono<AppEnv>): void {
@@ -98,5 +102,54 @@ export function registerMoneyRoutes(app: Hono<AppEnv>): void {
   );
   route(app, money.decideWalletAdjustment, ({ ctx, principal, params, input }) =>
     adjustments.decideAdjustment(ctx, principal, params.adjustmentId, input.approve),
+  );
+
+  // Plans & subscriptions
+  route(app, money.getSubscription, ({ ctx, principal }) => plans.getSubscription(ctx, principal));
+  route(app, money.subscribe, ({ ctx, principal, input }) =>
+    plans.subscribe(ctx, principal, input),
+  );
+  route(app, money.cancelSubscription, ({ ctx, principal }) =>
+    plans.cancelSubscription(ctx, principal),
+  );
+  route(app, money.listPlans, ({ ctx }) => plans.listPlans(ctx));
+  route(app, money.updatePlan, ({ ctx, principal, params, input }) =>
+    plans.updatePlan(ctx, principal, params.planId, input),
+  );
+
+  // Promos
+  route(app, money.listOffers, ({ ctx, principal, input }) =>
+    promos.listOffers(ctx, principal, input.scope),
+  );
+  route(app, money.validatePromo, ({ ctx, principal, input }) =>
+    promos.validatePromo(ctx, principal, input),
+  );
+  route(app, money.listPromos, ({ ctx, input }) => promos.listPromos(ctx, input));
+  route(app, money.createPromo, ({ ctx, principal, input }) =>
+    promos.createPromo(ctx, principal, input),
+  );
+  route(app, money.updatePromo, ({ ctx, principal, params, input }) =>
+    promos.updatePromo(ctx, principal, params.promoId, input),
+  );
+
+  // Referrals
+  route(app, money.customerReferrals, ({ ctx, principal }) =>
+    referrals.customerReferrals(ctx, principal),
+  );
+  route(app, money.workerReferrals, ({ ctx, principal }) =>
+    referrals.workerReferrals(ctx, principal),
+  );
+  route(app, money.listReferrals, ({ ctx, input }) => referrals.listReferrals(ctx, input));
+
+  // Masi Abhi advances
+  route(app, money.advanceEligibility, ({ ctx, principal }) =>
+    advances.eligibility(ctx, principal),
+  );
+  route(app, money.requestAdvance, ({ ctx, principal, input }) =>
+    advances.requestAdvance(ctx, principal, input),
+  );
+  route(app, money.listAdvances, ({ ctx, input }) => advances.listAdvances(ctx, input));
+  route(app, money.decideAdvance, ({ ctx, principal, params, input }) =>
+    advances.decideAdvance(ctx, principal, params.advanceId, input),
   );
 }

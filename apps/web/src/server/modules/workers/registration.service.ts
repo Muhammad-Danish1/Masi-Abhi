@@ -22,6 +22,7 @@ import { inTransaction } from '../../platform/tx';
 import { assertOwnUpload } from '../../platform/uploads';
 import { ensureCheck, refreshLevel, setCheck } from './checks';
 import { findProfile, loadRegistration, missingSteps, requireProfile } from './views';
+import { recordReferral } from '../money/referrals.service';
 
 type In<E extends { input: z.ZodType }> = z.output<E['input']>;
 
@@ -154,6 +155,13 @@ export async function savePersonal(
       referredBy,
       ...fields,
     });
+    if (referredBy) {
+      await recordReferral(tx, ctx, {
+        program: 'saheli',
+        referrerId: referredBy,
+        refereeId: principal.userId,
+      });
+    }
   });
 }
 

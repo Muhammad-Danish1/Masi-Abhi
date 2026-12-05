@@ -1,6 +1,7 @@
 import type { LedgerTxKind } from '@masi/core';
 import type { Transaction } from '@masi/db';
 import type { AppContext } from '../../context';
+import { recoverAdvances } from './advances';
 import {
   account,
   credit,
@@ -14,7 +15,8 @@ import {
 /**
  * How other modules pay workers. Every credit to a worker's wallet first
  * settles any open dues (README decision 6), so a worker who owes the company
- * share of a cash job clears it from her next digital earnings.
+ * share of a cash job clears it from her next digital earnings, then
+ * recovers any advance qist that has fallen due.
  */
 
 export interface WorkerCredit {
@@ -48,7 +50,10 @@ export async function creditWorker(
     idempotencyKey: entry.idempotencyKey,
     createdBy: entry.createdBy,
   });
-  if (!posted.duplicate) await settleDuesFromWallet(tx, ctx, entry.workerId, entry.reference);
+  if (!posted.duplicate) {
+    await settleDuesFromWallet(tx, ctx, entry.workerId, entry.reference);
+    await recoverAdvances(tx, ctx, entry.workerId);
+  }
   return posted;
 }
 

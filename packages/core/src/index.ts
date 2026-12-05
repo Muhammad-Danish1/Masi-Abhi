@@ -1,5 +1,6 @@
 export * from './money';
 export * from './ledger';
+export * from './growth';
 export * from './time';
 export * from './identity';
 export * from './references';

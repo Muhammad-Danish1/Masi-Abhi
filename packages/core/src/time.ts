@@ -65,6 +65,23 @@ export function isoWeekday(date: LocalDate): IsoWeekday {
   return (day === 0 ? 7 : day) as IsoWeekday;
 }
 
+/**
+ * Same day `months` later, clamped to the month's last day
+ * (`2026-01-31` + 1 → `2026-02-28`).
+ */
+export function addMonths(date: LocalDate, months: number): LocalDate {
+  const [y, m, d] = date.split('-').map(Number) as [number, number, number];
+  const first = new Date(Date.UTC(y, m - 1 + months, 1));
+  const last = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+  first.setUTCDate(Math.min(d, last));
+  return first.toISOString().slice(0, 10);
+}
+
+/** Last day of the month of `date`. */
+export function endOfMonth(date: LocalDate): LocalDate {
+  return addDays(startOfMonth(addMonths(startOfMonth(date), 1)), -1);
+}
+
 /** First day of the month of `date`. */
 export function startOfMonth(date: LocalDate): LocalDate {
   return `${date.slice(0, 7)}-01`;
