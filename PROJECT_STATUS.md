@@ -221,7 +221,7 @@ Next.js app (apps/web) — full stack ──────────────
 | Jobs | Supabase Cron → `/api/jobs/*` (24h shortlist SLA, 48h replacement, qist 2, 30/60/90 calls, salary reminders, bench) |
 | Maps | Google Maps Platform |
 | Push | expo-notifications (FCM/APNs), Next.js se bheje jaate hain |
-| Zuban | i18next — Roman Urdu (default), English, Urdu (RTL) — ek shared string catalog |
+| Zuban | `packages/i18n` — Roman Urdu (default), English, Urdu (RTL) — ek shared typed string catalog (server + app) |
 | Monitoring | Sentry (errors), PostHog (analytics + feature flags) |
 | Tests | Vitest (business rules + API, real Postgres + PostGIS), Playwright (admin), Maestro (app) |
 | Hosting | Vercel (functions Supabase wale region mein), Supabase Cloud, EAS |
