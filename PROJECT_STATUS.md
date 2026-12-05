@@ -1,6 +1,6 @@
 # Masi Abhi — Project Status
 
-> Last updated: 5 December 2026
+> Last updated: 5 December 2026 (tech stack + build plan)
 > Ye file is liye hai ke jab bhi project dobara khulay, pata ho ke kya decide hua, kya ban chuka hai aur aage kya karna hai.
 
 ---
@@ -187,14 +187,94 @@ Chart colors (colourblind-safe, validated): `#008A78` teal · `#C9790E` amber ·
 
 ---
 
-## 5. Abhi tak kya NAHI hua (next steps)
+## 5. Tech stack (faisla — 5 Dec 2026)
+
+### Architecture
+```
+Expo app (customer + worker, ek hi app)
+   │  login (phone OTP), realtime, file upload (signed URL) ──► Supabase (Auth, Realtime, Storage)
+   ▼
+Next.js app (apps/web) — full stack ─────────────────────────► Supabase Postgres (+ PostGIS)
+   • /api/v1/*      mobile API (Hono, Next.js route ke andar)
+   • /admin         admin dashboard
+   • /api/webhooks  JazzCash, Easypaisa, WhatsApp, Supabase SMS hook
+   • /api/jobs      scheduled jobs (Supabase Cron se call)
+```
+- **Main rule:** har write aur saari business logic Next.js API se guzarti hai. App Supabase se seedha sirf 3 kaam karti hai: login, realtime, file upload.
+- API versioned hai (`/api/v1`) taa ke purani app versions chalti rahein. Supabase Edge Functions **nahi** — backend Next.js hai.
+- Permission checks **services layer** mein (routes aur admin Server Actions dono wahi services call karte hain).
+
+| Layer | Choice |
+|---|---|
+| Repo | pnpm workspaces + Turborepo (monorepo) |
+| Language | TypeScript (strict) everywhere — 6.0.x (typescript-eslint abhi 7.x support nahi karta) |
+| Web | Next.js App Router · Tailwind + shadcn/ui · TanStack Table · shadcn charts |
+| API | Hono, ek Next.js route (`app/api/[[...route]]/route.ts`) mein mounted · zod contracts (`packages/contracts`) se typed client |
+| Admin data | Server Components + Server Actions → same services layer |
+| DB | Supabase Postgres + PostGIS · Drizzle ORM (sirf server) · drizzle-kit migrations |
+| Mobile | Expo + Expo Router · dev builds (Expo Go nahi) · EAS Build / Submit / Update |
+| Mobile UI | **React Native StyleSheet + apna typed component kit** (`masi.css` tokens se, 1:1) · @gorhom/bottom-sheet · FlashList. NativeWind / Reusables **nahi** |
+| Fetching & forms | TanStack Query · react-hook-form + zod (web + app) |
+| Auth | Supabase Auth — phone OTP (customer, worker) · email + password + MFA (staff) · OTP SMS "Send SMS hook" se apne endpoint pe (local SMS / WhatsApp) |
+| Realtime | Supabase Realtime (private Broadcast channels): chat, job offers, live tracking, SOS, admin live map |
+| Files | Supabase Storage — private buckets, short-lived signed URLs, app seedha upload karti hai |
+| Jobs | Supabase Cron → `/api/jobs/*` (24h shortlist SLA, 48h replacement, qist 2, 30/60/90 calls, salary reminders, bench) |
+| Maps | Google Maps Platform |
+| Push | expo-notifications (FCM/APNs), Next.js se bheje jaate hain |
+| Zuban | i18next — Roman Urdu (default), English, Urdu (RTL) — ek shared string catalog |
+| Monitoring | Sentry (errors), PostHog (analytics + feature flags) |
+| Tests | Vitest (business rules + API, real Postgres + PostGIS), Playwright (admin), Maestro (app) |
+| Hosting | Vercel (functions Supabase wale region mein), Supabase Cloud, EAS |
+
+### Masi Abhi ke khaas technical faislay
+1. **PostGIS** pehle din se — 5 km matching, area polygons, 40 m check-in geofence, "isi gali mein kaam".
+2. **Role** (customer / worker / staff) aur status har request pe DB se parha jata hai (JWT claim nahi) — block / suspend foran lagu hota hai.
+3. **CNIC** app layer mein encrypt (AES-256-GCM) + HMAC hash (duplicate CNIC pakarne ke liye). Documents sirf private storage mein; staff ka asal number dekhna audit log mein.
+4. **Paisa = double-entry ledger** — wallet, worker dues, advance, payouts, fee qist, refunds. Raqam hamesha **integer paisa** mein (kabhi decimal nahi). Payment callbacks idempotent.
+5. **Bahar ki services interface ke peeche** (payment, payout, SMS/WhatsApp, NADRA, number masking, push, storage, realtime). Abhi **fake versions** chalte hain; vendor tay hone pe asal plug in — business code nahi badalta.
+6. **Ek app, do roles:** native permissions poori app ke liye declare hoti hain; location sirf active trip pe (foreground). Background location ki Play Store declaration se bachne ki koshish.
+7. **Urdu:** RTL ke liye `marginStart/End` (left/right nahi); Nastaliq ke liye alag line height; Urdu PDF agreement HTML → PDF se.
+8. **"Sunein":** fixed text ki audio pehle se bana kar cache; phone ki TTS sirf fallback.
+9. **Region:** Vercel functions aur Supabase ek hi region mein (Lahore se latency naap kar — Mumbai / Singapore / Frankfurt). CNIC data Pakistan se bahar rakhne ka qanooni check.
+
+### Repo structure
+```
+apps/web          Next.js — admin + API + webhooks + jobs + invite deep links
+apps/mobile       Expo — app/(auth), app/(customer), app/(worker)
+packages/core     business rules (pure TS): salary, fee qist, cancellation, dues, status flows
+packages/contracts zod schemas + har API endpoint ki definition
+packages/db       Drizzle schema, migrations, seed (design ka sample data)
+packages/ui-tokens masi.css ke tokens → web CSS variables + mobile theme
+packages/i18n     strings (Roman Urdu, English, Urdu)
+packages/api-client typed client (mobile ke liye)
+packages/config   shared tsconfig, eslint, prettier
+docs/backend      backend spec (screens → data → API)
+design-source     design (jaisa hai)
+```
+
+## 6. Build plan (agreed — 5 Dec 2026)
+
+| Phase | Kaam |
+|---|---|
+| 0 · Docs | Tech stack + ye plan is file mein |
+| 1 · Setup | Monorepo, Next.js + shadcn (Masi theme), Expo (route groups, fonts, tokens), Postgres + PostGIS, Drizzle, Hono + auth middleware, shared packages, CI |
+| 2 · Backend spec | 193 screens → entities, status flows, rules, endpoint list (`docs/backend`) |
+| 3 · Backend | Module-wise (tables + rules + API + tests): ① Auth, roles, staff, audit, settings, areas, services & pricing ② Workers & verification ③ Monthly hiring ④ Placement ke baad (attendance, chhutti, salary, substitute, bench, replacement) ⑤ One-time bookings ⑥ Paisa (ledger, payments, wallet, payouts, dues, advance, refunds/claims, plans, promos, referrals) ⑦ Communication (notifications, chat, calls, CRM) ⑧ Support & safety (tickets, SOS, blacklist, fraud) ⑨ Training, content, reports |
+| 4 · UI + integration | Pehle component kit + shadcn theme; phir isi module order mein app + admin screens API se jor kar; zaroorat pe backend badlein. Emulator Phase 4 mein |
+
+Qawaid: design ka sample data hi seed data (Ayesha, Shazia, Sana, DHA Phase 5…) · fake providers jab tak vendor tay na ho · har flow ke API tests · design mein badlao sirf app theme ke andar.
+
+---
+
+## 7. Abhi tak kya NAHI hua (next steps)
 
 - [x] **Admin Dashboard design** — 22–23 Nov 2026 (46 artboards)
-- [ ] **Tech stack ka faisla** (mobile: Flutter / React Native? backend? database?)
-- [ ] **Database design** — user ne kaha tha abhi nahi
+- [x] **Tech stack ka faisla** — 5 Dec 2026 (section 5)
+- [ ] **Database design** — Phase 2/3 mein (design se)
+- [ ] Vendors tay karna: payment (JazzCash/Easypaisa seedha ya aggregator), payout agreement, SMS + WhatsApp provider, number masking (Pakistani virtual numbers), NADRA Verisys access, region (latency test)
 - [ ] Asal **pricing, placement fee, commission %** tay karna
 - [ ] Asal photos / brand logo (abhi illustrated placeholders hain; JazzCash/Easypaisa ke logo "JC"/"EP" text hain)
-- [ ] Customer + Worker App ki **coding** (design → code)
+- [ ] Customer + Worker App + Admin ki **coding** (design → code) — Phase 1–4 (section 6)
 - [ ] **Masi Abhi Center** ki jagah (Bhatta Chowk / Charrar) aur timing final karna
 - [ ] Lahore Police maid registration (police indraj) ka process / portal confirm karna
 - [ ] Bench masi ki **standby pay** (design mein Rs 300 / din sample) aur hiring manager team (shuru mein 1–2) tay karna
@@ -209,7 +289,8 @@ Auth & roles · Hiring & placement engine · Booking engine · Matching & dispat
 
 ---
 
-## 6. Changelog
+## 8. Changelog
+- **5 Dec 2026** — **Tech stack + build plan** (section 5, 6): Next.js full stack (Hono API) + Expo + Supabase + Drizzle + PostGIS, mobile UI StyleSheet + apna component kit, fake providers jab tak vendor tay na hon, phases 0–4.
 - **5 Dec 2026** — **A-to-Z audit (teeno apps).** 9 naye screens: worker — Invite mila (Baji ki taraf se), Bench / standby; customer — Masi ka invite, Masi nahi aayi → substitute sheet, Substitute pakka, Placement fee qist 2 sheet, Qist 2 ada, Wallet top-up success, Plus plan active. Galat raaste theek: "Plus lein" aur "Paise daalein" salary receipt pe ja rahe thay. Purani wording theek (budget, "8 masiyan mil jayengi", live-in Rs 28,000 → Rs 40,000). Admin: Placements mein "Apni masi" request card, CRM mein 30 din follow-up call. `g14` spacing class CSS mein missing thi (19 screens) → add. 73 phone screens ki height content ke mutabiq (5 screens mein content footer ke neeche chhup raha tha).
 - **5 Dec 2026** — **Lahore strategy ke hisaab se flow update** (decisions 17–34). Customer: signup 3 qadam (CNIC trial se pehle, Ghar ki details hiring step 4/5), budget slider ki jagah fixed fair salary, "Masiyan dhoondein" ki jagah "Request bhejein" → Request mil gayi (hiring manager, 24h) → Shortlist of 3, filters ab "shortlist badlein", agreement mein model contract + police indraj + masi ke haqooq + fee 2 qist, Placement done aur Meri Masi pe police indraj / follow-up / 2nd qist, Home pe "Apni masi laayein", Premium ka chori cover insurance partner se. Worker: registration pe Center help + call-back, police certificate free, verification levels, Center Bhatta Chowk, monthly 1-tap check-in, availability mein "mere ghar" + "isi gali mein kaam", WhatsApp job alerts. Admin: sidebar mein Bench, placements pe 24h SLA, placement detail pe follow-ups, register worker pe source/referral/Center, dashboard pe naye "needs attention" items. **6 naye screens:** C12.1–C12.3 Apni masi laayein, W6.5 Baji ko invite karein, W9.7 Saheli ko laayein, A3.2 Bench. Total 184 artboards.
 - **23 Nov 2026** — **Admin dashboard visual QA** (har page + modal ka screenshot check): toggles tables mein sirf dot dikh rahe thay → fix; map par avatar khinch rahe thay (admin + customer Finding/Tracking/Assigned) → fix; Dispatch ka selected card toota hua tha (`.sel` class clash) → admin dropdown class ab `.dd` / `.dd-lg` / `.dd-sm`; tables ka text toot raha tha / columns kat rahe thay → Bookings, Payments, Attendance, Training, Fraud, Safety, Complaints, Worker verify ki tables compact (2-line cells); panels ke neeche corners (`.list.flush`), Placements kanban ab screen mein fit, Customer detail profile layout, sidebar labels chhote. Canvas heights measured values pe set. Naye CSS helpers: `.dd`, `.list.flush`, `td.wr`.
