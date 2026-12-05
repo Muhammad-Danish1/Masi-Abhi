@@ -1,0 +1,7 @@
+design-source/
+pnpm-lock.yaml
+packages/db/migrations/
+**/.next/
+**/.expo/
+**/dist/
+packages/ui-tokens/tokens.css
