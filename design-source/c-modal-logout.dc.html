@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logout modal</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="under"><div class="sk" style="height: 44px"></div><div class="sk" style="height: 96px"></div><div class="sk" style="height: 72px"></div><div class="sk" style="height: 226px"></div><div class="sk" style="height: 226px"></div></div>
+  <a href="c-profile.dc.html" class="scrim" aria-label="Band karein"></a>
+  <div class="modal" role="dialog" aria-label="Logout">
+    <span class="ibox xl circle bg-d"><svg class="ic s28" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></span>
+    <div class="col g6"><h2 class="t-h2" style="font-size: 20px">Logout karna hai?</h2><p class="t-sm muted">Aap ki bookings aur masi ka record mehfooz rahega. Dobara login OTP se hoga.</p></div>
+    <div class="col g10" style="width: 100%; margin-top: 4px">
+      <a href="c-login.dc.html" class="btn btn-danger btn-block">Haan, logout</a>
+      <a href="c-profile.dc.html" class="btn btn-outline btn-block">Cancel</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

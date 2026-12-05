@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin bookings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="bookings" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top">
+      <div class="ttl"><span class="crumb">Operations</span><h1>One-time bookings</h1></div>
+      <label class="a-search"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input placeholder="Booking #, customer, masi" aria-label="Search bookings"></label>
+      <span class="dd"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Aaj · 22 Nov<svg class="ic s14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+      <a href="a-crm.dc.html" class="btn btn-primary btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Booking banayein</a>
+    </header>
+    <div class="adm-body">
+      <div class="kpis">
+        <div class="kpi"><span class="k">Aaj ki bookings</span><span class="v">48</span><span class="up">▲ 12%</span></div>
+        <div class="kpi"><span class="k">Unassigned</span><span class="v" style="color: #B42318">2</span><span class="down">1 starts in 1h</span></div>
+        <div class="kpi"><span class="k">In progress</span><span class="v">17</span><span class="muted t-cap w7">6 raste mein</span></div>
+        <div class="kpi"><span class="k">Completed</span><span class="v">23</span><span class="muted t-cap w7">avg rating 4.8</span></div>
+        <div class="kpi"><span class="k">Cancelled</span><span class="v">6</span><span class="muted t-cap w7">Rs 900 fees</span></div>
+      </div>
+      <section class="panel">
+        <div class="panel-h">
+          <div class="tabs" style="padding: 0; border: 0"><span class="on">Sab · 48</span><span>Unassigned · 2</span><span>Active · 17</span><span>Completed · 23</span><span>Cancelled · 6</span></div>
+          <div class="toolbar"><span class="dd">Service: Sab<svg class="ic s14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span><span class="dd">Payment: Sab<svg class="ic s14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></div>
+        </div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Booking</th><th>Customer</th><th>Service</th><th>Masi</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr class="hl"><td><span class="col"><span class="w7">#MA-20533</span><span class="t-cap muted">2:00 PM</span></span></td><td><span class="col"><span class="">Usman Tariq</span><span class="t-cap muted">Johar Town</span></span></td><td>Deep clean · poora ghar</td><td class="c-danger w7">Not assigned</td><td><span class="col"><span class="">Rs 6,500</span><span class="t-cap muted">Cash</span></span></td><td><span class="tag tag-d">Unassigned</span></td><td><a href="a-dispatch.dc.html" class="btn btn-primary btn-xs">Dispatch</a></td></tr>
+            <tr class="hl"><td><span class="col"><span class="w7">#MA-20536</span><span class="t-cap muted">4:00 PM</span></span></td><td><span class="col"><span class="">Zara Hussain</span><span class="t-cap muted">DHA Ph 6</span></span></td><td>Kitchen</td><td class="c-danger w7">Not assigned</td><td><span class="col"><span class="">Rs 3,000</span><span class="t-cap muted">JazzCash</span></span></td><td><span class="tag tag-d">Unassigned</span></td><td><a href="a-dispatch.dc.html" class="btn btn-outline btn-xs">Dispatch</a></td></tr>
+            <tr><td><span class="col"><span class="w7">#MA-20517</span><span class="t-cap muted">10:00 AM</span></span></td><td><span class="col"><span class="">Ayesha Khan</span><span class="t-cap muted">DHA Ph 5</span></span></td><td>Deep clean + fridge</td><td><span class="who"><img class="av av32" src="/_blob/1424eb28c0f451354b7bb8265bbc3517" alt=""><span>Nasreen, Kausar</span></span></td><td><span class="col"><span class="">Rs 6,150</span><span class="t-cap muted">Cash</span></span></td><td><span class="tag tag-p">In progress</span></td><td><a href="a-booking-detail.dc.html" class="ibtn sm" aria-label="Open"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></td></tr>
+            <tr><td><span class="col"><span class="w7">#MA-20521</span><span class="t-cap muted">10:00 AM</span></span></td><td><span class="col"><span class="">Bilal Ahmed</span><span class="t-cap muted">Gulberg 3</span></span></td><td>Safai + bartan</td><td><span class="who"><img class="av av32" src="/_blob/7ce395843fb9fe42183f35ef3b1e184d" alt=""><span>Shazia Bibi</span></span></td><td><span class="col"><span class="">Rs 2,400</span><span class="t-cap muted">Wallet</span></span></td><td><span class="tag tag-p">Raste mein</span></td><td><a href="a-booking-detail.dc.html" class="ibtn sm" aria-label="Open"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></td></tr>
+            <tr><td><span class="col"><span class="w7">#MA-20502</span><span class="t-cap muted">8:00 AM</span></span></td><td><span class="col"><span class="">Sana Rafiq</span><span class="t-cap muted">Gulberg</span></span></td><td>Dawat help</td><td><span class="who"><img class="av av32" src="/_blob/9dfaaa2700936af62afee3a624b23a2c" alt=""><span>Kausar Bibi</span></span></td><td><span class="col"><span class="">Rs 3,200</span><span class="t-cap muted">Cash</span></span></td><td><span class="tag tag-s">Completed</span></td><td><a href="a-booking-detail.dc.html" class="ibtn sm" aria-label="Open"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></td></tr>
+            <tr><td><span class="col"><span class="w7">#MA-20498</span><span class="t-cap muted">9:00 AM</span></span></td><td><span class="col"><span class="">Maryam Kamal</span><span class="t-cap muted">Askari 11</span></span></td><td>Bathroom ×2</td><td><span class="who"><img class="av av32" src="/_blob/4cde2602da3144dc6e266f1eefb39c68" alt=""><span>Rukhsana P.</span></span></td><td><span class="col"><span class="">Rs 5,000</span><span class="t-cap muted">Card</span></span></td><td><span class="tag tag-s">Completed</span></td><td><a href="a-booking-detail.dc.html" class="ibtn sm" aria-label="Open"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></td></tr>
+            <tr><td><span class="col"><span class="w7">#MA-20490</span><span class="t-cap muted">11:00 AM</span></span></td><td><span class="col"><span class="">Hina Nadeem</span><span class="t-cap muted">Cantt</span></span></td><td>Safai</td><td class="muted">—</td><td><span class="col"><span class="">Rs 2,400</span><span class="t-cap muted">Refunded</span></span></td><td><span class="tag tag-d">Cancelled · customer</span></td><td><a href="a-booking-detail.dc.html" class="ibtn sm" aria-label="Open"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></td></tr>
+          </tbody>
+        </table></div>
+        <div class="pager"><span>Showing 7 of 48</span><span class="pg"><span>‹</span><span class="on">1</span><span>2</span><span>…</span><span>7</span><span>›</span></span></div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add emergency contact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="under"><div class="sk" style="height: 44px"></div><div class="sk" style="height: 96px"></div><div class="sk" style="height: 146px"></div><div class="sk" style="height: 130px"></div></div>
+  <a href="c-safety.dc.html" class="scrim" aria-label="Band karein"></a>
+  <div class="sheet">
+    <span class="grabber"></span>
+    <div class="row between"><h2 class="t-h2">Emergency contact</h2><a href="c-safety.dc.html" class="ibtn sm" aria-label="Band karein"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a></div>
+    <div class="field"><label class="label" for="nm">Naam</label><div class="input focus"><input id="nm" value="Saad Khan"><span class="caret" style="height: 20px"></span></div></div>
+    <div class="col g8"><span class="label">Rishta</span><div class="row wrap g8"><span class="chip">Shohar</span><span class="chip on">Bhai</span><span class="chip">Walid / walida</span><span class="chip">Dost</span></div></div>
+    <div class="field"><label class="label" for="ph">Mobile</label><div class="input"><span class="prefix">+92</span><input id="ph" value="333 4455667"></div></div>
+    <div class="row between"><span class="col"><span class="t-sm w7">SOS pe SMS + WhatsApp</span><span class="t-cap muted">Live location ke saath</span></span><span class="switch on"></span></div>
+    <a href="c-safety.dc.html" class="btn btn-primary btn-lg btn-block">Save karein</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

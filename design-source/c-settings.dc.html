@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 960px">
+  <div class="appbar">
+    <a href="c-profile.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">Settings</span>
+  </div>
+  <div class="content" style="gap: 12px">
+    <span class="t-micro muted">General</span>
+    <div class="list">
+      <a href="c-language.dc.html" class="li" style="min-height: 56px"><span class="ibox sm bg-p"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span><span class="t-sm w7 grow">Zuban</span><span class="t-cap muted">Roman Urdu</span><svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+      <div class="li" style="min-height: 56px"><span class="ibox sm bg-p"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></span><span class="t-sm w7 grow">Shehar</span><span class="t-cap muted">Lahore</span><svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></div>
+    </div>
+    <span class="t-micro muted" style="margin-top: 8px">Notifications</span>
+    <div class="list">
+      <div class="li" style="min-height: 56px"><span class="col grow"><span class="t-sm w7">Push notifications</span><span class="t-cap muted">Booking, attendance, payments</span></span><span class="switch on"></span></div>
+      <div class="li" style="min-height: 56px"><span class="col grow"><span class="t-sm w7">WhatsApp updates</span><span class="t-cap muted">Masi pohnchi, salary reminder</span></span><span class="switch on"></span></div>
+      <div class="li" style="min-height: 56px"><span class="col grow"><span class="t-sm w7">Offers aur promos</span></span><span class="switch"></span></div>
+    </div>
+    <span class="t-micro muted" style="margin-top: 8px">Privacy &amp; security</span>
+    <div class="list">
+      <div class="li" style="min-height: 56px"><span class="col grow"><span class="t-sm w7">Attendance location</span><span class="t-cap muted">Masi ke check-in pe ghar ki location match</span></span><span class="switch on"></span></div>
+      <a href="c-legal.dc.html" class="li" style="min-height: 56px"><span class="t-sm w7 grow">Privacy policy</span><svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+      <a href="c-legal.dc.html" class="li" style="min-height: 56px"><span class="t-sm w7 grow">Terms &amp; conditions</span><svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+      <a href="c-modal-delete.dc.html" class="li" style="min-height: 56px"><span class="t-sm w7 grow c-danger">Account delete karein</span><svg class="ic s18 c-danger" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

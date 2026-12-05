@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New course modal</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="training" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top"><div class="ttl"><span class="crumb">Content</span><h1>Training</h1></div></header>
+    <div class="adm-body"><div class="kpis"><div class="sk" style="height: 100px"></div><div class="sk" style="height: 100px"></div><div class="sk" style="height: 100px"></div><div class="sk" style="height: 100px"></div></div><div class="split"><div class="main"><div class="sk" style="height: 420px"></div></div><div class="aside"><div class="sk" style="height: 420px"></div></div></div></div>
+  </main>
+  <a href="a-training.dc.html" class="scrim" aria-label="Band karein"></a>
+  <div class="desk-modal" role="dialog" aria-label="Naya course" style="top: 80px">
+    <div class="mh"><div class="col"><span class="t-h2">Naya course</span><span class="t-cap muted">Phir lessons aur quiz add karein</span></div><a href="a-training.dc.html" class="ibtn sm" aria-label="Band karein"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a></div>
+    <div class="mb">
+      <div class="field"><label class="label" for="c1">Course ka naam</label><div class="input focus"><input id="c1" value="Kapre aur istri — sahi tareeqa"></div></div>
+      <div class="grid2" style="gap: 12px"><div class="field"><span class="label">Skill</span><div class="dd dd-lg">Kapre / istri<svg class="ic s14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div></div><div class="field"><span class="label">Format</span><div class="seg" style="height: 52px"><span class="on">Video</span><span>In-person</span></div></div></div>
+      <div class="grid2" style="gap: 12px"><div class="field"><span class="label">Zaroori hai?</span><div class="seg" style="height: 44px"><span>Required</span><span class="on">Optional</span></div></div><div class="field"><label class="label" for="c2">Badge benefit</label><div class="input" style="height: 44px"><span class="muted">+ Rs</span><input id="c2" value="1,000"><span class="muted">/ mo</span></div></div></div>
+      <div class="field"><span class="label">Zubanein</span><div class="row wrap g8"><span class="chip on">Roman Urdu voice</span><span class="chip on">Urdu (اردو)</span><span class="chip">Punjabi voice</span></div></div>
+    </div>
+    <div class="mf"><a href="a-training.dc.html" class="btn btn-outline btn-sm">Cancel</a><a href="a-training.dc.html" class="btn btn-primary btn-sm">Course banayein · lessons add</a></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

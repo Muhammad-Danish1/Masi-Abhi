@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking detail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 1180px">
+  <div class="appbar">
+    <a href="c-bookings.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">Booking detail<span class="sub">#MA-20481</span></span>
+    <a href="c-help.dc.html" class="ibtn" aria-label="Help"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"></path></svg></a>
+  </div>
+  <div class="content" style="gap: 16px">
+    <div class="card col g16 p16">
+      <div class="row g12">
+        <img class="av av56" src="/_blob/7ce395843fb9fe42183f35ef3b1e184d" alt="">
+        <div class="col grow"><span class="t-h3" style="font-size: 16px">Trial day — Shazia Bibi</span><span class="t-cap muted">Haf, 22 Nov · 9:00 AM – 12:00 PM</span></div>
+        <span class="tag tag-s pill">Mukammal</span>
+      </div>
+      <div class="grid2" style="gap: 8px">
+        <a href="c-call.dc.html" class="btn btn-soft btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Call</a>
+        <a href="c-chat.dc.html" class="btn btn-soft btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Chat</a>
+      </div>
+    </div>
+    <a href="c-trial-feedback.dc.html" class="card-primary row g12 p16">
+      <span class="ibox bg-aa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></span>
+      <span class="col grow"><span class="t-h3">Trial kaisa raha?</span><span class="t-cap c-soft">Feedback dein aur Shazia ko hire karein</span></span>
+      <svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </a>
+    <div class="card col g16 p16">
+      <span class="t-h3">Status</span>
+      <div class="tl">
+        <div class="tl-i done"><span class="tl-d"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="col grow"><span class="t-sm w7">Booking ho gayi</span><span class="t-cap muted">20 Nov · 4:12 PM · JazzCash se paid</span></span></div>
+        <div class="tl-i done"><span class="tl-d"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="col grow"><span class="t-sm w7">Masi pohnch gayi</span><span class="t-cap muted">8:58 AM · start code se check-in</span></span></div>
+        <div class="tl-i done"><span class="tl-d"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="col grow"><span class="t-sm w7">Kaam shuru</span><span class="t-cap muted">9:02 AM</span></span></div>
+        <div class="tl-i done"><span class="tl-d"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="col grow"><span class="t-sm w7">Kaam khatam</span><span class="t-cap muted">12:04 PM · 3 ghante 2 minute</span></span></div>
+      </div>
+    </div>
+    <div class="card col g12 p16">
+      <span class="t-h3">Detail</span>
+      <div class="kv"><span>Address</span><span>House 24, DHA Ph 5</span></div>
+      <div class="kv"><span>Kaam</span><span>Jharu, bartan, kapre, khana</span></div>
+      <div class="kv"><span>Payment</span><span>JazzCash ••567</span></div>
+    </div>
+    <div class="card col g12 p16">
+      <div class="sec"><span class="t-h3">Receipt</span><button class="row g4 link"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>PDF</button></div>
+      <div class="kv"><span>Trial fee</span><span>Rs 1,500</span></div>
+      <div class="kv"><span>Platform fee</span><span>Rs 200</span></div>
+      <div class="kv"><span>Promo FIRST200</span><span class="c-success">− Rs 200</span></div>
+      <div class="dash"></div>
+      <div class="kv total"><span>Total paid</span><span>Rs 1,500</span></div>
+    </div>
+    <div class="grid2">
+      <a href="c-report.dc.html" class="btn btn-danger-outline btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><path d="M4 22v-7"></path></svg>Masla report</a>
+      <a href="c-trial-book.dc.html" class="btn btn-outline btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>Dobara book</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1180}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

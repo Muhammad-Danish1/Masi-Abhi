@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CNIC verification</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="appbar">
+    <a href="c-profile-setup.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">CNIC verification</span>
+    <span class="tag tag-m pill">2 / 4</span>
+  </div>
+  <div class="steps px"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+  <div class="content" style="padding-top: 24px">
+    <div class="card-soft row ai-s g12 p14">
+      <span class="ibox sm bg-w"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg></span>
+      <div class="col g2 grow"><span class="t-sm w7 c-primary">Ye kyun zaroori hai?</span><span class="t-cap" style="color: #2C4F4A">Masiyon ki hifazat ke liye har ghar bhi verified hota hai. Aap ki details sirf NADRA verification ke liye use hongi.</span></div>
+    </div>
+    <div class="field">
+      <label class="label" for="cn">CNIC number</label>
+      <div class="input focus"><input id="cn" value="35202-1234567-8" class="t-num"></div>
+    </div>
+    <div class="col g8">
+      <span class="label">CNIC ki photos</span>
+      <div class="grid2">
+        <div class="col g8">
+          <div class="rel" style="height: 120px; border-radius: 16px; background: #DCEBE1; padding: 14px; overflow: hidden">
+            <div class="row g8"><span style="width: 34px; height: 42px; border-radius: 6px; background: #B7CFC0"></span><div class="col g6 grow"><span style="height: 6px; width: 70%; border-radius: 3px; background: #A9C4B3"></span><span style="height: 6px; width: 90%; border-radius: 3px; background: #A9C4B3"></span><span style="height: 6px; width: 50%; border-radius: 3px; background: #A9C4B3"></span></div></div>
+            <span style="position: absolute; left: 14px; right: 14px; bottom: 16px; height: 6px; border-radius: 3px; background: #A9C4B3"></span>
+            <span class="ibox sm circle" style="position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; background: #1E7A46; color: #fff"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+          </div>
+          <div class="row between"><span class="t-cap w7">Front side</span><button class="link" style="font-size: 12px">Badlein</button></div>
+        </div>
+        <div class="col g8">
+          <button class="upload" style="height: 120px">
+            <span class="ibox sm bg-p"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></span>
+            <span class="t-cap w7 c-primary">Photo lein</span>
+          </button>
+          <span class="t-cap w7">Back side</span>
+        </div>
+      </div>
+      <span class="hint">Saaf aur roshni mein photo lein. Koi corner na kate.</span>
+    </div>
+  </div>
+  <div class="footer">
+    <a href="c-location.dc.html" class="btn btn-primary btn-lg btn-block">Aage</a>
+    <a href="c-location.dc.html" class="btn btn-ghost btn-block" style="height: 36px">Baad mein karein</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

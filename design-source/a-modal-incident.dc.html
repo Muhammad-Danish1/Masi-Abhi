@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Close SOS incident modal</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="safety" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top"><div class="ttl"><span class="crumb">Support</span><h1>Safety, SOS &amp; blacklist</h1></div></header>
+    <div class="adm-body"><div class="sk" style="height: 300px"></div><div class="split"><div class="main"><div class="sk" style="height: 280px"></div></div><div class="aside"><div class="sk" style="height: 280px"></div></div></div></div>
+  </main>
+  <a href="a-safety.dc.html" class="scrim" aria-label="Band karein"></a>
+  <div class="desk-modal" role="dialog" aria-label="SOS band karein" style="width: 620px; top: 80px">
+    <div class="mh"><div class="col"><span class="t-h2">SOS-061 band karein</span><span class="t-cap muted">Nasreen Akhtar · 22 min · Gulberg 3</span></div><a href="a-safety.dc.html" class="ibtn sm" aria-label="Band karein"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a></div>
+    <div class="mb">
+      <div class="card-soft row g10 p12"><svg class="ic s18 c-primary" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="t-sm w7 c-primary">Masi ne call pe tasdeeq ki: "Main ghar se nikal aayi hoon, mehfooz hoon"</span></div>
+      <div class="field"><span class="label">Kya hua?</span>
+        <button class="opt" style="padding: 12px 14px"><span class="radio"></span><span class="t-sm w7">Ghalti se dab gaya (false alarm)</span></button>
+        <button class="opt on" style="padding: 12px 14px"><span class="radio on"></span><span class="t-sm w7">Asal masla · masi mehfooz nikal aayi</span></button>
+        <button class="opt" style="padding: 12px 14px"><span class="radio"></span><span class="t-sm w7">Police shamil hui · FIR / report</span></button>
+      </div>
+      <div class="col g10 t-sm">
+        <span class="label">Agla qadam</span>
+        <span class="row g10"><span class="check on"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Customer ko suspend + investigation</span>
+        <span class="row g10"><span class="check on"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Masi ko aaj ki poori payment (Masi Abhi se)</span>
+        <span class="row g10"><span class="check on"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>24 ghante baad wellbeing call</span>
+      </div>
+      <div class="field"><label class="label" for="in">Incident report</label><div class="input ta" style="height: 88px"><textarea id="in">Customer ne kaam ke dauran bad-tameezi ki. Masi ne SOS dabaya, team ne 1 min mein call ki, masi 6 min mein bahar aa gayi.</textarea></div></div>
+    </div>
+    <div class="mf"><a href="a-safety.dc.html" class="btn btn-outline btn-sm">Cancel</a><a href="a-modal-block.dc.html" class="btn btn-primary btn-sm">Band karein &amp; customer suspend</a></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

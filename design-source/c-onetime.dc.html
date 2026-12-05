@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One-time booking</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 1120px">
+  <div class="appbar">
+    <a href="c-home.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">One-time booking</span>
+  </div>
+  <div class="content">
+    <div class="seg"><span><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>Abhi chahiye</span><span class="on"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>Schedule</span></div>
+    <div class="row g8" style="margin-right: -20px"><span class="chip on">Deep cleaning</span><span class="chip">Regular safai</span><span class="chip">Event help</span><span class="chip">Cook</span></div>
+    <div class="col g10">
+      <span class="label">Package</span>
+      <button class="opt on" style="padding: 12px"><img src="/_blob/f5abcaf2e45b9a3b04dc8409adb630ec" alt="" style="width: 60px; height: 60px; border-radius: 12px; object-fit: cover"><span class="col grow"><span class="t-h3">Poora ghar</span><span class="t-cap muted">5 ghante · 2 masiyan · 4 kamre tak</span><span class="t-sm w8" style="margin-top: 2px">Rs 6,500</span></span><span class="radio on"></span></button>
+      <button class="opt" style="padding: 12px"><img src="/_blob/cd876dc2c4d2972e2d372300aff1be72" alt="" style="width: 60px; height: 60px; border-radius: 12px; object-fit: cover"><span class="col grow"><span class="t-h3">Kitchen deep clean</span><span class="t-cap muted">3 ghante · 1 masi · chimney, cabinets</span><span class="t-sm w8" style="margin-top: 2px">Rs 3,000</span></span><span class="radio"></span></button>
+      <button class="opt" style="padding: 12px"><img src="/_blob/3ebefaabc9a5a283068995cab018f80c" alt="" style="width: 60px; height: 60px; border-radius: 12px; object-fit: cover"><span class="col grow"><span class="t-h3">Bathroom</span><span class="t-cap muted">Har bathroom · tiles, fittings</span><span class="t-sm w8" style="margin-top: 2px">Rs 2,500</span></span><span class="radio"></span></button>
+    </div>
+    <div class="col g10">
+      <span class="label">Add-ons</span>
+      <div class="list">
+        <div class="li" style="min-height: 56px"><span class="check on"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="t-sm w6 grow">Fridge andar se</span><span class="t-sm w7">+ Rs 800</span></div>
+        <div class="li" style="min-height: 56px"><span class="check"></span><span class="t-sm w6 grow">Khirkiyan aur shishay</span><span class="t-sm w7">+ Rs 1,000</span></div>
+      </div>
+    </div>
+    <div class="col g10">
+      <span class="label">Date</span>
+      <div class="row g8" style="margin-right: -20px">
+        <span class="dchip"><span class="dw">Haf</span><span class="dn">22</span><span class="dw">Kal</span></span>
+        <span class="dchip on"><span class="dw">Itw</span><span class="dn">23</span><span class="dw">Nov</span></span>
+        <span class="dchip"><span class="dw">Pir</span><span class="dn">24</span><span class="dw">Nov</span></span>
+        <span class="dchip"><span class="dw">Man</span><span class="dn">25</span><span class="dw">Nov</span></span>
+        <span class="dchip"><span class="dw">Bud</span><span class="dn">26</span><span class="dw">Nov</span></span>
+        <span class="dchip"><span class="dw">Jmr</span><span class="dn">27</span><span class="dw">Nov</span></span>
+      </div>
+    </div>
+    <div class="col g10">
+      <span class="label">Waqt</span>
+      <div class="grid3" style="gap: 10px"><span class="slot">8:00 AM</span><span class="slot on">10:00 AM</span><span class="slot off">12:00 PM</span><span class="slot">2:00 PM</span><span class="slot">4:00 PM</span><span class="slot off">6:00 PM</span></div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="row between"><span class="col"><span class="t-cap muted">Itw, 23 Nov · 10:00 AM</span><span class="t-h3">Rs 7,300</span></span><span class="t-cap muted">Package + 1 add-on</span></div>
+    <a href="c-onetime-checkout.dc.html" class="btn btn-primary btn-lg btn-block">Aage</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1120}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

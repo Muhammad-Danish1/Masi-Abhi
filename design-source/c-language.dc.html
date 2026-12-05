@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Language</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Nastaliq+Urdu:wght@600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="appbar">
+    <a href="c-splash.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+  </div>
+  <div class="content" style="gap: 24px">
+    <div class="col g8">
+      <span class="ibox lg bg-p"><svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>
+      <h1 class="t-h1" style="margin-top: 8px">Apni zuban chunein</h1>
+      <p class="t-body muted">Choose your language. Baad mein Settings se badal sakte hain.</p>
+    </div>
+    <div class="col g12">
+      <button class="opt">
+        <span class="ibox bg-m t-h3">En</span>
+        <span class="col grow"><span class="t-h3">English</span><span class="t-cap muted">Welcome to Masi Abhi</span></span>
+        <span class="radio"></span>
+      </button>
+      <button class="opt on">
+        <span class="ibox bg-pp t-h3">Ur</span>
+        <span class="col grow"><span class="t-h3">Roman Urdu</span><span class="t-cap muted">Masi Abhi mein khush aamdeed</span></span>
+        <span class="radio on"></span>
+      </button>
+      <button class="opt">
+        <span class="ibox bg-m" style="font-family: 'Noto Nastaliq Urdu', serif; font-size: 16px; line-height: 1">اُ</span>
+        <span class="col grow"><span class="t-h3" style="font-family: 'Noto Nastaliq Urdu', serif; font-weight: 600; line-height: 1.9">اردو</span><span class="t-cap muted">Urdu script · Nastaliq</span></span>
+        <span class="radio"></span>
+      </button>
+    </div>
+    <div class="card row g12 p16">
+      <span class="ibox lg bg-a"><svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></span>
+      <span class="col grow"><span class="t-h3">Awaaz mein madad</span><span class="t-cap muted">Har screen pe "Sunein" button — parhna zaroori nahi</span></span>
+      <span class="switch on"></span>
+    </div>
+  </div>
+  <div class="footer clear">
+    <a href="c-login.dc.html" class="btn btn-primary btn-lg btn-block">Jaari rakhein</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

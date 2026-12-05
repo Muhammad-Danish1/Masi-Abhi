@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My attendance</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 960px">
+  <div class="appbar">
+    <a href="w-home.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">Meri haazri<span class="sub">Ayesha Khan · monthly</span></span>
+    <button class="btn btn-outline btn-sm">Nov<svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+  </div>
+  <div class="content" style="gap: 16px">
+    <div class="grid3" style="gap: 10px">
+      <div class="card col g2" style="padding: 10px 12px"><span class="row g6 t-cap muted"><span style="width: 8px; height: 8px; border-radius: 3px; background: #0E5A52"></span>Haazir</span><span class="t-h2">15</span></div>
+      <div class="card col g2" style="padding: 10px 12px"><span class="row g6 t-cap muted"><span style="width: 8px; height: 8px; border-radius: 3px; background: #E0A22E"></span>Chhutti</span><span class="t-h2">2</span></div>
+      <div class="card col g2" style="padding: 10px 12px"><span class="row g6 t-cap muted"><span style="width: 8px; height: 8px; border-radius: 3px; background: #C8372D"></span>Ghair haazir</span><span class="t-h2">1</span></div>
+    </div>
+    <div class="card col g12 p14">
+      <div class="grid7 cal">
+        <span class="wk">Itw</span><span class="wk">Pir</span><span class="wk">Man</span><span class="wk">Bud</span><span class="wk">Jmr</span><span class="wk">Jum</span><span class="wk">Haf</span>
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="30"><span class="{{d.cls}}">{{d.n}}</span></sc-for>
+      </div>
+    </div>
+    <div class="card-accent col g10 p16">
+      <div class="row between"><span class="row g8 t-sm w7"><svg class="ic s18 c-accent" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"></path></svg>Poori haazri bonus</span><span class="t-sm w8 c-success">Rs 1,000</span></div>
+      <div class="progress a"><span style="width: 83%"></span></div>
+      <span class="t-cap" style="color: #6B4A0E">Is mahine 1 ghair haazri hai — agle mahine poori haazri pe bonus milega</span>
+    </div>
+    <div class="list">
+      <div class="li" style="min-height: 56px"><span class="col grow"><span class="t-sm w7">Aaj · Haf 21</span><span class="t-cap muted">8:58 AM – 12:04 PM</span></span><span class="tag tag-s">Waqt pe</span></div>
+      <div class="li" style="min-height: 56px"><span class="col grow"><span class="t-sm w7">Jum 20</span><span class="t-cap muted">9:07 AM – 12:02 PM</span></span><span class="tag tag-a">7 min late</span></div>
+      <div class="li" style="min-height: 56px"><span class="col grow"><span class="t-sm w7">Man 17</span><span class="t-cap muted">Bina bataye</span></span><span class="tag tag-d">Ghair haazir</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const leave = [10, 11], absent = [17], today = 21, days = [];
+    for (let n = 1; n <= 30; n++) {
+      const sun = (n - 1) % 7 === 0;
+      let cls = '';
+      if (n === today) cls = 'd-today';
+      else if (sun) cls = 'd-off';
+      else if (n < today && leave.includes(n)) cls = 'd-l';
+      else if (n < today && absent.includes(n)) cls = 'd-a';
+      else if (n < today) cls = 'd-p';
+      days.push({ n, cls });
+    }
+    return { days };
+  }
+}
+</script>
+</body>
+</html>

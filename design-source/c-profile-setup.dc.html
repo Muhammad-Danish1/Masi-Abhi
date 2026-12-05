@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile setup</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="appbar">
+    <a href="c-onboard-3.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">Profile banayein</span>
+    <span class="tag tag-m pill">1 / 4</span>
+  </div>
+  <div class="steps px"><span class="on"></span><span></span><span></span><span></span></div>
+  <div class="content" style="padding-top: 24px; gap: 20px">
+    <div class="col ai-c g8">
+      <div class="rel">
+        <span class="ibox circle bg-m" style="width: 96px; height: 96px"><svg class="ic s32 faint" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></span>
+        <button class="ibtn sm primary round" aria-label="Photo lagayein" style="position: absolute; right: -2px; bottom: -2px; border: 3px solid #FAF7F2; width: 36px; height: 36px"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></button>
+      </div>
+      <span class="t-cap muted">Profile photo (optional)</span>
+    </div>
+    <div class="field">
+      <label class="label" for="nm">Poora naam</label>
+      <div class="input focus"><input id="nm" value="Ayesha Khan"><span class="caret" style="height: 22px"></span></div>
+    </div>
+    <div class="field">
+      <label class="label" for="em">Email <span class="opt-t">(optional)</span></label>
+      <div class="input"><input id="em" placeholder="aap@email.com"></div>
+    </div>
+    <div class="field">
+      <span class="label">Shehar</span>
+      <button class="input"><span class="grow" style="text-align: left">Lahore</span><svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+    </div>
+    <div class="field">
+      <label class="label" for="rf">Referral code <span class="opt-t">(optional)</span></label>
+      <div class="input"><svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"></path></svg><input id="rf" placeholder="Dost ka code ho to likhein"></div>
+    </div>
+  </div>
+  <div class="footer">
+    <a href="c-cnic.dc.html" class="btn btn-primary btn-lg btn-block">Aage</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

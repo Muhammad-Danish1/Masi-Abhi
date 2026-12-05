@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin payments</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="payments" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top">
+      <div class="ttl"><span class="crumb">Money</span><h1>Payments &amp; payouts</h1></div>
+      <label class="a-search"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input placeholder="Transaction ID, naam" aria-label="Search payments"></label>
+      <span class="dd">November 2026<svg class="ic s14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+      <button class="btn btn-outline btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Export</button>
+    </header>
+    <div class="adm-body">
+      <div class="kpis">
+        <div class="kpi"><span class="k">Collected · Nov</span><span class="v">Rs 28.6L</span><span class="up">▲ 9%</span></div>
+        <div class="kpi"><span class="k">Payout requests</span><span class="v">38</span><span class="muted t-cap w7">Rs 1.42L pending</span></div>
+        <div class="kpi"><span class="k">Cash dues (workers)</span><span class="v">Rs 64,300</span><span class="down">92 workers · 6 over limit</span></div>
+        <div class="kpi"><span class="k">Refunds · Nov</span><span class="v">Rs 18,400</span><span class="muted t-cap w7">11 refunds</span></div>
+        <div class="kpi"><span class="k">Failed payouts</span><span class="v" style="color: #B42318">2</span><span class="down">retry needed</span></div>
+      </div>
+      <div class="split">
+        <section class="panel main">
+          <div class="panel-h">
+            <div class="tabs" style="padding: 0; border: 0"><span>Transactions</span><span class="on">Payout requests · 38</span><span>Cash dues</span><span>Refunds &amp; claims</span></div>
+            <button class="btn btn-primary btn-sm">3 approve karein</button>
+          </div>
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th><span class="check"></span></th><th>Worker</th><th>Amount</th><th>To</th><th>Wallet after</th><th>Dues</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr class="hl"><td><span class="check on"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></td><td><span class="who"><img class="av av32" src="/_blob/7ce395843fb9fe42183f35ef3b1e184d" alt=""><span class="col"><span class="n">Shazia Bibi</span><span class="s">10 min pehle</span></span></span></td><td class="w7">Rs 3,000</td><td>JazzCash ••321</td><td>Rs 850</td><td>Rs 480</td><td><span class="tag tag-a">Pending</span></td></tr>
+              <tr class="hl"><td><span class="check on"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></td><td><span class="who"><img class="av av32" src="/_blob/9dfaaa2700936af62afee3a624b23a2c" alt=""><span class="col"><span class="n">Kausar Bibi</span><span class="s">35 min pehle</span></span></span></td><td class="w7">Rs 5,200</td><td>Easypaisa ••118</td><td>Rs 0</td><td>—</td><td><span class="tag tag-a">Pending</span></td></tr>
+              <tr class="hl"><td><span class="check on"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></td><td><span class="who"><img class="av av32" src="/_blob/1424eb28c0f451354b7bb8265bbc3517" alt=""><span class="col"><span class="n">Nasreen Akhtar</span><span class="s">1 h pehle</span></span></span></td><td class="w7">Rs 2,400</td><td>JazzCash ••903</td><td>Rs 1,150</td><td>—</td><td><span class="tag tag-a">Pending</span></td></tr>
+              <tr><td><span class="check"></span></td><td><span class="who"><img class="av av32" src="/_blob/4cde2602da3144dc6e266f1eefb39c68" alt=""><span class="col"><span class="n">Rukhsana P.</span><span class="s">2 h pehle</span></span></span></td><td class="w7">Rs 4,000</td><td>JazzCash ••560</td><td>Rs 300</td><td>—</td><td><span class="col g2"><span class="tag tag-d">Failed</span><span class="t-cap muted">Galat number</span></span></td></tr>
+              <tr><td><span class="check"></span></td><td><span class="who"><span class="ibox circle bg-a t-cap w8" style="width: 32px; height: 32px">RB</span><span class="col"><span class="n">Rubina Bibi</span><span class="s">3 h pehle</span></span></span></td><td class="w7">Rs 6,000</td><td>Bank · MCB ••4410</td><td>Rs 200</td><td class="c-danger w7">Rs 1,620</td><td><span class="col g2"><span class="tag tag-d">Hold</span><span class="t-cap muted">Dues &gt; limit</span></span></td></tr>
+            </tbody>
+          </table></div>
+          <div class="pager"><span>Showing 5 of 38</span><span class="pg"><span>‹</span><span class="on">1</span><span>2</span><span>…</span><span>8</span><span>›</span></span></div>
+        </section>
+        <div class="aside">
+          <section class="panel">
+            <div class="panel-h"><h2>Money in · Nov</h2></div>
+            <div class="panel-b col g12">
+              <div class="kv"><span class="row g8"><span style="width: 10px; height: 10px; border-radius: 3px; background: #008A78"></span>Placement fees</span><span>Rs 15.0L</span></div>
+              <div class="kv"><span class="row g8"><span style="width: 10px; height: 10px; border-radius: 3px; background: #C9790E"></span>Booking commission</span><span>Rs 9.0L</span></div>
+              <div class="kv"><span class="row g8"><span style="width: 10px; height: 10px; border-radius: 3px; background: #5B6FD6"></span>Subscriptions</span><span>Rs 4.6L</span></div>
+              <div class="dash"></div>
+              <div class="kv total"><span>Total</span><span>Rs 28.6L</span></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>Refunds &amp; claims</h2><a href="a-modal-refund.dc.html" class="link">1 review</a></div>
+            <div class="panel-b col g10 t-sm">
+              <a href="a-modal-refund.dc.html" class="card col g4 p12"><span class="row between"><b>#TK-3381 · Ayesha K.</b><span class="tag tag-a">Claim</span></span><span class="t-cap muted">Microwave plate · Rs 3,500 · masi ne maana</span></a>
+              <div class="card col g4 p12"><span class="row between"><b>#MA-20490 · Hina N.</b><span class="tag tag-s">Refunded</span></span><span class="t-cap muted">Cancelled before assign · Rs 2,400</span></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>Settlement</h2></div>
+            <div class="panel-b col g10">
+              <div class="kv"><span>JazzCash balance</span><span>Rs 3.2L</span></div>
+              <div class="kv"><span>Easypaisa balance</span><span>Rs 1.1L</span></div>
+              <div class="kv"><span>Next bank sweep</span><span>Pir · 10 AM</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

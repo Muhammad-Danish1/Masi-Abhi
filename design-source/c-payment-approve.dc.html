@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JazzCash approval</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="appbar">
+    <a href="c-checkout.dc.html" class="ibtn" aria-label="Band karein"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a>
+    <span class="title">Payment</span>
+  </div>
+  <div class="col ai-c px" style="padding-top: 24px">
+    <div class="rel" style="width: 168px; height: 168px">
+      <svg width="168" height="168" viewBox="0 0 168 168" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="84" cy="84" r="78" fill="none" stroke="#EFEAE2" stroke-width="8"></circle><circle cx="84" cy="84" r="78" fill="none" stroke="#F4B03E" stroke-width="8" stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="150" transform="rotate(-90 84 84)"></circle></svg>
+      <div class="col ai-c jc g2" style="position: absolute; inset: 0">
+        <svg class="ic s32 c-primary" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>
+        <span class="t-h1 t-num">1:42</span>
+        <span class="t-cap muted">baqi waqt</span>
+      </div>
+    </div>
+    <h1 class="t-h1 tc" style="margin-top: 28px">JazzCash app mein approve karein</h1>
+    <p class="t-body muted tc" style="margin-top: 8px">0300 •••• 567 pe Rs 1,500 ki payment request bheji gayi hai.</p>
+  </div>
+  <div class="card col g16 p16" style="margin: 28px 20px 0">
+    <div class="row g12"><span class="ibox sm circle bg-pp t-cap w8" style="width: 28px; height: 28px">1</span><span class="t-sm w6">JazzCash app kholein</span></div>
+    <div class="row g12"><span class="ibox sm circle bg-pp t-cap w8" style="width: 28px; height: 28px">2</span><span class="t-sm w6">"Masi Abhi" ki request pe tap karein</span></div>
+    <div class="row g12"><span class="ibox sm circle bg-pp t-cap w8" style="width: 28px; height: 28px">3</span><span class="t-sm w6">MPIN daal kar approve karein</span></div>
+  </div>
+  <div class="footer clear">
+    <a href="c-booking-confirmed.dc.html" class="btn btn-primary btn-lg btn-block">Maine approve kar diya</a>
+    <a href="c-payment-failed.dc.html" class="btn btn-ghost btn-block" style="height: 36px">Approve nahi ho raha?</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

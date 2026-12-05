@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Worker SOS</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px; background: #FFF6F4">
+  <div class="appbar">
+    <a href="w-home.dc.html" class="ibtn" aria-label="Band karein"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a>
+    <span class="title">Emergency</span>
+    <button class="ibtn round accent" aria-label="Awaaz mein sunein"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+  </div>
+  <div class="col ai-c px">
+    <div class="rel" style="width: 200px; height: 200px">
+      <span class="ring" style="inset: 0; background: rgba(200,55,45,.08); border-color: rgba(200,55,45,.2)"></span>
+      <span class="ring" style="inset: 24px; background: rgba(200,55,45,.14); border-color: rgba(200,55,45,.3)"></span>
+      <span class="sos col" style="position: absolute; inset: 48px; font-size: 26px; box-shadow: 0 10px 30px rgba(200,55,45,.4)">SOS<span class="t-cap w7" style="letter-spacing: 0; opacity: .9">Active</span></span>
+    </div>
+    <h1 class="t-h1 tc" style="margin-top: 20px">Ghabrayein nahi, madad aa rahi hai</h1>
+    <p class="t-sm muted tc" style="margin-top: 6px">Aap ki location safety team aur Aslam (shohar) ko bhej di gayi hai.</p>
+  </div>
+  <div class="col g10" style="padding: 20px 20px 0">
+    <a href="#" class="card row g12 p14"><span class="ibox bg-d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span><span class="col grow"><span class="t-sm w7">Police · 15</span><span class="t-cap muted">Foran call</span></span><svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+    <a href="#" class="card row g12 p14"><span class="ibox bg-d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span><span class="col grow"><span class="t-sm w7">Women helpline · 1043</span><span class="t-cap muted">Punjab · 24 ghante</span></span><svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+  </div>
+  <div class="footer clear">
+    <a href="w-report.dc.html" class="btn btn-outline btn-block">Main mehfooz hoon — SOS band karein</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

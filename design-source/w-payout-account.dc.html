@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payout account</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="appbar">
+    <a href="w-withdraw.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">Paise kahan aayein?</span>
+    <button class="ibtn round accent" aria-label="Awaaz mein sunein"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+  </div>
+  <div class="content">
+    <div class="seg"><span>JazzCash</span><span class="on">Easypaisa</span><span>Bank</span></div>
+    <div class="field"><label class="label" for="an">Easypaisa number</label><div class="input focus" style="height: 60px"><span class="prefix" style="font-size: 18px">+92</span><input id="an" value="345 1122334" style="font-size: 18px; font-weight: 700"><span class="caret" style="height: 22px"></span></div></div>
+    <div class="field"><span class="label">Account kis ke naam pe hai?</span><div class="input"><span class="grow">Shazia Bibi</span><span class="tag tag-s">CNIC se match</span></div><span class="hint">Naam aap ke CNIC wala hona chahiye</span></div>
+    <div class="card-accent row ai-s g10 p14"><svg class="ic s18 c-accent" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg><span class="t-cap" style="color: #6B4A0E">Tasdeeq ke liye is number pe Rs 1 bheja jayega. Kisi aur ke account mein paise nahi bheje ja sakte.</span></div>
+    <div class="row between"><span class="t-sm w7">Default account banayein</span><span class="switch on"></span></div>
+  </div>
+  <div class="footer">
+    <a href="w-withdraw.dc.html" class="btn btn-primary btn-lg btn-block">Account save karein</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin customer detail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="customers" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top">
+      <a href="a-customers.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+      <div class="ttl"><span class="crumb">Customers / #CU-10482</span><h1>Ayesha Khan</h1></div>
+      <button class="btn btn-outline btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>WhatsApp</button>
+      <a href="a-crm.dc.html" class="btn btn-outline btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Booking banayein</a>
+      <a href="a-modal-block.dc.html" class="btn btn-danger-outline btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m4.9 4.9 14.2 14.2"></path></svg>Block</a>
+    </header>
+    <div class="adm-body">
+      <div class="split">
+        <div class="main">
+          <section class="panel">
+            <div class="panel-b row wrap g24" style="align-items: flex-start">
+              <img class="av av80" src="/_blob/469a3b59009b520100ad8da30dde0fa4" alt="">
+              <div class="col g8 grow" style="min-width: 240px">
+                <div class="row wrap g8"><span class="t-h2">Ayesha Khan</span><span class="tag tag-s">✓ CNIC verified</span><span class="tag tag-p">Monthly</span><span class="tag tag-m">Basic plan</span></div>
+                <div class="row wrap t-sm muted" style="gap: 4px 20px"><span>+92 300 1234567</span><span>ayesha.k@email.com</span><span>Joined 12 Oct 2026</span></div>
+                <span class="t-sm"><b>Ghar:</b> House 24, Street 7, DHA Phase 5, Lahore · 4 kamre · 5 log (2 bachay, 1 buzurg)</span>
+              </div>
+              <div class="grid3" style="gap: 24px; flex: 1 1 100%; padding-top: 16px; border-top: 1px solid #F1EDE6">
+                <div class="col g2"><span class="t-cap muted">Bookings</span><span class="t-h2">6</span></div>
+                <div class="col g2"><span class="t-cap muted">Total spend</span><span class="t-h2">Rs 41,900</span></div>
+                <div class="col g2"><span class="t-cap muted">Masi rating</span><span class="t-h2">4.9</span></div>
+              </div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>Active placement</h2><a href="a-placements.dc.html" class="link">Pipeline mein dekhein</a></div>
+            <div class="panel-b row wrap g24">
+              <a href="a-worker-detail.dc.html" class="who" style="flex: 1 1 240px"><img class="av av48" src="/_blob/7ce395843fb9fe42183f35ef3b1e184d" alt=""><span class="col"><span class="n">Shazia Bibi</span><span class="s">Part-time · Pir–Hafta 9–12 · since 24 Nov</span></span></a>
+              <div class="col g2"><span class="t-cap muted">Salary</span><span class="t-h3">Rs 18,000</span></div>
+              <div class="col g2"><span class="t-cap muted">Nov attendance</span><span class="t-h3">15 / 18</span></div>
+              <div class="col g2"><span class="t-cap muted">Guarantee</span><span class="t-h3 c-success">83 din baqi</span></div>
+              <div class="col g2"><span class="t-cap muted">Salary due</span><span class="t-h3">Rs 15,400 · 30 Nov</span></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>Bookings</h2><span class="t-cap muted">6 total</span></div>
+            <div class="tbl-wrap"><table class="tbl">
+              <thead><tr><th>Booking</th><th>Service</th><th>Masi</th><th>Date</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="w7">#MA-20481</td><td>Trial day</td><td>Shazia Bibi</td><td>22 Nov</td><td>Rs 1,500</td><td>JazzCash</td><td><span class="tag tag-s">Completed</span></td></tr>
+                <tr><td class="w7">#MA-PL-0921</td><td>Placement fee</td><td>Shazia Bibi</td><td>22 Nov</td><td>Rs 9,000</td><td>JazzCash</td><td><span class="tag tag-s">Paid</span></td></tr>
+                <tr><td class="w7">#MA-20517</td><td>Deep cleaning</td><td>Nasreen, Kausar</td><td>23 Nov</td><td>Rs 6,150</td><td>Cash</td><td><span class="tag tag-p">Upcoming</span></td></tr>
+                <tr><td class="w7">#MA-19802</td><td>Dawat help</td><td>Kausar Bibi</td><td>2 Nov</td><td>Rs 3,200</td><td>Wallet</td><td><span class="tag tag-s">Completed</span></td></tr>
+                <tr><td class="w7">#MA-19244</td><td>Bathroom</td><td>Rukhsana P.</td><td>18 Oct</td><td>Rs 2,500</td><td>Refunded</td><td><span class="tag tag-d">Cancelled</span></td></tr>
+              </tbody>
+            </table></div>
+          </section>
+        </div>
+        <div class="aside">
+          <section class="panel">
+            <div class="panel-h"><h2>Wallet</h2><span class="t-h3">Rs 850</span></div>
+            <div class="panel-b col g10"><div class="kv"><span>Referral bonus</span><span class="c-success">+ Rs 500</span></div><div class="kv"><span>Refund · 18 Oct</span><span class="c-success">+ Rs 2,150</span></div><a href="a-modal-wallet.dc.html" class="btn btn-outline btn-sm">Credit / debit adjust</a></div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>Complaints</h2><a href="a-complaints.dc.html" class="link">1 open</a></div>
+            <div class="panel-b col g8"><span class="t-sm w7">#TK-3381 · Nuqsan claim Rs 3,500</span><span class="t-cap muted">Microwave plate · Nasreen ne maana</span><span class="tag tag-a" style="align-self: flex-start">In review</span></div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>Staff notes</h2></div>
+            <div class="panel-b col g12">
+              <div class="input ta" style="height: 80px"><textarea placeholder="Note likhein…" aria-label="Note"></textarea></div>
+              <div class="col g2 t-sm"><span><b>Hira M.</b> · 20 Nov</span><span class="muted">Namaz ka kamra — masi ko pehle bata dein.</span></div>
+              <div class="col g2 t-sm"><span><b>Ahmed R.</b> · 12 Oct</span><span class="muted">CNIC verified via Verisys.</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

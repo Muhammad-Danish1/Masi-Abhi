@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Withdraw</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 900px">
+  <div class="appbar">
+    <a href="w-earnings.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">Paise nikalein</span>
+    <button class="ibtn round accent" aria-label="Awaaz mein sunein"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+  </div>
+  <div class="content" style="gap: 24px">
+    <div class="col ai-c g8" style="padding: 12px 0 0">
+      <span class="t-sm muted">Kitne paise?</span>
+      <div class="row ai-e g6"><span class="t-h1 muted" style="padding-bottom: 6px">Rs</span><span class="t-display" style="font-size: 48px; line-height: 1">3,000</span><span class="caret" style="height: 44px"></span></div>
+      <span class="t-cap muted">Wallet mein: Rs 3,850</span>
+    </div>
+    <div class="grid4" style="gap: 8px"><span class="slot">1,000</span><span class="slot">2,000</span><span class="slot on">3,000</span><span class="slot">Sab</span></div>
+    <div class="col g10">
+      <span class="label">Kahan bhejein?</span>
+      <button class="opt on" style="padding: 14px 16px"><span class="ibox bg-d t-cap w8">JC</span><span class="col grow"><span class="t-sm w7">JazzCash</span><span class="t-cap muted">0301 •••• 321 · Shazia Bibi</span></span><span class="radio on"></span></button>
+      <a href="w-payout-account.dc.html" class="opt" style="padding: 14px 16px"><span class="ibox bg-s t-cap w8">EP</span><span class="col grow"><span class="t-sm w7">Easypaisa</span><span class="t-cap muted">Add karein</span></span><span class="radio"></span></a>
+      <button class="opt" style="padding: 14px 16px"><span class="ibox bg-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"></path></svg></span><span class="col grow"><span class="t-sm w7">Bank account</span><span class="t-cap muted">Add karein</span></span><span class="radio"></span></button>
+    </div>
+    <div class="row g8 t-cap muted"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Paise 10 minute mein pohnch jayenge · koi charge nahi</div>
+  </div>
+  <div class="footer">
+    <a href="w-withdraw-done.dc.html" class="btn btn-primary btn-lg btn-block">Rs 3,000 nikalein</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="appbar">
+    <a href="c-home.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">Notifications</span>
+    <button class="link">Sab parh liye</button>
+  </div>
+  <div class="content" style="gap: 12px">
+    <span class="t-micro muted">Aaj</span>
+    <div class="list">
+      <a href="c-my-masi.dc.html" class="li ai-s" style="background: #F6FBFA">
+        <span class="ibox bg-s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+        <span class="col g2 grow"><span class="t-sm w7">Shazia pohnch gayi</span><span class="t-cap muted">9:04 AM pe check-in hua · Kaam shuru</span></span>
+        <span class="col ai-e g6"><span class="t-cap faint">9:04</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #0E5A52"></span></span>
+      </a>
+      <div class="li ai-s" style="background: #F6FBFA">
+        <span class="ibox bg-a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span>
+        <span class="col g8 grow">
+          <span class="col g2"><span class="t-sm w7">Chhutti ki request</span><span class="t-cap muted">Shazia ne 25 Nov (Budh) ki chhutti mangi hai — shaadi mein jana hai</span></span>
+          <span class="row g8"><a href="c-sheet-leave.dc.html" class="btn btn-primary btn-xs">Dekhein</a><button class="btn btn-outline btn-xs">Baad mein</button></span>
+        </span>
+        <span class="col ai-e g6"><span class="t-cap faint">8:30</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #0E5A52"></span></span>
+      </div>
+      <a href="c-booking-detail.dc.html" class="li ai-s">
+        <span class="ibox bg-p"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg></span>
+        <span class="col g2 grow"><span class="t-sm w7">Deep cleaning confirm</span><span class="t-cap muted">Sat, 23 Nov · 10:00 AM · Nasreen Akhtar</span></span>
+        <span class="t-cap faint">7:15</span>
+      </a>
+    </div>
+    <span class="t-micro muted" style="margin-top: 8px">Kal</span>
+    <div class="list">
+      <a href="c-sheet-salary.dc.html" class="li ai-s">
+        <span class="ibox bg-a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></span>
+        <span class="col g2 grow"><span class="t-sm w7">Salary 30 Nov ko due hai</span><span class="t-cap muted">Shazia Bibi · Rs 15,400 baqi</span></span>
+        <span class="t-cap faint">6:00 PM</span>
+      </a>
+      <a href="c-onetime.dc.html" class="li ai-s">
+        <span class="ibox bg-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"></path><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg></span>
+        <span class="col g2 grow"><span class="t-sm w7">Deep cleaning pe 20% off</span><span class="t-cap muted">Code CLEAN20 · 30 Nov tak</span></span>
+        <span class="t-cap faint">11:00 AM</span>
+      </a>
+      <a href="c-my-masi.dc.html" class="li ai-s">
+        <span class="ibox bg-d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg></span>
+        <span class="col g2 grow"><span class="t-sm w7">Masi ghair haazir</span><span class="t-cap muted">Shazia aaj nahi aayi. Substitute chahiye?</span></span>
+        <span class="t-cap faint">9:45 AM</span>
+      </a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

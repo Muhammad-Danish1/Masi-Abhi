@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin login</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm" style="min-height: 100vh">
+  <section class="rel" style="flex: 1 1 480px; min-height: 420px; background: #0B4A44; color: #fff; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 48px">
+    <img src="/_blob/6e97d15fa7a649cb557ba27656d587e4" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22">
+    <div class="row g12 rel"><img src="/_blob/91b9dc92d7f067b2331715319cf427b1" alt="" style="width: 48px; height: 48px; border-radius: 15px"><span class="col"><span class="t-h2" style="font-size: 20px">Masi Abhi</span><span class="t-micro" style="color: #F4B03E">Admin console</span></span></div>
+    <div class="col g16 rel" style="max-width: 460px">
+      <h1 class="t-display" style="font-size: 40px">Har ghar, har masi — ek jagah se</h1>
+      <p class="t-body" style="color: #CFE3DF">Verification, placements, dispatch, payments aur safety ka poora control.</p>
+    </div>
+    <span class="t-cap rel" style="color: #8DB5AE">© 2026 Masi Abhi · Internal use only</span>
+  </section>
+  <section style="flex: 999 1 480px; display: flex; align-items: center; justify-content: center; padding: 48px 24px; background: #FAF7F2">
+    <form class="card col g20" style="width: 100%; max-width: 440px; padding: 36px; border-radius: 24px">
+      <div class="col g6"><h2 class="t-h1">Sign in</h2><p class="t-sm muted">Sirf authorized staff ke liye</p></div>
+      <div class="field"><label class="label" for="em">Work email</label><div class="input"><svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg><input id="em" value="hira@masiabhi.pk"></div></div>
+      <div class="field"><div class="row between"><label class="label" for="pw">Password</label><a href="a-forgot.dc.html" class="link">Bhool gaye?</a></div><div class="input focus"><svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><input id="pw" type="password" value="password123"></div></div>
+      <div class="card-soft row g10 p12"><svg class="ic s18 c-primary" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg><span class="t-cap" style="color: #2C4F4A">Agle qadam pe aap ke phone pe 2-step code aayega</span></div>
+      <a href="a-2fa.dc.html" class="btn btn-primary btn-lg btn-block">Sign in</a>
+    </form>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

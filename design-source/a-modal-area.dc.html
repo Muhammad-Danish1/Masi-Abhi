@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Area add modal</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="areas" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top"><div class="ttl"><span class="crumb">Content</span><h1>Areas &amp; coverage</h1></div></header>
+    <div class="adm-body"><div class="kpis"><div class="sk" style="height: 100px"></div><div class="sk" style="height: 100px"></div><div class="sk" style="height: 100px"></div></div><div class="sk" style="height: 340px"></div><div class="sk" style="height: 360px"></div></div>
+  </main>
+  <a href="a-areas.dc.html" class="scrim" aria-label="Band karein"></a>
+  <div class="desk-modal" role="dialog" aria-label="Area add" style="width: 640px; top: 80px">
+    <div class="mh"><div class="col"><span class="t-h2">Naya area</span><span class="t-cap muted">Map pe hadood banayein</span></div><a href="a-areas.dc.html" class="ibtn sm" aria-label="Band karein"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a></div>
+    <div class="mb">
+      <div class="grid2" style="gap: 12px"><div class="field"><label class="label" for="a1">Area naam</label><div class="input focus"><input id="a1" value="Bahria Town"></div></div><div class="field"><span class="label">City</span><div class="dd dd-lg">Lahore<svg class="ic s14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div></div></div>
+      <div class="map" style="height: 220px; border-radius: 14px">
+        <img src="/_blob/95a9032988303121b94cf3836c82b83b" alt="Map" style="height: 520px; top: -150px">
+        <svg width="100%" height="220" viewBox="0 0 592 220" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0"><polygon points="150,40 380,30 450,120 360,190 170,175 110,110" fill="rgba(14,90,82,.18)" stroke="#0E5A52" stroke-width="2.5" stroke-dasharray="6 4"></polygon></svg>
+        <span class="tag tag-white pill" style="position: absolute; left: 12px; top: 12px; height: 28px">6 points · 14.2 km²</span>
+      </div>
+      <div class="grid3" style="gap: 12px"><div class="field"><span class="label">Price ×</span><div class="input" style="height: 44px">1.00</div></div><div class="field"><span class="label">Status</span><div class="dd dd-lg" style="height: 44px">Coming soon<svg class="ic s14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div></div><div class="field"><span class="label">Waitlist</span><div class="input" style="height: 44px">On</div></div></div>
+    </div>
+    <div class="mf"><a href="a-areas.dc.html" class="btn btn-outline btn-sm">Cancel</a><a href="a-areas.dc.html" class="btn btn-primary btn-sm">Area save karein</a></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

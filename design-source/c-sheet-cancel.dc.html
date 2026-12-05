@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cancel booking</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="under" style="padding: 0"><div class="sk" style="height: 844px; border-radius: 0; background: #E4ECE3"></div></div>
+  <a href="c-finding.dc.html" class="scrim" aria-label="Band karein"></a>
+  <div class="sheet">
+    <span class="grabber"></span>
+    <div class="col g4"><h2 class="t-h2">Booking cancel karein?</h2><p class="t-sm muted">Wajah batayein, is se hum service behtar karte hain.</p></div>
+    <div class="col g12">
+      <div class="row g12"><span class="radio on"></span><span class="t-sm w6">Plan badal gaya</span></div>
+      <div class="row g12"><span class="radio"></span><span class="t-sm w6">Ghalat date ya waqt chuna</span></div>
+      <div class="row g12"><span class="radio"></span><span class="t-sm w6">Masi bohat der se aa rahi hai</span></div>
+      <div class="row g12"><span class="radio"></span><span class="t-sm w6">Kahin aur se masi mil gayi</span></div>
+      <div class="row g12"><span class="radio"></span><span class="t-sm w6">Koi aur wajah</span></div>
+    </div>
+    <div class="card-danger row ai-s g10 p14">
+      <svg class="ic s18 c-danger" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+      <span class="t-cap" style="color: #7A1D14">Masi assign hone ke baad cancel karne pe <b>Rs 300</b> fee lagegi. Abhi assign nahi hui — <b>muft cancel</b>.</span>
+    </div>
+    <div class="grid2">
+      <a href="c-finding.dc.html" class="btn btn-outline">Wapas jayein</a>
+      <a href="c-bookings.dc.html" class="btn btn-danger">Cancel karein</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

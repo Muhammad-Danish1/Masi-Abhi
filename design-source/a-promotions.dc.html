@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin promotions and plans</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="promotions" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top">
+      <div class="ttl"><span class="crumb">Money</span><h1>Promotions, plans &amp; referrals</h1></div>
+      <a href="a-modal-promo.dc.html" class="btn btn-primary btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Naya promo code</a>
+    </header>
+    <div class="adm-body">
+      <div class="kpis">
+        <div class="kpi"><span class="k">Active promo codes</span><span class="v">4</span><span class="muted t-cap w7">1 ends in 8 days</span></div>
+        <div class="kpi"><span class="k">Discount given · Nov</span><span class="v">Rs 61,200</span><span class="muted t-cap w7">214 uses</span></div>
+        <div class="kpi"><span class="k">Paid subscribers</span><span class="v">188</span><span class="up">▲ 22</span></div>
+        <div class="kpi"><span class="k">Referrals · Nov</span><span class="v">96</span><span class="muted t-cap w7">61 converted</span></div>
+      </div>
+      <section class="panel">
+        <div class="panel-h"><h2>Promo codes</h2><div class="tabs" style="padding: 0; border: 0"><span class="on">Active</span><span>Scheduled</span><span>Expired</span></div></div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Code</th><th>Offer</th><th>Applies to</th><th>Limit</th><th>Used</th><th>Valid till</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="w8">CLEAN20</td><td>20% off · max Rs 1,500</td><td>Deep cleaning</td><td>1 / customer</td><td>142</td><td>30 Nov</td><td><span class="tag tag-s">Active</span></td><td><a href="a-modal-promo.dc.html" class="btn btn-ghost btn-xs">Edit</a></td></tr>
+            <tr><td class="w8">FIRST200</td><td>Rs 200 off</td><td>Pehli booking</td><td>1 / customer</td><td>58</td><td>31 Dec</td><td><span class="tag tag-s">Active</span></td><td><a href="a-modal-promo.dc.html" class="btn btn-ghost btn-xs">Edit</a></td></tr>
+            <tr><td class="w8">REFER500</td><td>Rs 500 off</td><td>Referred users</td><td>Auto</td><td>61</td><td>—</td><td><span class="tag tag-s">Always on</span></td><td><a href="a-modal-promo.dc.html" class="btn btn-ghost btn-xs">Edit</a></td></tr>
+            <tr><td class="w8">EID25</td><td>25% off · max Rs 2,000</td><td>Sab services</td><td>3,000 total</td><td>0</td><td>Starts 18 Mar</td><td><span class="tag tag-i">Scheduled</span></td><td><a href="a-modal-promo.dc.html" class="btn btn-ghost btn-xs">Edit</a></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <div class="cols-2">
+        <section class="panel">
+          <div class="panel-h"><h2>Subscription plans</h2><button class="btn btn-ghost btn-xs">Edit plans</button></div>
+          <div class="tbl-wrap"><table class="tbl" style="min-width: 0">
+            <thead><tr><th>Plan</th><th>Price</th><th>Subscribers</th><th>Churn</th></tr></thead>
+            <tbody>
+              <tr><td class="w7">Basic</td><td>Free</td><td>4,632</td><td>—</td></tr>
+              <tr><td class="w7">Plus</td><td>Rs 999 / mo</td><td>151</td><td>4.1%</td></tr>
+              <tr><td class="w7">Premium</td><td>Rs 1,999 / mo</td><td>37</td><td>2.7%</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="panel">
+          <div class="panel-h"><h2>Referral program</h2><span class="switch on"></span></div>
+          <div class="panel-b col g12">
+            <div class="kv"><span>Customer ko (referrer)</span><span>Rs 500 wallet</span></div>
+            <div class="kv"><span>Naye customer ko</span><span>Rs 500 off</span></div>
+            <div class="kv"><span>Condition</span><span>Pehli paid booking</span></div>
+            <div class="kv"><span>Worker referral (masi laye)</span><span>Rs 1,000 · 10 jobs ke baad</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

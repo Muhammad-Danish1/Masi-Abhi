@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One-time checkout</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 960px">
+  <div class="appbar">
+    <a href="c-onetime.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">Checkout</span>
+  </div>
+  <div class="content" style="gap: 16px">
+    <div class="card col p16" style="gap: 14px">
+      <div class="row g12">
+        <img src="/_blob/f5abcaf2e45b9a3b04dc8409adb630ec" alt="" style="width: 56px; height: 56px; border-radius: 14px; object-fit: cover">
+        <div class="col grow"><span class="t-h3">Deep cleaning — Poora ghar</span><span class="t-cap muted">5 ghante · 2 masiyan · + Fridge</span></div>
+      </div>
+      <div class="divider"></div>
+      <div class="row g12"><span class="ibox sm bg-m"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span><span class="col grow"><span class="t-sm w7">Itwar, 23 November</span><span class="t-cap muted">10:00 AM – 3:00 PM</span></span><a href="c-onetime.dc.html" class="link">Badlein</a></div>
+      <div class="row g12"><span class="ibox sm bg-m"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></span><span class="col grow"><span class="t-sm w7">Ghar</span><span class="t-cap muted">House 24, Street 7, DHA Phase 5</span></span><a href="c-sheet-address.dc.html" class="link">Badlein</a></div>
+    </div>
+    <div class="field">
+      <label class="label" for="ins">Masi ke liye hidayat <span class="opt-t">(optional)</span></label>
+      <div class="input" style="height: 52px"><input id="ins" value="Gate pe guard ko naam batayein"></div>
+    </div>
+    <a href="c-sheet-payment.dc.html" class="card row g12 p16">
+      <span class="ibox bg-a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></span>
+      <span class="col grow"><span class="t-sm w7">Cash</span><span class="t-cap muted">Kaam ke baad masi ko dein</span></span>
+      <span class="link">Badlein</span>
+    </a>
+    <a href="c-sheet-promo.dc.html" class="card row g12 p16" style="border-style: dashed">
+      <span class="ibox bg-s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"></path><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg></span>
+      <span class="col grow"><span class="t-sm w7">CLEAN20 laga hua hai</span><span class="t-cap c-success w6">Rs 1,300 ki bachat</span></span>
+      <svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </a>
+    <div class="card col g12 p16">
+      <div class="kv"><span>Poora ghar package</span><span>Rs 6,500</span></div>
+      <div class="kv"><span>Fridge add-on</span><span>Rs 800</span></div>
+      <div class="kv"><span>Platform fee</span><span>Rs 150</span></div>
+      <div class="kv"><span>Promo CLEAN20 (20%)</span><span class="c-success">− Rs 1,300</span></div>
+      <div class="dash"></div>
+      <div class="kv total"><span>Total</span><span>Rs 6,150</span></div>
+    </div>
+  </div>
+  <div class="footer">
+    <a href="c-finding.dc.html" class="btn btn-primary btn-lg btn-block row" style="justify-content: space-between"><span>Booking confirm karein</span><span>Rs 6,150</span></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin forgot password</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm" style="min-height: 100vh">
+  <section class="rel" style="flex: 1 1 480px; min-height: 420px; background: #0B4A44; color: #fff; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 48px">
+    <img src="/_blob/6e97d15fa7a649cb557ba27656d587e4" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22">
+    <div class="row g12 rel"><img src="/_blob/91b9dc92d7f067b2331715319cf427b1" alt="" style="width: 48px; height: 48px; border-radius: 15px"><span class="col"><span class="t-h2" style="font-size: 20px">Masi Abhi</span><span class="t-micro" style="color: #F4B03E">Admin console</span></span></div>
+    <div class="col g16 rel" style="max-width: 460px"><h1 class="t-display" style="font-size: 40px">Password bhool gaye?</h1><p class="t-body" style="color: #CFE3DF">Reset link sirf aap ki work email pe jata hai aur 15 minute chalta hai.</p></div>
+    <span class="t-cap rel" style="color: #8DB5AE">© 2026 Masi Abhi · Internal use only</span>
+  </section>
+  <section style="flex: 999 1 480px; display: flex; align-items: center; justify-content: center; padding: 48px 24px; background: #FAF7F2">
+    <form class="card col g20" style="width: 100%; max-width: 440px; padding: 36px; border-radius: 24px">
+      <a href="a-login.dc.html" class="row g6 link"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Sign in pe wapas</a>
+      <div class="col g6"><h2 class="t-h1">Password reset</h2><p class="t-sm muted">Apni work email likhein</p></div>
+      <div class="field"><label class="label" for="em">Work email</label><div class="input focus"><svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg><input id="em" value="hira@masiabhi.pk"><span class="caret" style="height: 20px"></span></div></div>
+      <a href="a-login.dc.html" class="btn btn-primary btn-lg btn-block">Reset link bhejein</a>
+      <div class="card-soft row g10 p12"><svg class="ic s18 c-primary" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg><span class="t-cap" style="color: #2C4F4A">Email na mile to Super admin se rabta karein</span></div>
+    </form>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Availability</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 1000px">
+  <div class="appbar">
+    <a href="w-jobs.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">Mera time</span>
+    <a href="w-areas.dc.html" class="btn btn-soft btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Areas</a>
+  </div>
+  <div class="content" style="gap: 12px">
+    <p class="t-sm muted">Sirf isi time pe nayi jobs aayengi. Monthly kaam ka time khud block hai.</p>
+    <div class="row g8 t-cap w6"><span class="row g4"><span style="width: 12px; height: 12px; border-radius: 4px; background: #0E5A52"></span>Free</span><span class="row g4" style="margin-left: 8px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #F4B03E"></span>Monthly kaam</span><span class="row g4" style="margin-left: 8px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #EFEAE2; border: 1px solid #E8E2D8"></span>Off</span></div>
+    <div class="list">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+        <div class="li" style="min-height: 60px">
+          <span class="t-sm w7" style="width: 40px">{{d.name}}</span>
+          <div class="grid3 grow" style="gap: 6px">
+            <span style="height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: {{d.m.bg}}; color: {{d.m.fg}}">{{d.m.t}}</span>
+            <span style="height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: {{d.a.bg}}; color: {{d.a.fg}}">{{d.a.t}}</span>
+            <span style="height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: {{d.e.bg}}; color: {{d.e.fg}}">{{d.e.t}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div class="card row g12 p14">
+      <span class="ibox bg-d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m4.9 4.9 14.2 14.2"></path></svg></span>
+      <span class="col grow"><span class="t-sm w7">Kal busy hoon</span><span class="t-cap muted">Kal koi nayi one-time job nahi aayegi</span></span>
+      <span class="switch"></span>
+    </div>
+    <a href="w-leave.dc.html" class="card row g12 p14">
+      <span class="ibox bg-a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span>
+      <span class="col grow"><span class="t-sm w7">Monthly kaam se chhutti</span><span class="t-cap muted">Baji ko request bhejein</span></span>
+      <svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </a>
+  </div>
+  <div class="footer">
+    <a href="w-jobs.dc.html" class="btn btn-primary btn-lg btn-block">Save karein</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const free = (t) => ({ t, bg: '#E3F0ED', fg: '#0E5A52' });
+    const job = { t: 'Ayesha · 9–12', bg: '#FDF1DC', fg: '#8A5A08' };
+    const off = (t) => ({ t, bg: '#F3EFE8', fg: '#A9A398' });
+    const names = ['Pir', 'Man', 'Bud', 'Jmr', 'Jum', 'Haf'];
+    const days = names.map((name) => ({ name, m: job, a: free('Dopahar'), e: off('Shaam') }));
+    days.push({ name: 'Itw', m: off('Subah'), a: off('Dopahar'), e: off('Shaam') });
+    return { days };
+  }
+}
+</script>
+</body>
+</html>

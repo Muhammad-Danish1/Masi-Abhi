@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Login</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="appbar">
+    <a href="c-language.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+  </div>
+  <div class="content" style="gap: 28px">
+    <div class="col g8">
+      <img src="/_blob/91b9dc92d7f067b2331715319cf427b1" alt="" style="width: 56px; height: 56px; border-radius: 18px">
+      <h1 class="t-h1" style="margin-top: 12px">Apna mobile number likhein</h1>
+      <p class="t-body muted">Hum is number pe 6-digit verification code bhejenge.</p>
+    </div>
+    <div class="field">
+      <label class="label" for="phone">Mobile number</label>
+      <div class="input focus">
+        <span class="prefix"><span style="width: 20px; height: 14px; border-radius: 3px; background: #01411C; position: relative; overflow: hidden; display: inline-block"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: #FFFFFF"></span></span>+92</span>
+        <input id="phone" value="300 1234567" aria-label="Mobile number">
+        <span class="caret" style="height: 22px"></span>
+      </div>
+      <span class="hint">Jazz, Zong, Telenor, Ufone — sab network chalte hain</span>
+    </div>
+    <button class="row g12" style="padding: 14px 16px; border-radius: 14px; background: #E6F4EC">
+      <span class="check on" style="background: #1E7A46; border-color: #1E7A46"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+      <span class="col grow"><span class="t-sm w7">Code WhatsApp pe bhi bhejein</span><span class="t-cap muted">SMS na aaye to WhatsApp pe mil jayega</span></span>
+    </button>
+  </div>
+  <div class="footer clear">
+    <a href="c-otp.dc.html" class="btn btn-primary btn-lg btn-block">Code bhejein</a>
+    <p class="t-cap muted tc">Jaari rakh kar aap hamari <a href="c-legal.dc.html" class="c-primary w7">Terms</a> aur <a href="c-legal.dc.html" class="c-primary w7">Privacy Policy</a> se ittefaq karte hain</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

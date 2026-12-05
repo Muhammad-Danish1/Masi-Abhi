@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verification status</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 960px">
+  <div class="appbar">
+    <span class="title">Verification</span>
+    <button class="ibtn round accent" aria-label="Awaaz mein sunein"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+  </div>
+  <div class="content" style="gap: 16px">
+    <div class="card-accent row g14 p16" style="gap: 14px">
+      <div class="rel" style="width: 64px; height: 64px; flex-shrink: 0">
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#F3DDB5" stroke-width="6"></circle><circle cx="32" cy="32" r="28" fill="none" stroke="#F4B03E" stroke-width="6" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="70" transform="rotate(-90 32 32)"></circle></svg>
+        <span class="t-sm w8" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center">60%</span>
+      </div>
+      <span class="col g2 grow"><span class="t-h3">Profile check ho rahi hai</span><span class="t-cap" style="color: #6B4A0E">Aam taur pe 2–3 din. Hum SMS aur call se batayenge.</span></span>
+    </div>
+    <div class="card col p16">
+      <div class="tl">
+        <div class="tl-i done"><span class="tl-d"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="col grow"><span class="t-sm w7">Form jama ho gaya</span><span class="t-cap muted">21 Nov · 11:40 AM</span></span></div>
+        <div class="tl-i done"><span class="tl-d"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="col grow"><span class="t-sm w7">CNIC — NADRA check</span><span class="t-cap muted">Tasdeeq ho gayi</span></span></div>
+        <div class="tl-i done"><span class="tl-d"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="col grow"><span class="t-sm w7">Guarantor se baat</span><span class="t-cap muted">Muhammad Rafiq ne tasdeeq ki</span></span></div>
+        <div class="tl-i"><span class="tl-d now"><span style="width: 8px; height: 8px; border-radius: 50%; background: #14211F"></span></span><span class="col g8 grow"><span class="col"><span class="t-sm w7">References</span><span class="t-cap c-accent w6">1 aur reference chahiye</span></span><a href="w-reg-guarantor.dc.html" class="btn btn-dark btn-xs" style="align-self: flex-start">Reference add karein</a></span></div>
+        <div class="tl-i"><span class="tl-d off"></span><span class="col g8 grow"><span class="col"><span class="t-sm w7">Interview + training</span><span class="t-cap muted">Pir, 24 Nov · 11:00 AM · Masi Abhi office, Gulberg</span></span><span class="row g8"><button class="btn btn-outline btn-xs"><svg class="ic s14" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2z"></path></svg>Raasta</button><a href="w-sheet-interview.dc.html" class="btn btn-outline btn-xs">Time badlein</a></span></span></div>
+        <div class="tl-i"><span class="tl-d off"></span><span class="col grow"><span class="t-sm w7 muted">Police certificate</span><span class="t-cap muted">7–10 din · tab tak kaam shuru ho sakta hai</span></span></div>
+        <div class="tl-i"><span class="tl-d off"></span><span class="col grow"><a href="w-approved.dc.html" class="t-sm w7 muted">Approved — kaam shuru!</a></span></div>
+      </div>
+    </div>
+    <a href="w-training.dc.html" class="card row g12 p14">
+      <span class="ibox bg-p"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span>
+      <span class="col grow"><span class="t-sm w7">Tab tak training videos dekhein</span><span class="t-cap muted">Certificate wali masi ko zyada kaam</span></span>
+      <svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

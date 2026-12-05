@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add payment method</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="appbar">
+    <a href="c-wallet.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">Payment method add karein</span>
+  </div>
+  <div class="content">
+    <div class="seg"><span class="on">Card</span><span>JazzCash</span><span>Easypaisa</span></div>
+    <div class="col g16 rel" style="height: 180px; border-radius: 20px; background: #0E5A52; color: #fff; padding: 20px; overflow: hidden">
+      <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true" style="position: absolute; right: -60px; top: -60px"><circle cx="100" cy="100" r="100" fill="#13685F"></circle></svg>
+      <div class="row between rel"><span style="width: 40px; height: 30px; border-radius: 6px; background: #F4B03E"></span><span class="t-cap w8">DEBIT</span></div>
+      <span class="t-h2 t-num rel" style="letter-spacing: .12em; margin-top: auto">4242 4242 4242 ••••</span>
+      <div class="row between rel t-cap"><span>AYESHA KHAN</span><span>09 / 28</span></div>
+    </div>
+    <div class="field"><label class="label" for="cn">Card number</label><div class="input focus"><svg class="ic s18 muted" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg><input id="cn" value="4242 4242 4242 4" class="t-num"><span class="caret" style="height: 20px"></span></div></div>
+    <div class="grid2"><div class="field"><label class="label" for="ex">Expiry</label><div class="input"><input id="ex" value="09 / 28"></div></div><div class="field"><label class="label" for="cv">CVV</label><div class="input"><input id="cv" placeholder="•••"></div></div></div>
+    <div class="row between"><span class="t-sm w7">Default banayein</span><span class="switch on"></span></div>
+    <div class="row g8 t-cap muted"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>Card bank ke secure system mein save hota hai · Rs 1 verify ho kar wapas</div>
+  </div>
+  <div class="footer">
+    <a href="c-wallet.dc.html" class="btn btn-primary btn-lg btn-block">Card save karein</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

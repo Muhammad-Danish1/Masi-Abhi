@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Active job</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 960px">
+  <div class="appbar">
+    <a href="w-home.dc.html" class="ibtn" aria-label="Home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">Ayesha Khan ka ghar</span>
+    <a href="w-sos-confirm.dc.html" class="sos" aria-label="SOS" style="width: 44px; height: 44px; font-size: 11px">SOS</a>
+  </div>
+  <div class="content" style="gap: 16px">
+    <div class="card-primary col g12 p20 rel" style="overflow: hidden">
+      <svg width="160" height="160" viewBox="0 0 160 160" aria-hidden="true" style="position: absolute; right: -40px; top: -50px"><circle cx="80" cy="80" r="80" fill="#13685F"></circle></svg>
+      <div class="row between rel"><span class="tag tag-solid pill"><span class="live" style="background: #14211F"></span>Kaam jaari</span><span class="t-cap c-soft">9:02 AM se</span></div>
+      <span class="t-display t-num rel" style="font-size: 40px">01:12:40</span>
+      <div class="rel" style="height: 8px; border-radius: 999px; background: #13685F; overflow: hidden"><span style="display: block; width: 40%; height: 100%; background: #F4B03E; border-radius: 999px"></span></div>
+      <span class="t-cap c-soft rel">3 ghante mein se · 12:00 tak</span>
+    </div>
+    <div class="col g10">
+      <div class="sec"><h2 class="t-h2">Kaam ki list</h2><span class="t-sm w7 c-primary">2 / 5 ho gaye</span></div>
+      <button class="opt" style="padding: 14px 16px; background: #F6FBFA"><span class="check on" style="width: 28px; height: 28px; border-radius: 9px"><svg class="ic s16 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="t-h3 grow muted strike">Jharu pocha</span><span class="t-cap faint">9:48</span></button>
+      <button class="opt" style="padding: 14px 16px; background: #F6FBFA"><span class="check on" style="width: 28px; height: 28px; border-radius: 9px"><svg class="ic s16 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="t-h3 grow muted strike">Bartan</span><span class="t-cap faint">10:10</span></button>
+      <button class="opt on" style="padding: 14px 16px"><span class="check" style="width: 28px; height: 28px; border-radius: 9px; border-color: #0E5A52"></span><span class="t-h3 grow">Kapre</span><span class="tag tag-a">Abhi</span></button>
+      <button class="opt" style="padding: 14px 16px"><span class="check" style="width: 28px; height: 28px; border-radius: 9px"></span><span class="t-h3 grow">Khana</span></button>
+      <button class="opt" style="padding: 14px 16px"><span class="check" style="width: 28px; height: 28px; border-radius: 9px"></span><span class="t-h3 grow">Fridge saaf</span><span class="tag tag-m">Aaj extra</span></button>
+    </div>
+    <div class="grid2">
+      <a href="w-chat.dc.html" class="btn btn-outline btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Baji ko message</a>
+      <a href="w-report.dc.html" class="btn btn-outline btn-sm"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><path d="M4 22v-7"></path></svg>Masla hai</a>
+    </div>
+  </div>
+  <div class="footer">
+    <a href="w-complete.dc.html" class="btn btn-primary btn-lg btn-block" style="height: 60px; font-size: 17px">Kaam khatam — check-out</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

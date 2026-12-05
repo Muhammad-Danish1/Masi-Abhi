@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin booking detail</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="bookings" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top">
+      <a href="a-bookings.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+      <div class="ttl"><span class="crumb">Bookings / one-time</span><h1>#MA-20517 · Deep cleaning</h1></div>
+      <span class="tag tag-p pill" style="height: 30px">In progress</span>
+      <a href="a-dispatch.dc.html" class="btn btn-outline btn-sm">Reassign</a>
+      <a href="a-modal-refund.dc.html" class="btn btn-danger-outline btn-sm">Cancel / refund</a>
+    </header>
+    <div class="adm-body">
+      <div class="split">
+        <div class="main">
+          <section class="panel">
+            <div class="panel-h"><h2>Timeline</h2><span class="t-cap muted">Itw, 23 Nov 2026</span></div>
+            <div class="panel-b">
+              <div class="tl">
+                <div class="tl-i done"><span class="tl-d"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="col t-sm grow"><b>Booking created · app</b><span class="t-cap muted">21 Nov, 6:40 PM · promo CLEAN20</span></span></div>
+                <div class="tl-i done"><span class="tl-d"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="col t-sm grow"><b>Assigned · Nasreen A. + Kausar B.</b><span class="t-cap muted">21 Nov, 6:44 PM · auto-accept 2 min mein</span></span></div>
+                <div class="tl-i done"><span class="tl-d"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="col t-sm grow"><b>Check-in · start code 4827</b><span class="t-cap muted">10:06 AM · location match 22 m</span></span></div>
+                <div class="tl-i"><span class="tl-d now"></span><span class="col t-sm grow"><b>Kaam jaari · 2 / 5 tasks</b><span class="t-cap muted">Kitchen deep clean abhi</span></span></div>
+                <div class="tl-i"><span class="tl-d off"></span><span class="col t-sm grow muted"><b>Check-out · payment · rating</b></span></div>
+              </div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>Tasks</h2><span class="t-sm w7 c-primary">2 / 5</span></div>
+            <div class="tbl-wrap"><table class="tbl">
+              <thead><tr><th>Task</th><th>By</th><th>Done at</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="w7">Kamre — jharu pocha</td><td>Kausar B.</td><td>10:52</td><td><span class="tag tag-s">Done</span></td></tr>
+                <tr><td class="w7">Dusting</td><td>Kausar B.</td><td>11:20</td><td><span class="tag tag-s">Done</span></td></tr>
+                <tr><td class="w7">Kitchen deep clean</td><td>Nasreen A.</td><td>—</td><td><span class="tag tag-a">In progress</span></td></tr>
+                <tr><td class="w7">Bathrooms (3)</td><td>—</td><td>—</td><td><span class="tag tag-m">Pending</span></td></tr>
+                <tr><td class="w7">Fridge (add-on)</td><td>—</td><td>—</td><td><span class="tag tag-m">Pending</span></td></tr>
+              </tbody>
+            </table></div>
+          </section>
+        </div>
+        <div class="aside">
+          <section class="panel">
+            <div class="panel-h"><h2>Customer</h2></div>
+            <div class="panel-b col g10">
+              <a href="a-customer-detail.dc.html" class="who"><img class="av av40" src="/_blob/469a3b59009b520100ad8da30dde0fa4" alt=""><span class="col"><span class="n">Ayesha Khan</span><span class="s">House 24, St 7, DHA Ph 5</span></span></a>
+              <span class="t-cap muted">Hidayat: "Gate pe guard ko naam batayein"</span>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>Masiyan</h2></div>
+            <div class="panel-b col g12">
+              <a href="a-worker-detail.dc.html" class="who"><img class="av av40" src="/_blob/1424eb28c0f451354b7bb8265bbc3517" alt=""><span class="col"><span class="n">Nasreen Akhtar · lead</span><span class="s">Check-in 10:06 · Rs 2,800</span></span></a>
+              <a href="a-worker-detail.dc.html" class="who"><img class="av av40" src="/_blob/9dfaaa2700936af62afee3a624b23a2c" alt=""><span class="col"><span class="n">Kausar Bibi</span><span class="s">Check-in 10:06 · Rs 2,800</span></span></a>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>Payment</h2><span class="tag tag-a">Cash · due</span></div>
+            <div class="panel-b col g10">
+              <div class="kv"><span>Package + add-on</span><span>Rs 7,300</span></div>
+              <div class="kv"><span>Platform fee</span><span>Rs 150</span></div>
+              <div class="kv"><span>CLEAN20</span><span class="c-success">− Rs 1,300</span></div>
+              <div class="dash"></div>
+              <div class="kv total"><span>Customer dega</span><span>Rs 6,150</span></div>
+              <div class="kv"><span>Company hissa (workers se)</span><span>Rs 550</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

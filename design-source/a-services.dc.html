@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin services and pricing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="services" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top">
+      <div class="ttl"><span class="crumb">Money</span><h1>Services, pricing &amp; commission</h1></div>
+      <span class="tag tag-a pill" style="height: 30px">2 unsaved changes</span>
+      <button class="btn btn-outline btn-sm">Discard</button>
+      <button class="btn btn-primary btn-sm">Publish changes</button>
+    </header>
+    <div class="adm-body">
+      <div class="split">
+        <div class="main">
+          <section class="panel">
+            <div class="panel-h"><h2>Monthly services · salary guide</h2><a href="a-modal-service.dc.html" class="btn btn-outline btn-xs">+ Service</a></div>
+            <div class="tbl-wrap"><table class="tbl">
+              <thead><tr><th>Service</th><th>Part-time</th><th>Full day</th><th>Live-in</th><th>Trial fee</th><th>Active</th><th></th></tr></thead>
+              <tbody>
+                <tr><td class="w7">Ghar ki safai</td><td>Rs 15–20k</td><td>Rs 22–28k</td><td>Rs 25–35k</td><td>Rs 1,500</td><td><span class="switch on"></span></td><td><a href="a-modal-service.dc.html" class="btn btn-ghost btn-xs">Edit</a></td></tr>
+                <tr><td class="w7">Bartan</td><td>Rs 8–10k</td><td>—</td><td>—</td><td>Rs 800</td><td><span class="switch on"></span></td><td><a href="a-modal-service.dc.html" class="btn btn-ghost btn-xs">Edit</a></td></tr>
+                <tr class="hl"><td class="w7">Khana (cook)</td><td><span class="input" style="height: 34px; width: 120px; padding: 0 10px; font-size: 13px">Rs 18–24k</span></td><td>Rs 26–32k</td><td>Rs 30–40k</td><td>Rs 2,000</td><td><span class="switch on"></span></td><td><span class="tag tag-a">Edited</span></td></tr>
+                <tr><td class="w7">Nanny</td><td>Rs 22–28k</td><td>Rs 30–38k</td><td>Rs 35–45k</td><td>Rs 2,000</td><td><span class="switch on"></span></td><td><a href="a-modal-service.dc.html" class="btn btn-ghost btn-xs">Edit</a></td></tr>
+                <tr><td class="w7">Buzurg care</td><td>Rs 25–30k</td><td>Rs 32–40k</td><td>Rs 35–50k</td><td>Rs 2,000</td><td><span class="switch on"></span></td><td><a href="a-modal-service.dc.html" class="btn btn-ghost btn-xs">Edit</a></td></tr>
+              </tbody>
+            </table></div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>One-time packages · fixed price</h2><a href="a-modal-service.dc.html" class="btn btn-outline btn-xs">+ Package</a></div>
+            <div class="tbl-wrap"><table class="tbl">
+              <thead><tr><th>Package</th><th>Duration</th><th>Masiyan</th><th>Customer price</th><th>Masi gets</th><th>Our margin</th><th>Active</th></tr></thead>
+              <tbody>
+                <tr><td class="w7">Deep clean · poora ghar</td><td>5 h</td><td>2</td><td>Rs 6,500</td><td>Rs 2,800 × 2</td><td class="w7">Rs 900 · 14%</td><td><span class="switch on"></span></td></tr>
+                <tr><td class="w7">Kitchen deep clean</td><td>3 h</td><td>1</td><td>Rs 3,000</td><td>Rs 2,550</td><td class="w7">Rs 450 · 15%</td><td><span class="switch on"></span></td></tr>
+                <tr><td class="w7">Bathroom</td><td>2 h</td><td>1</td><td>Rs 2,500</td><td>Rs 2,125</td><td class="w7">Rs 375 · 15%</td><td><span class="switch on"></span></td></tr>
+                <tr class="hl"><td class="w7">Fridge add-on</td><td>45 m</td><td>—</td><td><span class="input" style="height: 34px; width: 100px; padding: 0 10px; font-size: 13px">Rs 800</span></td><td>Rs 680</td><td class="w7">Rs 120 · 15%</td><td><span class="tag tag-a">Edited</span></td></tr>
+                <tr><td class="w7">Dawat help (per masi)</td><td>4 h</td><td>1+</td><td>Rs 3,200</td><td>Rs 2,720</td><td class="w7">Rs 480 · 15%</td><td><span class="switch"></span></td></tr>
+              </tbody>
+            </table></div>
+          </section>
+        </div>
+        <div class="aside">
+          <section class="panel">
+            <div class="panel-h"><h2>Fees &amp; commission</h2></div>
+            <div class="panel-b col g16">
+              <div class="field"><span class="label">Placement fee</span><div class="row g8"><div class="input" style="height: 44px"><input value="50" aria-label="Placement fee percent"><span class="muted">% of 1 month</span></div></div><span class="hint">Includes 90 din replacement guarantee</span></div>
+              <div class="field"><span class="label">One-time commission</span><div class="input" style="height: 44px"><input value="15" aria-label="Commission"><span class="muted">%</span></div></div>
+              <div class="field"><span class="label">Platform fee per booking</span><div class="input" style="height: 44px"><span class="muted">Rs</span><input value="150" aria-label="Platform fee"></div></div>
+              <div class="field"><span class="label">Late cancellation fee</span><div class="input" style="height: 44px"><span class="muted">Rs</span><input value="300" aria-label="Cancellation fee"></div><span class="hint">Masi assign hone ke baad · 50% masi ko</span></div>
+              <div class="field"><span class="label">Worker cash-dues limit</span><div class="input" style="height: 44px"><span class="muted">Rs</span><input value="1,500" aria-label="Dues limit"></div><span class="hint">Is se upar nayi jobs ruk jayengi</span></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-h"><h2>Area multiplier</h2></div>
+            <div class="panel-b col g10">
+              <div class="kv"><span>DHA, Gulberg</span><span>1.10×</span></div>
+              <div class="kv"><span>Cantt, Askari, Model Town</span><span>1.00×</span></div>
+              <div class="kv"><span>Johar Town, Township</span><span>0.95×</span></div>
+              <div class="kv"><span>Raat / Itwar surcharge</span><span>+ 15%</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

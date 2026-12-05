@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Service areas</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="map" style="position: absolute; left: 0; right: 0; top: 0; height: 380px">
+    <img src="/_blob/95a9032988303121b94cf3836c82b83b" alt="Map" style="height: 520px; top: -70px">
+    <span style="position: absolute; left: 75px; top: 70px; width: 240px; height: 240px; border-radius: 50%; background: rgba(14,90,82,.14); border: 2px solid #0E5A52"></span>
+    <span style="position: absolute; left: 183px; top: 178px; width: 24px; height: 24px; border-radius: 50%; background: #0E5A52; border: 4px solid #fff; box-shadow: var(--shadow-1)"></span>
+  </div>
+  <div class="row g12" style="position: absolute; left: 20px; right: 20px; top: 16px">
+    <a href="w-availability.dc.html" class="ibtn" aria-label="Wapas" style="box-shadow: var(--shadow-1)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="card row g8" style="height: 44px; padding: 0 14px; box-shadow: var(--shadow-1)"><span class="t-sm w7">Kaam ka area</span></span>
+  </div>
+  <div class="col g16" style="position: absolute; left: 0; right: 0; top: 352px; bottom: 0; background: #FAF7F2; border-radius: 28px 28px 0 0; padding: 12px 20px 0">
+    <span class="grabber"></span>
+    <div class="col g12">
+      <div class="sec"><span class="label">Ghar se kitni door tak?</span><span class="t-h3 c-primary">5 km</span></div>
+      <div class="rel" style="height: 28px">
+        <span style="position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 2px; background: #EFEAE2"></span>
+        <span style="position: absolute; left: 0; width: 45%; top: 12px; height: 4px; border-radius: 2px; background: #0E5A52"></span>
+        <span style="position: absolute; left: calc(45% - 14px); top: 0; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #0E5A52; box-shadow: var(--shadow-1)"></span>
+      </div>
+      <div class="row between t-cap muted"><span>1 km</span><span>10 km</span></div>
+    </div>
+    <div class="col g10">
+      <span class="label">Areas</span>
+      <div class="row wrap g8"><span class="chip on">✓ DHA</span><span class="chip on">✓ Cantt</span><span class="chip on">✓ Askari</span><span class="chip soft">Gulberg</span><span class="chip">Model Town</span><span class="chip">Johar Town</span></div>
+    </div>
+  </div>
+  <div class="footer">
+    <a href="w-availability.dc.html" class="btn btn-primary btn-lg btn-block">Save karein</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

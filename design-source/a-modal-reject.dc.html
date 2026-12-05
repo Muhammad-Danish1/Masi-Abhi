@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Send back or reject modal</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="workers" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top"><div class="ttl"><span class="crumb">Verification queue / #WK-2291</span><h1>Kausar Bibi</h1></div></header>
+    <div class="adm-body"><div class="sk" style="height: 56px"></div><div class="split"><div class="main"><div class="sk" style="height: 420px"></div><div class="sk" style="height: 240px"></div></div><div class="aside"><div class="sk" style="height: 260px"></div><div class="sk" style="height: 160px"></div></div></div></div>
+  </main>
+  <a href="a-worker-verify.dc.html" class="scrim" aria-label="Band karein"></a>
+  <div class="desk-modal" role="dialog" aria-label="Application wapas bhejein">
+    <div class="mh"><div class="col"><span class="t-h2">Application wapas bhejein</span><span class="t-cap muted">Kausar Bibi · #WK-2291</span></div><a href="a-worker-verify.dc.html" class="ibtn sm" aria-label="Band karein"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a></div>
+    <div class="mb">
+      <div class="grid2" style="gap: 10px">
+        <button class="opt on" style="padding: 14px"><span class="radio on"></span><span class="col"><span class="t-sm w7">Theek karne bhejein</span><span class="t-cap muted">Worker fix kar ke dobara bheje</span></span></button>
+        <button class="opt" style="padding: 14px"><span class="radio"></span><span class="col"><span class="t-sm w7 c-danger">Hamesha ke liye reject</span><span class="t-cap muted">CNIC block ho jayega</span></span></button>
+      </div>
+      <div class="col g10">
+        <span class="label">Kya theek karna hai?</span>
+        <div class="row g10"><span class="check on"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="t-sm">Reference ka phone band — naya number</span></div>
+        <div class="row g10"><span class="check"></span><span class="t-sm">CNIC photo saaf nahi</span></div>
+        <div class="row g10"><span class="check"></span><span class="t-sm">Selfie CNIC se match nahi</span></div>
+        <div class="row g10"><span class="check"></span><span class="t-sm">Guarantor ne tasdeeq nahi ki</span></div>
+      </div>
+      <div class="field"><label class="label" for="msg">Worker ko message (app + SMS)</label><div class="input ta" style="height: 96px"><textarea id="msg">Kausar ji, aap ke reference Nadia Imran ka phone band hai. Meharbani kar ke unka doosra number ya koi aur reference add karein.</textarea></div></div>
+      <div class="row g10"><span class="switch on"></span><span class="t-sm w6">Message awaaz mein bhi bhejein (auto voice)</span></div>
+    </div>
+    <div class="mf"><a href="a-worker-verify.dc.html" class="btn btn-outline btn-sm">Cancel</a><a href="a-workers.dc.html" class="btn btn-primary btn-sm">Wapas bhejein</a></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Masi Abhi Design System</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div style="width: 1280px; height: 1760px; background: #FAF7F2; color: #14211F; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 64px; display: flex; flex-direction: column; gap: 48px">
+
+  <div class="row g20">
+    <img src="/_blob/91b9dc92d7f067b2331715319cf427b1" alt="Masi Abhi logo" style="width: 72px; height: 72px">
+    <div class="col g4 grow">
+      <h1 class="t-display" style="font-size: 40px">Masi Abhi — Design System</h1>
+      <p class="t-body muted">Customer App + Worker App · Screen 390 × 844 · 4px grid · Side gutter 20px · Font: Plus Jakarta Sans (Urdu option: Noto Nastaliq Urdu)</p>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+
+    <section class="card p20 col g16">
+      <h2 class="t-h2">Colors</h2>
+      <div class="grid4" style="gap: 12px">
+        <div class="col g6"><span style="height: 64px; border-radius: 14px; background: #0E5A52"></span><span class="t-sm w7">Primary</span><span class="t-cap muted">#0E5A52 · --primary</span></div>
+        <div class="col g6"><span style="height: 64px; border-radius: 14px; background: #13685F"></span><span class="t-sm w7">Primary 2</span><span class="t-cap muted">#13685F · on teal</span></div>
+        <div class="col g6"><span style="height: 64px; border-radius: 14px; background: #E3F0ED"></span><span class="t-sm w7">Primary soft</span><span class="t-cap muted">#E3F0ED</span></div>
+        <div class="col g6"><span style="height: 64px; border-radius: 14px; background: #F4B03E"></span><span class="t-sm w7">Accent</span><span class="t-cap muted">#F4B03E · marigold</span></div>
+        <div class="col g6"><span style="height: 64px; border-radius: 14px; background: #FDF1DC"></span><span class="t-sm w7">Accent soft</span><span class="t-cap muted">#FDF1DC</span></div>
+        <div class="col g6"><span style="height: 64px; border-radius: 14px; background: #14211F"></span><span class="t-sm w7">Ink</span><span class="t-cap muted">#14211F · text</span></div>
+        <div class="col g6"><span style="height: 64px; border-radius: 14px; background: #5B6764"></span><span class="t-sm w7">Muted</span><span class="t-cap muted">#5B6764 · 2nd text</span></div>
+        <div class="col g6"><span style="height: 64px; border-radius: 14px; background: #FAF7F2; border: 1px solid #E8E2D8"></span><span class="t-sm w7">Background</span><span class="t-cap muted">#FAF7F2</span></div>
+        <div class="col g6"><span style="height: 64px; border-radius: 14px; background: #E8E2D8"></span><span class="t-sm w7">Line</span><span class="t-cap muted">#E8E2D8 · borders</span></div>
+        <div class="col g6"><span style="height: 64px; border-radius: 14px; background: #1E7A46"></span><span class="t-sm w7">Success</span><span class="t-cap muted">#1E7A46 / #E6F4EC</span></div>
+        <div class="col g6"><span style="height: 64px; border-radius: 14px; background: #C8372D"></span><span class="t-sm w7">Danger</span><span class="t-cap muted">#C8372D / #FBE4E1</span></div>
+        <div class="col g6"><span style="height: 64px; border-radius: 14px; background: #1F6FB2"></span><span class="t-sm w7">Info</span><span class="t-cap muted">#1F6FB2 / #E3EEF8</span></div>
+      </div>
+    </section>
+
+    <section class="card p20 col g16">
+      <h2 class="t-h2">Typography</h2>
+      <div class="col g12">
+        <div class="row between"><span class="t-display">Display 28 / 800</span><span class="t-cap muted">lh 1.2 · -0.02em</span></div>
+        <div class="row between"><span class="t-h1">Heading 1 · 22 / 800</span><span class="t-cap muted">lh 1.25</span></div>
+        <div class="row between"><span class="t-h2">Heading 2 · 17 / 800</span><span class="t-cap muted">section titles</span></div>
+        <div class="row between"><span class="t-h3">Heading 3 · 15 / 700</span><span class="t-cap muted">card titles</span></div>
+        <div class="row between"><span class="t-body">Body · 14 / 500 · Verified masi, roz aap ke ghar</span><span class="t-cap muted">lh 1.5</span></div>
+        <div class="row between"><span class="t-sm">Small · 13 / 500</span><span class="t-cap muted">meta, labels</span></div>
+        <div class="row between"><span class="t-cap">Caption · 12 / 500</span><span class="t-cap muted">hints</span></div>
+        <div class="row between"><span class="t-micro">Overline · 11 / 800</span><span class="t-cap muted">tags, caps</span></div>
+      </div>
+      <div class="divider"></div>
+      <div class="row g24 t-sm">
+        <span><b>Spacing:</b> 4 · 8 · 12 · 16 · 20 · 24 · 32</span>
+        <span><b>Radius:</b> 10 · 14 · 18 · 22 · 28 · pill</span>
+      </div>
+      <div class="row g12">
+        <span style="width: 40px; height: 40px; background: #E3F0ED; border-radius: 10px"></span>
+        <span style="width: 40px; height: 40px; background: #E3F0ED; border-radius: 14px"></span>
+        <span style="width: 40px; height: 40px; background: #E3F0ED; border-radius: 18px"></span>
+        <span style="width: 40px; height: 40px; background: #E3F0ED; border-radius: 22px"></span>
+        <span class="t-cap muted">Inputs/buttons 14 · cards 18 · hero 22–26 · sheets 28</span>
+      </div>
+    </section>
+
+    <section class="card p20 col g16">
+      <h2 class="t-h2">Buttons</h2>
+      <div class="row wrap g12">
+        <span class="btn btn-primary">Primary</span>
+        <span class="btn btn-accent">Accent</span>
+        <span class="btn btn-dark">Dark</span>
+        <span class="btn btn-outline">Outline</span>
+        <span class="btn btn-soft">Soft</span>
+        <span class="btn btn-danger">Danger</span>
+        <span class="btn btn-danger-outline">Danger outline</span>
+        <span class="btn btn-disabled">Disabled</span>
+      </div>
+      <div class="row wrap g12 ai-c">
+        <span class="btn btn-primary btn-lg">Large 56</span>
+        <span class="btn btn-primary">Default 52</span>
+        <span class="btn btn-primary btn-sm">Small 40</span>
+        <span class="btn btn-primary btn-xs">XS 32</span>
+        <span class="ibtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></span>
+        <span class="ibtn primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+        <span class="ibtn accent round"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></span>
+        <span class="link">Text link</span>
+      </div>
+      <p class="t-cap muted">Icon button 44 × 44 (r14) · min touch target 44 · Primary CTA always full-width in footer (20px side, 28px bottom).</p>
+    </section>
+
+    <section class="card p20 col g16">
+      <h2 class="t-h2">Inputs</h2>
+      <div class="grid2" style="gap: 16px">
+        <div class="field"><span class="label">Default</span><div class="input"><span class="ph">Apna naam likhein</span></div></div>
+        <div class="field"><span class="label">Focus</span><div class="input focus">Ayesha Khan<span class="caret" style="height: 20px"></span></div></div>
+        <div class="field"><span class="label">Phone</span><div class="input"><span class="prefix">+92</span>300 1234567</div></div>
+        <div class="field"><span class="label">Error</span><div class="input err">12345</div><span class="err-t">Sahi CNIC number likhein</span></div>
+      </div>
+      <div class="row g12">
+        <span class="otp">4</span><span class="otp">8</span><span class="otp on"><span class="caret"></span></span><span class="otp"></span>
+        <div class="col g8" style="margin-left: 16px">
+          <div class="row g12"><span class="radio on"></span><span class="radio"></span><span class="check on"><svg class="ic s14 b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="check"></span><span class="switch on"></span><span class="switch"></span></div>
+          <div class="qty"><span class="q"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></span><span class="v">3</span><span class="q on"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card p20 col g16">
+      <h2 class="t-h2">Chips, tags, tabs</h2>
+      <div class="row wrap g8"><span class="chip on">Safai</span><span class="chip">Bartan</span><span class="chip soft">Kapre</span><span class="chip">+ Add</span></div>
+      <div class="row wrap g8"><span class="tag tag-s">Verified</span><span class="tag tag-a">Pending</span><span class="tag tag-d">Cancelled</span><span class="tag tag-p">Monthly</span><span class="tag tag-m">Draft</span><span class="tag tag-i">Info</span><span class="tag tag-solid">BEST MATCH</span><span class="badge-n">3</span></div>
+      <div class="seg"><span class="on">Upcoming</span><span>Active</span><span>Past</span></div>
+      <div class="tabs" style="padding: 0"><span class="on">Aaj</span><span>Upcoming</span><span>Monthly</span><span>History</span></div>
+    </section>
+
+    <section class="card p20 col g16">
+      <h2 class="t-h2">Cards &amp; list items</h2>
+      <div class="list">
+        <div class="li"><span class="ibox bg-p"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></span><div class="col grow"><span class="t-h3">List row · 64 min</span><span class="t-cap muted">Icon box 40 (r12) + 12 gap</span></div><svg class="ic muted" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></div>
+        <div class="li"><img class="av av48" src="/_blob/7ce395843fb9fe42183f35ef3b1e184d" alt=""><div class="col grow"><span class="t-h3">Shazia Bibi</span><span class="t-cap muted">Avatar 48 · sizes 32/40/48/56/64/80/104</span></div><span class="tag tag-s">Active</span></div>
+      </div>
+      <div class="row g12">
+        <img class="av av40" src="/_blob/7ce395843fb9fe42183f35ef3b1e184d" alt="">
+        <img class="av av40" src="/_blob/1424eb28c0f451354b7bb8265bbc3517" alt="">
+        <img class="av av40" src="/_blob/4cde2602da3144dc6e266f1eefb39c68" alt="">
+        <img class="av av40" src="/_blob/9dfaaa2700936af62afee3a624b23a2c" alt="">
+        <img class="av av40" src="/_blob/469a3b59009b520100ad8da30dde0fa4" alt="">
+        <img class="av av40" src="/_blob/1352e38359dec9c745e38242e39f4b92" alt="">
+        <span class="t-cap muted">Illustrated placeholders — replace with real photos</span>
+      </div>
+    </section>
+
+    <section class="card p20 col g16">
+      <h2 class="t-h2">Icons — 24 grid · 2px stroke · round caps</h2>
+      <div class="row wrap g16" style="color: #0E5A52">
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 11 8-8"></path><path d="M14.6 12.6c.8.8.9 2.1.2 3L10 21l-7-7 5.4-4.8c.9-.7 2.2-.6 3 .2Z"></path><path d="m6.8 15.2-2 2M10 18l-2 2"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M8 16H3v5"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2z"></path></svg>
+        <svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><circle cx="8" cy="12" r="2"></circle><path d="M14 10h4M14 14h4"></path></svg>
+      </div>
+      <p class="t-cap muted">Sizes: 14 · 16 · 18 · 20 (default) · 22 · 24 · 28. Icon set style = Lucide (use lucide-react / lucide_icons in code).</p>
+    </section>
+
+    <section class="card p20 col g16">
+      <h2 class="t-h2">Layout rules</h2>
+      <div class="col g8 t-sm">
+        <div class="kv"><span>App bar</span><span>76 high · 16 padding · 44 icon buttons</span></div>
+        <div class="kv"><span>Screen gutter</span><span>20 left / right</span></div>
+        <div class="kv"><span>Section gap</span><span>20–24 between blocks</span></div>
+        <div class="kv"><span>Card padding</span><span>16 (lists 12 × 16)</span></div>
+        <div class="kv"><span>Bottom tab bar</span><span>80 high · active pill 56 × 30</span></div>
+        <div class="kv"><span>Footer CTA</span><span>16 top · 28 bottom · white + top border</span></div>
+        <div class="kv"><span>Bottom sheet</span><span>radius 28 · grabber 40 × 5 · scrim 52% ink</span></div>
+        <div class="kv"><span>Modal</span><span>24 side margin · radius 28 · centered</span></div>
+        <div class="kv"><span>Worker app</span><span>Same system; touch targets 52–56 for key actions</span></div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

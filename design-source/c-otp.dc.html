@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OTP</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="appbar">
+    <a href="c-login.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+  </div>
+  <div class="content" style="gap: 28px">
+    <div class="col g8">
+      <span class="ibox lg bg-a"><svg class="ic s24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
+      <h1 class="t-h1" style="margin-top: 12px">Code likhein</h1>
+      <p class="t-body muted">+92 300 1234567 pe 6-digit code bheja gaya hai. <a href="c-login.dc.html" class="c-primary w7">Number badlein</a></p>
+    </div>
+    <div class="row between">
+      <span class="otp" style="width: 48px; height: 58px">4</span>
+      <span class="otp" style="width: 48px; height: 58px">8</span>
+      <span class="otp" style="width: 48px; height: 58px">2</span>
+      <span class="otp" style="width: 48px; height: 58px">7</span>
+      <span class="otp on" style="width: 48px; height: 58px"><span class="caret"></span></span>
+      <span class="otp" style="width: 48px; height: 58px"></span>
+    </div>
+    <div class="row g8 jc">
+      <svg class="ic s16 muted" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+      <span class="t-sm muted">Code dobara bhejein <b class="c-primary t-num">0:24</b></span>
+    </div>
+  </div>
+  <div class="footer clear">
+    <a href="s-role.dc.html" class="btn btn-primary btn-lg btn-block">Verify karein</a>
+    <a href="#" class="btn btn-ghost btn-block" style="height: 40px">WhatsApp pe code mangwayein</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

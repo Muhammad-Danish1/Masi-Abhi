@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin fraud and bypass</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="fraud" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top">
+      <div class="ttl"><span class="crumb">Support</span><h1>Fraud &amp; bypass detection</h1></div>
+      <span class="dd">Last 30 days<svg class="ic s14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+    </header>
+    <div class="adm-body">
+      <div class="kpis">
+        <div class="kpi"><span class="k">Open flags</span><span class="v">12</span><span class="down">4 high risk</span></div>
+        <div class="kpi"><span class="k">Likely bypass pairs</span><span class="v">7</span><span class="muted t-cap w7">~Rs 1.3L / mo at risk</span></div>
+        <div class="kpi"><span class="k">Duplicate accounts</span><span class="v">3</span><span class="muted t-cap w7">same device / CNIC</span></div>
+        <div class="kpi"><span class="k">Recovered · Nov</span><span class="v">Rs 38,000</span><span class="up">5 re-subscribed</span></div>
+      </div>
+      <div class="split">
+        <section class="panel main">
+          <div class="panel-h"><h2>Flags</h2><div class="tabs" style="padding: 0; border: 0"><span class="on">Open · 12</span><span>Investigating</span><span>Dismissed</span></div></div>
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Signal</th><th>Who</th><th>Evidence</th><th>Risk</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr class="hl"><td class="wr w7">Pair stopped using app</td><td class="wr">Sana R. + Kausar B.</td><td class="wr">Placement khatam · masi same ghar pe location 9 din</td><td><span class="tag tag-d">High · 86</span></td><td class="row g8"><button class="btn btn-primary btn-xs">Call</button><button class="btn btn-ghost btn-xs">Dismiss</button></td></tr>
+              <tr><td class="w7">Same device, 3 accounts</td><td class="wr">0302 •••• · 0303 •••• · 0306 ••••</td><td>Promo FIRST200 ×3 use</td><td><span class="tag tag-d">High · 81</span></td><td class="row g8"><a href="a-modal-block.dc.html" class="btn btn-danger-outline btn-xs">Suspend all</a></td></tr>
+              <tr><td class="wr w7">Cash job, no check-in</td><td class="wr">Rubina B.</td><td class="wr">4 one-time jobs · customer ne complete kiya · masi app off</td><td><span class="tag tag-a">Medium · 62</span></td><td><button class="btn btn-outline btn-xs">Investigate</button></td></tr>
+              <tr><td class="wr w7">Duplicate CNIC</td><td class="wr">Saima N. / Saima Bibi</td><td>Same CNIC, alag phone</td><td><span class="tag tag-a">Medium · 58</span></td><td><a href="a-modal-block.dc.html" class="btn btn-outline btn-xs">Merge / block</a></td></tr>
+              <tr><td class="wr w7">Number shared in chat</td><td class="wr">Maryam K. ↔ Saima N.</td><td class="wr">"0300…" chat mein auto-masked</td><td><span class="tag tag-m">Low · 31</span></td><td><button class="btn btn-ghost btn-xs">Warn</button></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="panel aside">
+          <div class="panel-h"><h2>Detection rules</h2></div>
+          <div class="list flush">
+            <div class="li"><span class="col grow"><span class="t-sm w7">Placement ke baad inactivity</span><span class="t-cap muted">7+ din, masi same location</span></span><span class="switch on"></span></div>
+            <div class="li"><span class="col grow"><span class="t-sm w7">Phone number chat mein</span><span class="t-cap muted">Auto-mask + warning</span></span><span class="switch on"></span></div>
+            <div class="li"><span class="col grow"><span class="t-sm w7">Ek device, kai accounts</span><span class="t-cap muted">2 se zyada</span></span><span class="switch on"></span></div>
+            <div class="li"><span class="col grow"><span class="t-sm w7">Cash job bina check-in</span><span class="t-cap muted">3+ jobs / mahina</span></span><span class="switch on"></span></div>
+            <div class="li"><span class="col grow"><span class="t-sm w7">Unusual refund pattern</span><span class="t-cap muted">2+ refunds / 30 din</span></span><span class="switch"></span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

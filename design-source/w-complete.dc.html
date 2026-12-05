@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job complete</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 900px">
+  <div class="appbar">
+    <a href="w-active-job.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="grow"></span>
+    <button class="ibtn round accent" aria-label="Awaaz mein sunein"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+  </div>
+  <div class="col ai-c px">
+    <span class="ibox circle" style="width: 96px; height: 96px; background: #1E7A46; color: #fff; box-shadow: 0 0 0 12px #E6F4EC"><svg class="ic s40" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.6"><path d="M20 6 9 17l-5-5"></path></svg></span>
+    <h1 class="t-h1 tc" style="margin-top: 28px">Shabash! Kaam mukammal</h1>
+    <p class="t-body muted tc" style="margin-top: 6px">9:02 AM – 12:04 PM · 5 / 5 kaam · check-out ho gaya</p>
+  </div>
+  <div class="content" style="padding-top: 24px; gap: 16px">
+    <div class="card col g12 p16">
+      <div class="row between"><span class="t-sm muted">Aaj ki haazri</span><span class="tag tag-s">✓ Lag gayi</span></div>
+      <div class="row between"><span class="t-sm muted">Monthly salary mein</span><span class="t-sm w7">Din 18 / 26</span></div>
+      <div class="dash"></div>
+      <div class="row between"><span class="t-sm w7">Extra kaam (fridge)</span><span class="t-h3 c-success">+ Rs 300</span></div>
+    </div>
+    <div class="card-accent col g12 p16">
+      <span class="t-sm w7">Baji ne cash diya?</span>
+      <span class="t-cap" style="color: #6B4A0E">Extra kaam ke Rs 300 · sirf tab dabayein jab paise haath mein hon</span>
+      <div class="grid2" style="gap: 10px">
+        <button class="btn btn-dark btn-sm">Haan, mil gaye</button>
+        <button class="btn btn-outline btn-sm">Wallet mein aayenge</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <a href="w-rate-customer.dc.html" class="btn btn-primary btn-lg btn-block">Aage — baji ko rating dein</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

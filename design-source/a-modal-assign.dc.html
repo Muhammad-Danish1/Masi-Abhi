@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assign masi modal</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="adm">
+  <aside class="adm-side"><dc-import name="a-sidebar" active="dispatch" hint-size="100%,1200px"></dc-import></aside>
+  <main class="adm-main">
+    <header class="adm-top"><div class="ttl"><span class="crumb">Operations</span><h1>Dispatch</h1></div></header>
+    <div class="adm-body"><div class="split"><div class="main"><div class="sk" style="height: 160px"></div><div class="sk" style="height: 480px"></div></div><div class="aside"><div class="sk" style="height: 520px"></div></div></div></div>
+  </main>
+  <a href="a-dispatch.dc.html" class="scrim" aria-label="Band karein"></a>
+  <div class="desk-modal" role="dialog" aria-label="Assign confirm">
+    <div class="mh"><div class="col"><span class="t-h2">Assign confirm karein</span><span class="t-cap muted">#MA-20533 · Usman Tariq · aaj 2:00 PM</span></div><a href="a-dispatch.dc.html" class="ibtn sm" aria-label="Band karein"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a></div>
+    <div class="mb">
+      <div class="list">
+        <div class="li"><img class="av av40" src="/_blob/9dfaaa2700936af62afee3a624b23a2c" alt=""><span class="col grow"><span class="t-sm w7">Kausar Bibi · lead</span><span class="t-cap muted">1.2 km · ETA 25 min</span></span><span class="t-sm w7">Rs 2,800</span></div>
+        <div class="li"><img class="av av40" src="/_blob/4cde2602da3144dc6e266f1eefb39c68" alt=""><span class="col grow"><span class="t-sm w7">Rukhsana Parveen</span><span class="t-cap muted">2.0 km · ETA 35 min</span></span><span class="t-sm w7">Rs 2,800</span></div>
+      </div>
+      <div class="col g10">
+        <span class="label">Kaise bhejein?</span>
+        <button class="opt on" style="padding: 12px 14px"><span class="radio on"></span><span class="col"><span class="t-sm w7">Request bhejein — 2 min mein accept</span><span class="t-cap muted">Mana karein to agli suggestion ko jayegi</span></span></button>
+        <button class="opt" style="padding: 12px 14px"><span class="radio"></span><span class="col"><span class="t-sm w7">Seedha assign (phone pe tay ho chuka)</span><span class="t-cap muted">Masi ko sirf confirmation jayegi</span></span></button>
+      </div>
+      <div class="field"><label class="label" for="nt">Masi ke liye note</label><div class="input"><input id="nt" value="Gate pe guard ko booking number batayein"></div></div>
+      <div class="row g10 t-cap muted"><svg class="ic s16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>Customer ko masiyon ke naam aur start code SMS + app pe chala jayega</div>
+    </div>
+    <div class="mf"><a href="a-dispatch.dc.html" class="btn btn-outline btn-sm">Cancel</a><a href="a-bookings.dc.html" class="btn btn-primary btn-sm">Assign karein</a></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

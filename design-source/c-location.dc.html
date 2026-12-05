@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Location permission</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px">
+  <div class="appbar">
+    <a href="c-cnic.dc.html" class="ibtn" aria-label="Wapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+    <span class="title">Aap ka address</span>
+    <span class="tag tag-m pill">3 / 4</span>
+  </div>
+  <div class="steps px"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+  <div class="col ai-c" style="padding: 40px 20px 0">
+    <div class="rel" style="width: 240px; height: 240px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 12px #E3F0ED">
+      <img src="/_blob/95a9032988303121b94cf3836c82b83b" alt="" style="width: 390px; height: 520px; position: absolute; left: -75px; top: -140px">
+      <span class="ring" style="width: 96px; height: 96px; left: 72px; top: 72px; background: rgba(14,90,82,.12)"></span>
+      <svg width="44" height="52" viewBox="0 0 44 52" aria-hidden="true" style="position: absolute; left: 98px; top: 74px"><path d="M22 50s-20-16-20-29a20 20 0 0 1 40 0c0 13-20 29-20 29z" fill="#0E5A52" stroke="#FFFFFF" stroke-width="3"></path><circle cx="22" cy="21" r="7" fill="#F4B03E"></circle></svg>
+    </div>
+    <h1 class="t-h1 tc" style="margin-top: 40px">Location on karein</h1>
+    <p class="t-body muted tc" style="margin-top: 8px; max-width: 300px">Taa ke hum aap ke ghar ke qareeb verified masiyan dikha sakein.</p>
+    <div class="col g12" style="margin-top: 24px; width: 100%">
+      <div class="row g12"><span class="ibox sm bg-p"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span><span class="t-sm w6">Qareebi masiyan, kam safar, kam late</span></div>
+      <div class="row g12"><span class="ibox sm bg-p"><svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span><span class="t-sm w6">Exact address sirf booking ke baad share hota hai</span></div>
+    </div>
+  </div>
+  <div class="footer clear">
+    <a href="c-address.dc.html" class="btn btn-primary btn-lg btn-block">
+      <svg class="ic s18" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2z"></path></svg>Location allow karein</a>
+    <a href="c-address.dc.html" class="btn btn-ghost btn-block" style="height: 36px">Khud address likhein</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

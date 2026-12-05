@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Selfie check-in</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./masi.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:inherit}</style>
+</helmet>
+<div class="screen" style="height: 844px; background: #14211F; color: #fff">
+  <div class="appbar">
+    <a href="w-checkin.dc.html" class="ibtn round" aria-label="Wapas" style="background: rgba(255,255,255,.12); border: 0; color: #fff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a>
+    <span class="title" style="color: #fff">Selfie se haazri</span>
+    <button class="ibtn round accent" aria-label="Awaaz mein sunein"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></button>
+  </div>
+  <div class="col ai-c px" style="padding-top: 16px">
+    <div class="rel" style="width: 280px; height: 360px; border-radius: 50% / 46%; overflow: hidden; box-shadow: 0 0 0 4px #5EE29A">
+      <img src="/_blob/7ce395843fb9fe42183f35ef3b1e184d" alt="Camera preview" style="width: 100%; height: 100%; object-fit: cover">
+    </div>
+    <span class="tag pill" style="margin-top: 20px; height: 30px; background: rgba(94,226,154,.16); color: #5EE29A">✓ Chehra saaf dikh raha hai</span>
+    <p class="t-sm tc" style="margin-top: 12px; color: #C9D2CF">Phone seedha rakhein aur camera ki taraf dekhein</p>
+  </div>
+  <div class="row g10 jc" style="margin-top: 16px"><span class="tag pill" style="height: 30px; background: rgba(255,255,255,.1); color: #fff"><svg class="ic s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path></svg>Ghar ke 40 m andar</span><span class="tag pill" style="height: 30px; background: rgba(255,255,255,.1); color: #fff">8:58 AM</span></div>
+  <div class="col ai-c g12" style="position: absolute; left: 0; right: 0; bottom: 36px">
+    <a href="w-active-job.dc.html" aria-label="Photo lein" style="width: 80px; height: 80px; border-radius: 50%; border: 5px solid #fff; display: flex; align-items: center; justify-content: center"><span style="width: 60px; height: 60px; border-radius: 50%; background: #F4B03E"></span></a>
+    <span class="t-cap" style="color: #C9D2CF">Baji ko notification chali jayegi</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>
