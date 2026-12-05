@@ -125,30 +125,30 @@ Masiyan Lahore mein asal mein kaise kaam karti hain, aur doosre platforms kyun n
 
 ---
 
-## 4. Screens — kya ban chuka hai (184 artboards)
+## 4. Screens — kya ban chuka hai (193 artboards)
 
 ### Shared start — 5 screens (canvas page "Shared start + Customer App", row 1)
 Splash, Zuban (+ voice help), Login (phone), OTP, **"Aap kya chahti hain?"** (role select)
 
-### Customer side — 78 screens
-1. **Onboarding:** 3 onboarding slides, Profile setup (signup 1/3)
+### Customer side — 85 screens
+1. **Onboarding:** 3 onboarding slides (+ "Masi ne invite bheja hai?" link), Profile setup (signup 1/3)
 2. **Account setup:** Location permission (2/3), Address — map pin (3/3) → seedha Home
 3. **Home & Discovery:** Home (+ "Masi pehle se hai? Yahan laayein" card), Address sheet, Notifications, All services + search, Service detail
 4. **Monthly hiring (5 steps + curated shortlist):** Type (part-time/full-day/live-in), Kaam, Din & timing, Ghar ki details (4/5), Fair salary & pasand (5/5, fixed salary breakdown), Request mil gayi (hiring manager + 24h timeline), Shortlist — 3 masiyan (hiring manager ka note), Sheet — shortlist badlein, Masi profile, All reviews, Shortlist mein der (state)
-5. **Trial, payment & placement:** Masked call/chat sheet, Trial date & time, CNIC verification (trial se pehle), Checkout, Payment method sheet, JazzCash approval, Trial confirmed, Trial feedback, Digital agreement (model contract, police indraj clause, fee 2 qist), Placement confirmed (+ police indraj, 30/60/90 calls, Plus offer), Masked call screen, Payment success, Payment failed
+5. **Trial, payment & placement:** Masked call/chat sheet, Trial date & time, CNIC verification (trial se pehle), Checkout, Payment method sheet, JazzCash approval, Trial confirmed, Trial feedback, Digital agreement (model contract, police indraj clause, fee 2 qist), Placement confirmed (+ police indraj, 30/60/90 calls, Plus offer), Masked call screen, Payment success (salary), Payment failed
 6. **One-time booking:** Package & time, Checkout, Promo sheet, Finding masi, Masi assigned, Live tracking + start OTP, Kaam jaari, Kaam mukammal + payment, Rating & tip, Cancel sheet
 7. **Bookings:** List, Detail + receipt
-8. **Meri Masi:** Dashboard (attendance calendar, hisaab, kaghzat: police indraj + agreement + 30 din call + fee ki 2nd qist), Chhutti request sheet, Salary sheet, Replacement request, Replacement status, Chat, Contract khatam
-9. **Wallet & plans:** Wallet, Add money, Subscription plans, Favourites, Add card / wallet form, All transactions
+8. **Meri Masi:** Dashboard (attendance calendar, hisaab, kaghzat: police indraj + agreement + 30 din call + fee ki 2nd qist), Chhutti request sheet, Salary sheet, Replacement request, Replacement status, Chat, Contract khatam, **Masi nahi aayi — substitute sheet** (bench se, 2 ghante), **Substitute pakka**, **Placement fee qist 2 sheet** (30 din + call ke baad), **Qist 2 ada (fee poori)**
+9. **Wallet & plans:** Wallet, Add money, Subscription plans, Favourites, Add card / wallet form, All transactions, **Wallet top-up success**, **Plus plan active**
 10. **Safety & support:** SOS active, Report/claim, Help center, Complaint ticket, Safety center & contacts, SOS countdown modal, Emergency contact sheet
 11. **Profile & settings:** Profile, Saved addresses, Refer & earn, Settings, Logout modal, Delete account modal, No internet (state), Terms & privacy (shared — worker bhi yahi use karta hai)
-12. **Apni masi laayein (naya):** Form + fayde (police indraj, agreement, attendance, substitute; masi se koi paisa nahi), Onboarding status (invite → haan → Center verification → police indraj → agreement), Masi Abhi pe aa gayi (+ Plus offer)
+12. **Apni masi laayein (naya):** Form + fayde (police indraj, agreement, attendance, substitute; masi se koi paisa nahi), Onboarding status (invite → haan → Center verification → police indraj → agreement), Masi Abhi pe aa gayi (+ Plus offer), **Masi ka invite** (masi ne Baji ko bulaya — fee Rs 1,500, Center ka chakkar nahi)
 
-### Worker side — 53 screens
-1. **Onboarding:** Worker onboarding (role select ke baad)
+### Worker side — 55 screens
+1. **Onboarding:** Worker onboarding (role select ke baad), **Invite mila** (Baji ne "Apni masi laayein" se bulaya — kaam/salary wohi, masi se koi fees nahi, kiraya Rs 300 hum dete hain)
 2. **Registration (8 steps):** Overview (+ Center help, call-back), Personal info, CNIC & selfie, Skills, Kaam ki qisam & salary, Guarantor & references, Police certificate (fees Masi Abhi deta hai), Areas & timing, Review & submit
 3. **Verification:** Status timeline + verification levels (L1/L2/L3, interview Center Bhatta Chowk pe), Approved, Needs fix (state), Interview time sheet
-4. **Home & jobs:** Home (online, + saheli referral card), Home (offline), Notifications, New job request, Decline sheet, Monthly job offer + trial, Hired — agreement sign, Mera kaam, Job detail
+4. **Home & jobs:** Home (online, + saheli referral card), Home (offline), Notifications, New job request, Decline sheet, Monthly job offer + trial, Hired — agreement sign, Mera kaam, Job detail, **Bench / standby** (Rs 300 roz standby pay, substitute request, bench ke qawaid)
 5. **Active job:** Navigate, Check-in (monthly 1-tap; code sirf one-time / location mismatch), Selfie check-in, Checklist, Job complete + cash, Rate customer, Chat, "Aaj nahi aa sakti" sheet
 6. **Schedule:** Availability (+ mere ghar, apne gharon ka time block, "isi gali mein aur kaam"), Service areas, Chhutti request, Meri haazri, Baji ko invite karein (naya)
 7. **Earnings:** Kamai, Withdraw, Withdraw success, Company dues, Advance request, All transactions, Payout account form
@@ -167,6 +167,13 @@ Desktop web app · 1440 wide, fluid (phone pe sidebar upar stack hota hai) · sh
 8. **Modals:** Block/suspend/blacklist, Wallet adjust, Service/package, Promo code, Staff invite/role, Area add (map polygon), Close SOS/incident report, New course, Schedule report, Log a call, Interview slot, Assign training (+ pehle wale: Send back/reject, Assign masi, Refund/claim)
 
 Chart colors (colourblind-safe, validated): `#008A78` teal · `#C9790E` amber · `#5B6FD6` indigo. Admin UI zuban: English + Roman Urdu mix.
+
+### A-to-Z audit (5 Dec 2026 — doosra round)
+- 193 artboards · 0 broken links · 0 overlapping frames · har button ka agla screen sahi context ka (salary receipt sirf salary ke liye, plan/top-up/fee ke apne success screens)
+- Har phone screen ki height asli content ke hisaab se (viewer mein naap kar): koi content footer/tab bar ke neeche nahi chhupa, khali jagah nahi
+- Naye entry points: customer + worker notifications mein shortlist tayyar/der, police indraj, fee qist 2, bench, saheli bonus, profile fix; onboarding mein invite links
+- Har purani "budget/bargaining" wording hata di — sab jagah fair salary (Rs 192/ghanta), 24h shortlist, fee 2 qist, Center Bhatta Chowk
+- Jaan boojh kar alag "state" screen sirf: No internet (app khud dikhati hai)
 
 ### Flow audit (5 Dec 2026)
 - 184 artboards · 0 broken links · 0 overlapping frames · har naya screen kisi screen se linked
@@ -190,7 +197,7 @@ Chart colors (colourblind-safe, validated): `#008A78` teal · `#C9790E` amber ·
 - [ ] Customer + Worker App ki **coding** (design → code)
 - [ ] **Masi Abhi Center** ki jagah (Bhatta Chowk / Charrar) aur timing final karna
 - [ ] Lahore Police maid registration (police indraj) ka process / portal confirm karna
-- [ ] Bench masi ki **standby pay** aur hiring manager team (shuru mein 1–2) tay karna
+- [ ] Bench masi ki **standby pay** (design mein Rs 300 / din sample) aur hiring manager team (shuru mein 1–2) tay karna
 - [ ] Theft / damage cover ke liye **insurance partner**
 - [ ] Punjab Domestic Workers Rules 2025 ke model contract ka asal text lawyer se check karwana
 
@@ -203,6 +210,7 @@ Auth & roles · Hiring & placement engine · Booking engine · Matching & dispat
 ---
 
 ## 6. Changelog
+- **5 Dec 2026** — **A-to-Z audit (teeno apps).** 9 naye screens: worker — Invite mila (Baji ki taraf se), Bench / standby; customer — Masi ka invite, Masi nahi aayi → substitute sheet, Substitute pakka, Placement fee qist 2 sheet, Qist 2 ada, Wallet top-up success, Plus plan active. Galat raaste theek: "Plus lein" aur "Paise daalein" salary receipt pe ja rahe thay. Purani wording theek (budget, "8 masiyan mil jayengi", live-in Rs 28,000 → Rs 40,000). Admin: Placements mein "Apni masi" request card, CRM mein 30 din follow-up call. `g14` spacing class CSS mein missing thi (19 screens) → add. 73 phone screens ki height content ke mutabiq (5 screens mein content footer ke neeche chhup raha tha).
 - **5 Dec 2026** — **Lahore strategy ke hisaab se flow update** (decisions 17–34). Customer: signup 3 qadam (CNIC trial se pehle, Ghar ki details hiring step 4/5), budget slider ki jagah fixed fair salary, "Masiyan dhoondein" ki jagah "Request bhejein" → Request mil gayi (hiring manager, 24h) → Shortlist of 3, filters ab "shortlist badlein", agreement mein model contract + police indraj + masi ke haqooq + fee 2 qist, Placement done aur Meri Masi pe police indraj / follow-up / 2nd qist, Home pe "Apni masi laayein", Premium ka chori cover insurance partner se. Worker: registration pe Center help + call-back, police certificate free, verification levels, Center Bhatta Chowk, monthly 1-tap check-in, availability mein "mere ghar" + "isi gali mein kaam", WhatsApp job alerts. Admin: sidebar mein Bench, placements pe 24h SLA, placement detail pe follow-ups, register worker pe source/referral/Center, dashboard pe naye "needs attention" items. **6 naye screens:** C12.1–C12.3 Apni masi laayein, W6.5 Baji ko invite karein, W9.7 Saheli ko laayein, A3.2 Bench. Total 184 artboards.
 - **23 Nov 2026** — **Admin dashboard visual QA** (har page + modal ka screenshot check): toggles tables mein sirf dot dikh rahe thay → fix; map par avatar khinch rahe thay (admin + customer Finding/Tracking/Assigned) → fix; Dispatch ka selected card toota hua tha (`.sel` class clash) → admin dropdown class ab `.dd` / `.dd-lg` / `.dd-sm`; tables ka text toot raha tha / columns kat rahe thay → Bookings, Payments, Attendance, Training, Fraud, Safety, Complaints, Worker verify ki tables compact (2-line cells); panels ke neeche corners (`.list.flush`), Placements kanban ab screen mein fit, Customer detail profile layout, sidebar labels chhote. Canvas heights measured values pe set. Naye CSS helpers: `.dd`, `.list.flush`, `td.wr`.
 - **23 Nov 2026** — Poora audit (customer, worker, admin): 26 missing screens add kiye — apps: Terms/privacy, Add card/wallet, Emergency contact, Transactions (dono), Selfie check-in, Interview sheet, Payout account; admin: 2-step, Forgot password, Booking detail, Placement detail, Register worker, Banners/FAQs, 12 modals. Total 178 artboards.

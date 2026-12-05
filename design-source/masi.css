@@ -50,7 +50,7 @@ img{display:block}
 .row{display:flex;align-items:center} .col{display:flex;flex-direction:column}
 .wrap{flex-wrap:wrap} .between{justify-content:space-between} .jc{justify-content:center} .ai-s{align-items:flex-start} .ai-c{align-items:center} .ai-e{align-items:flex-end}
 .grow{flex:1;min-width:0} .shrink0{flex-shrink:0}
-.g2{gap:2px}.g4{gap:4px}.g6{gap:6px}.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.g16{gap:16px}.g20{gap:20px}.g24{gap:24px}.g32{gap:32px}
+.g2{gap:2px}.g4{gap:4px}.g6{gap:6px}.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.g14{gap:14px}.g16{gap:16px}.g20{gap:20px}.g24{gap:24px}.g32{gap:32px}
 .grid2,.grid3,.grid4,.grid5,.grid7{display:grid;gap:12px}
 .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid5{grid-template-columns:repeat(5,minmax(0,1fr))}.grid7{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
