@@ -1,0 +1,35 @@
+{
+  "name": "@masi/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/index.ts",
+    "./testing": "./src/testing/index.ts",
+    "./testing/global-setup": "./src/testing/global-setup.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@masi/core": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "postgres": "4.2.0"
+  },
+  "devDependencies": {
+    "@masi/config": "workspace:*",
+    "@types/node": "26.6.11",
+    "drizzle-kit": "0.31.11",
+    "eslint": "10.16.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

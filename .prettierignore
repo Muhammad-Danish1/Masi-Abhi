@@ -1,4 +1,5 @@
 design-source/
+PROJECT_STATUS.md
 pnpm-lock.yaml
 packages/db/migrations/
 **/.next/
