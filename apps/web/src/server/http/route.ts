@@ -50,7 +50,7 @@ async function resolvePrincipal(
     if (endpoint.audience === 'public') return null;
     throw unauthorized();
   }
-  const principal = await c.var.ctx.authenticator.authenticate(token);
+  const principal = await c.var.ctx.authenticator.authenticate(token, c.var.ctx);
   c.set('principal', principal);
   return principal;
 }

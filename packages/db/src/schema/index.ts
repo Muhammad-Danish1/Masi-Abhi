@@ -3,3 +3,6 @@
  * this barrel to generate migrations.
  */
 export * from './system';
+export * from './catalog';
+export * from './identity';
+export * from './platform';

@@ -2,11 +2,7 @@ import type { TestProject } from 'vitest/node';
 import { migrateDatabase } from '../migrate';
 import { randomSuffix, urlForDatabase, withAdmin } from './admin';
 
-declare module 'vitest' {
-  export interface ProvidedContext {
-    masiTemplateDatabase: string;
-  }
-}
+import './provided';
 
 /**
  * Builds one fully migrated template database per test run. Each test file

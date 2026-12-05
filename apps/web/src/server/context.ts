@@ -1,6 +1,10 @@
 import type { Clock } from '@masi/core';
+import type { Database } from '@masi/db';
 import type { Authenticator } from './http/principal';
 import type { Logger } from './logger';
+import type { DataCrypto } from './platform/crypto';
+import type { SettingsStore } from './platform/settings';
+import type { Providers } from './providers/types';
 
 export type AppEnvironment = 'local' | 'test' | 'staging' | 'production';
 
@@ -10,6 +14,8 @@ export interface AppConfig {
   requireStaffMfa: boolean;
   /** Validate every response against its contract (on everywhere except production). */
   validateResponses: boolean;
+  /** Public origin of the admin, for links in emails (staff invites). */
+  adminOrigin: string;
 }
 
 /**
@@ -22,13 +28,26 @@ export interface AppContext {
   clock: Clock;
   logger: Logger;
   authenticator: Authenticator;
+  db: Database;
+  providers: Providers;
+  crypto: DataCrypto;
+  settings: SettingsStore;
+  /**
+   * Runs work after the response is sent (outbox delivery). The runtime wires
+   * this to Next's `after()`; tests run it on demand.
+   */
+  defer(task: () => Promise<unknown>): void;
 }
 
-export function configFor(environment: AppEnvironment): AppConfig {
+export function configFor(
+  environment: AppEnvironment,
+  adminOrigin = 'http://localhost:3000',
+): AppConfig {
   const deployed = environment === 'production' || environment === 'staging';
   return {
     environment,
     requireStaffMfa: deployed,
     validateResponses: environment !== 'production',
+    adminOrigin,
   };
 }

@@ -1,9 +1,12 @@
 import { sql } from 'drizzle-orm';
 import {
   bigint,
+  check,
   customType,
   date,
   doublePrecision,
+  jsonb,
+  text,
   timestamp,
   uuid,
   type AnyPgColumn,
@@ -46,12 +49,45 @@ export const longitude = () => doublePrecision();
 /**
  * PostGIS geography point. Tables store plain `lat`/`lng` and derive this as
  * a generated column (see `pointFrom`) for distance queries and GiST indexes,
- * so application code never handles WKB.
+ * so application code never handles WKB. The type resolves through the
+ * connection's `search_path` (PostGIS lives in the `extensions` schema).
  */
 export const geographyPoint = customType<{ data: never; driverData: string }>({
-  dataType: () => 'extensions.geography(Point,4326)',
+  dataType: () => 'geography(point, 4326)',
 });
 
 /** Generated-column expression turning `lat`/`lng` columns into a geography point. */
 export const pointFrom = (lat: AnyPgColumn, lng: AnyPgColumn) =>
   sql`extensions.st_setsrid(extensions.st_makepoint(${lng}, ${lat}), 4326)::extensions.geography`;
+
+/** Text column restricted (by a check constraint, see `oneOf`) to a closed set. */
+export const enumText = <const T extends readonly string[]>(_values: T) =>
+  text().$type<T[number]>();
+
+const snake = (name: string) => name.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+
+/** Check constraint keeping a column inside a closed value set. */
+export const oneOf = (table: string, column: AnyPgColumn, values: readonly string[]) =>
+  check(
+    `${table}_${snake(column.name)}_check`,
+    sql`${column} in (${sql.raw(values.map((v) => `'${v.replace(/'/g, "''")}'`).join(', '))})`,
+  );
+
+/** Localized text stored as JSON `{ "ur-Latn", en, ur }`. */
+export type Localized = { 'ur-Latn': string; en: string; ur: string };
+export const localized = () => jsonb().$type<Localized>();
+
+/** PostGIS geography polygon (service-area boundaries). Read with `st_asgeojson`. */
+export const geographyPolygon = customType<{ data: never; driverData: string }>({
+  dataType: () => 'geography(polygon, 4326)',
+});
+
+/** Day-of-week opening hours etc. kept as small JSON documents. */
+export const json = <T>() => jsonb().$type<T>();
+
+/** Check constraint keeping a numeric column within `[min, max]`. */
+export const inRange = (table: string, column: AnyPgColumn, min: number, max: number) =>
+  check(
+    `${table}_${snake(column.name)}_range`,
+    sql`${column} between ${sql.raw(String(min))} and ${sql.raw(String(max))}`,
+  );

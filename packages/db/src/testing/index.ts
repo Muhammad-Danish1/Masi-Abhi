@@ -1,6 +1,7 @@
 import { inject } from 'vitest';
 import { createDatabase, type Database } from '../client';
 import { randomSuffix, urlForDatabase, withAdmin } from './admin';
+import './provided';
 
 export interface TestDatabase {
   db: Database;

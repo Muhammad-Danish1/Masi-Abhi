@@ -15,11 +15,14 @@
     "@fontsource-variable/plus-jakarta-sans": "5.3.0",
     "@masi/contracts": "workspace:*",
     "@masi/core": "workspace:*",
+    "@masi/db": "workspace:*",
     "@masi/i18n": "workspace:*",
     "@masi/ui-tokens": "workspace:*",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "drizzle-orm": "0.45.4",
     "hono": "4.13.23",
+    "jose": "6.2.19",
     "lucide-react": "1.88.0",
     "next": "16.5.0",
     "radix-ui": "1.8.2",
@@ -30,6 +33,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@masi/api-client": "workspace:*",
     "@masi/config": "workspace:*",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.11",

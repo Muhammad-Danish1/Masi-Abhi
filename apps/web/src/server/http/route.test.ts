@@ -13,6 +13,7 @@ const principal = (over: Partial<Principal>): Principal => ({
   role: 'customer',
   phone: '+923001234567',
   email: null,
+  language: 'ur-Latn',
   staffRole: null,
   permissions: new Set(),
   aal: 'aal1',

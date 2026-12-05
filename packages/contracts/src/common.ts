@@ -112,3 +112,27 @@ export const uploadTicket = z.object({
 });
 
 export const ok = z.object({ ok: z.literal(true) });
+
+/** Worker verification level (1 one-time · 2 monthly · 3 children/elderly/live-in). */
+export const workerLevel = z.union([z.literal(1), z.literal(2), z.literal(3)]);
+
+type PatchShape<T extends z.ZodRawShape> = {
+  [K in keyof T]: z.ZodOptional<T[K] extends z.ZodDefault<infer Inner> ? Inner : T[K]>;
+};
+
+/**
+ * PATCH input from a create schema: every field optional and — unlike
+ * `.partial()` — without the create defaults, so omitted fields stay
+ * untouched instead of being reset.
+ */
+export function patchOf<T extends z.ZodRawShape>(
+  schema: z.ZodObject<T>,
+): z.ZodObject<PatchShape<T>> {
+  const shape = Object.fromEntries(
+    Object.entries(schema.shape).map(([key, field]) => [
+      key,
+      ((field instanceof z.ZodDefault ? field.unwrap() : field) as z.ZodType).optional(),
+    ]),
+  );
+  return z.object(shape) as unknown as z.ZodObject<PatchShape<T>>;
+}
