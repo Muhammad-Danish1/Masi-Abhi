@@ -38,13 +38,14 @@
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["dashboard","placements","bookings","dispatch","attendance","customers","workers","payments","services","promotions","crm","complaints","safety","fraud","training","areas","content","reports","staff","settings"],"default":"dashboard"},"$preview":{"width":248,"height":1200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["dashboard","placements","bench","bookings","dispatch","attendance","customers","workers","payments","services","promotions","crm","complaints","safety","fraud","training","areas","content","reports","staff","settings"],"default":"dashboard"},"$preview":{"width":248,"height":1268}}'>
 class Component extends DCLogic {
   renderVals() {
     const a = this.props.active ?? 'dashboard';
     const I = {
       dashboard: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',
       placements: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M16 11l2 2 4-4',
+      bench: 'M3 21v-6h18v6M5 15V9a7 7 0 0 1 14 0v6M9 9h.01M15 9h.01',
       bookings: 'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM16 2v4M8 2v4M3 10h18',
       dispatch: 'm3 11 19-9-9 19-2-8-8-2z',
       attendance: 'M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
@@ -65,7 +66,7 @@ class Component extends DCLogic {
       settings: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6'
     };
     const L = {
-      dashboard: 'Dashboard', placements: 'Placements', bookings: 'Bookings', dispatch: 'Dispatch', attendance: 'Attendance',
+      dashboard: 'Dashboard', placements: 'Placements', bench: 'Bench (standby)', bookings: 'Bookings', dispatch: 'Dispatch', attendance: 'Attendance',
       customers: 'Customers', workers: 'Workers & KYC', payments: 'Payments & payouts', services: 'Services & pricing', promotions: 'Promotions & plans',
       crm: 'Call center / CRM', complaints: 'Complaints', safety: 'Safety & SOS', fraud: 'Fraud & bypass',
       training: 'Training', areas: 'Areas & coverage', content: 'Content & alerts', reports: 'Reports', staff: 'Staff & roles', settings: 'Settings'
@@ -79,7 +80,7 @@ class Component extends DCLogic {
     });
     const groups = [
       { label: 'Overview', items: ['dashboard'] },
-      { label: 'Operations', items: ['placements', 'bookings', 'dispatch', 'attendance'] },
+      { label: 'Operations', items: ['placements', 'bench', 'bookings', 'dispatch', 'attendance'] },
       { label: 'People', items: ['customers', 'workers'] },
       { label: 'Money', items: ['payments', 'services', 'promotions'] },
       { label: 'Support & safety', items: ['crm', 'complaints', 'safety', 'fraud'] },
