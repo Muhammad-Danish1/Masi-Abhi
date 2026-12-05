@@ -22,6 +22,8 @@ export interface FakeProviders extends Providers {
     messages: SentMessage[];
     pushes: { tokens: string[]; message: PushMessage }[];
     broadcasts: { topic: string; event: string; payload: Record<string, unknown> }[];
+    /** Users whose sessions were revoked (blacklist). */
+    signedOut: string[];
   };
   /** Objects "uploaded" to storage, keyed `bucket/path`. */
   objects: Map<string, { contentType: string; size: number }>;
@@ -117,7 +119,7 @@ function fakePayments(clock: Clock): PaymentGateway & {
 }
 
 export function createFakeProviders(clock: Clock): FakeProviders {
-  const sent: FakeProviders['sent'] = { messages: [], pushes: [], broadcasts: [] };
+  const sent: FakeProviders['sent'] = { messages: [], pushes: [], broadcasts: [], signedOut: [] };
   const objects = new Map<string, { contentType: string; size: number }>();
   const invalidPushTokens = new Set<string>();
   const payoutTitles = new Map<string, string>();
@@ -275,7 +277,9 @@ export function createFakeProviders(clock: Clock): FakeProviders {
         return { userId: id() };
       },
       async deleteUser() {},
-      async signOut() {},
+      async signOut(userId) {
+        sent.signedOut.push(userId);
+      },
     },
   };
 }

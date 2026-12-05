@@ -696,3 +696,73 @@ export const CALL_TOPICS = values(
   'other',
 );
 export type CallTopic = (typeof CALL_TOPICS)[number];
+
+// ─── ⑧ Support & safety ──────────────────────────────────────────────────────
+
+export const TICKET_CATEGORIES = values(
+  'theft',
+  'damage',
+  'misbehaviour',
+  'poor_work',
+  'late_no_show',
+  'harassment',
+  'overwork',
+  'not_paid',
+  'false_accusation',
+  'unsafe_home',
+  'payment',
+  'refund',
+  'payout',
+  'other',
+);
+export type TicketCategory = (typeof TICKET_CATEGORIES)[number];
+
+export const TICKET_PRIORITIES = values('low', 'medium', 'high', 'critical');
+export type TicketPriority = (typeof TICKET_PRIORITIES)[number];
+
+export const TICKET_STATUSES = values('open', 'in_review', 'waiting_on_user', 'resolved', 'closed');
+export type TicketStatus = (typeof TICKET_STATUSES)[number];
+
+/** c-ticket progress: Report → Review → Decision → Payment. */
+export const TICKET_STAGES = values('report', 'review', 'decision', 'payment');
+export type TicketStage = (typeof TICKET_STAGES)[number];
+
+export const TICKET_TEAMS = values('support', 'safety', 'finance');
+export type TicketTeam = (typeof TICKET_TEAMS)[number];
+
+export const PROPOSAL_RESPONSES = values('accepted', 'declined');
+export type ProposalResponse = (typeof PROPOSAL_RESPONSES)[number];
+
+export const CLAIM_DECISIONS = values('approve', 'partial', 'reject');
+export type ClaimDecision = (typeof CLAIM_DECISIONS)[number];
+
+export const SOS_STATUSES = values('active', 'acknowledged', 'resolved');
+export type SosStatus = (typeof SOS_STATUSES)[number];
+
+export const SOS_OUTCOMES = values('false_alarm', 'real_safe', 'police_involved');
+export type SosOutcome = (typeof SOS_OUTCOMES)[number];
+
+/** a-modal-block: suspend for a while, or blacklist for good. */
+export const BLOCK_SCOPES = values('suspend', 'blacklist');
+export type BlockScope = (typeof BLOCK_SCOPES)[number];
+
+export const BLOCK_REASONS = values(
+  'harassment',
+  'fraud',
+  'theft',
+  'non_payment',
+  'fake_account',
+  'policy',
+);
+export type BlockReason = (typeof BLOCK_REASONS)[number];
+
+export const FRAUD_FLAG_STATUSES = values('open', 'investigating', 'dismissed', 'actioned');
+export type FraudFlagStatus = (typeof FRAUD_FLAG_STATUSES)[number];
+
+export const FRAUD_RULE_CODES = values(
+  'phone_in_chat',
+  'shared_device',
+  'bypass_after_end',
+  'repeat_claims',
+);
+export type FraudRuleCode = (typeof FRAUD_RULE_CODES)[number];

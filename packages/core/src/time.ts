@@ -116,6 +116,27 @@ export function formatTime(minute: MinuteOfDay): string {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 }
 
+const MONTH_SHORT = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+/** `'2026-12-12'` → `'12 Dec 2026'` (same in Roman Urdu and English). */
+export function formatDay(date: LocalDate): string {
+  const [y, m, d] = date.split('-').map(Number);
+  return `${d} ${MONTH_SHORT[(m ?? 1) - 1]} ${y}`;
+}
+
 export function isTime(value: string): boolean {
   return TIME_RE.test(value);
 }

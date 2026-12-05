@@ -7,6 +7,7 @@ import { expirePayments } from '../modules/money/payments.service';
 import { runAttendanceWatch, runPlacementsDaily } from '../modules/placements/jobs';
 import { qualifyReferrals } from '../modules/money/referrals.service';
 import { renewSubscriptions } from '../modules/money/subscriptions.service';
+import { runSafetyDaily } from '../modules/support/jobs';
 import { deliverOutbox } from '../platform/outbox';
 
 export type Job = (ctx: AppContext) => Promise<Record<string, unknown>>;
@@ -29,4 +30,5 @@ export const JOBS: Record<string, Job> = {
   'advances.recover': (ctx) => recoverDueAdvances(ctx),
   'referrals.qualify': (ctx) => qualifyReferrals(ctx),
   'broadcasts.send': (ctx) => sendBroadcasts(ctx),
+  'safety.daily': (ctx) => runSafetyDaily(ctx),
 };

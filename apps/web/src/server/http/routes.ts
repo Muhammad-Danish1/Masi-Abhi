@@ -8,6 +8,7 @@ import { registerIdentityRoutes } from '../modules/identity/routes';
 import { registerMoneyRoutes } from '../modules/money/routes';
 import { registerPlacementRoutes } from '../modules/placements/routes';
 import { registerStaffRoutes } from '../modules/staff/routes';
+import { registerSupportRoutes } from '../modules/support/routes';
 import { registerWorkerRoutes } from '../modules/workers/routes';
 import { registerWebhookRoutes } from '../webhooks/routes';
 import type { AppEnv } from './types';
@@ -25,6 +26,7 @@ export function registerRoutes(app: Hono<AppEnv>): void {
   registerHiringRoutes(app);
   registerPlacementRoutes(app);
   registerCommunicationRoutes(app);
+  registerSupportRoutes(app);
 
   registerJobRoutes(app);
   registerWebhookRoutes(app);

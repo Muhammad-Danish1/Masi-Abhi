@@ -4,6 +4,7 @@ import {
   dateRange,
   daysBetween,
   daysInMonth,
+  formatDay,
   formatTime,
   isoWeekday,
   localDateTimeToInstant,
@@ -45,5 +46,9 @@ describe('Pakistan time', () => {
     expect(parseTime('09:30:00')).toBe(570);
     expect(formatTime(540)).toBe('09:00');
     expect(() => parseTime('25:00')).toThrow();
+  });
+
+  it('formats a day for messages', () => {
+    expect(formatDay('2026-12-05')).toBe('5 Dec 2026');
   });
 });

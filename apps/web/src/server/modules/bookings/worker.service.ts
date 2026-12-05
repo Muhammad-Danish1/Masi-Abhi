@@ -574,6 +574,13 @@ export async function setOnline(
     if (!profile || profile.verificationStatus !== 'approved' || profile.level < 1) {
       throw precondition('worker.not_approved', 'You can go online once you are approved');
     }
+    const [user] = await ctx.db
+      .select({ status: schema.users.status })
+      .from(schema.users)
+      .where(eq(schema.users.id, principal.userId));
+    if (user?.status === 'suspended') {
+      throw precondition('worker.suspended', 'Your account is suspended for now');
+    }
     const { worker } = await ctx.settings.get();
     const dues = await balanceOf(ctx.db, account.workerDues(principal.userId));
     if (dues > worker.duesLimitPaisa) {

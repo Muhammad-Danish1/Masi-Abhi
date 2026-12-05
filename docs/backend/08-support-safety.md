@@ -37,3 +37,50 @@ a-modal-refund (claims), a-safety, a-modal-incident, a-modal-block, a-fraud.
 | `POST /v1/admin/sos/:id/acknowledge` · `POST /v1/admin/sos/:id/close`                  | `safety.manage`                          | a-modal-incident                             |
 | `POST /v1/admin/users/:id/blocks` · `POST /v1/admin/blocks/:id/lift`                   | `blocks.manage`                          | a-modal-block                                |
 | `GET /v1/admin/fraud/flags` · `PATCH /:id` · `GET/PATCH /v1/admin/fraud/rules[/:code]` | `fraud.manage`                           | a-fraud                                      |
+
+## Implementation notes (Phase 3)
+
+Code: `apps/web/src/server/modules/support/`. Tests: `support.test.ts`.
+
+- **Tickets** (`tickets.ts`): customers get `TK-…`, workers `WR-…`
+  (confidential), SOS incidents `IN-…`. Priority and team come from the
+  category (`@masi/core` `ticketPriority` / `ticketTeam`): harassment and unsafe
+  home are critical and go to safety. The other party is worked out from the
+  booking or placement the caller was part of. A masi's "don't send me there
+  again" writes `user_blocks` at once, so dispatch and matching skip the home.
+  The first public staff reply stops the 4 h clock (`first_reply_at`); a ticket
+  is overdue past 4 h without a reply or 48 h unresolved. Internal notes never
+  reach the user. A proposal waits on the user; accepting moves the ticket to
+  "decision" for staff to act on.
+- **Claims** (`claims.ts`, `POST /v1/admin/tickets/:id/claim`,
+  `refunds.approve`): approve, part or reject. The customer's wallet is credited
+  in one ledger transaction (`claim`) from `expense:damage_fund`, except the
+  masi's share, which is booked to her `worker_advance` account and a
+  `claim_recovery` advance recovered in 1–5 qist from the 1st of next month by
+  the existing `advances.recover` job. She is told how much and over how long.
+- **SOS** (`sos.ts`): one live alert per user; pressing again just updates the
+  location. Emergency contacts get SMS + WhatsApp (`sos_alert`) with a map link;
+  the safety team (super admins if none) gets a critical push + SMS + call; the
+  a-safety board hears it on `staff:safety`. An `IN-` ticket against the other
+  party is opened for the follow-up. Closing records the outcome and runs the
+  next steps: a 7-day suspension of the other party (the block flow),
+  incident pay to the masi from `expense:incident_pay`, a wellbeing-call note.
+  A false alarm without a call resolves the incident ticket.
+- **Blocks** (`blocks.ts`): sets `users.status` to `suspended`/`blocked`.
+  A masi loses jobs she hasn't started (they go back to dispatch), pending
+  offers and the online toggle; a household's upcoming bookings are cancelled
+  without a fee. Identifiers (phone, CNIC hash, device fingerprints) are tied
+  to the block and removed when it is lifted. Blacklisted users are signed out
+  and get an SMS; suspended ones a notification with the end date. Suspended
+  users can still sign in (wallet, help), but dispatch and matching skip them
+  and a masi can't go online. `safety.daily` ends suspensions that are up.
+- **Fraud** (`fraud.ts`): rules live in `fraud_rules` (created with defaults on
+  first read) and can be tuned in a-fraud. `safety.daily` runs: phone in chat
+  (≥ 1 in 30 days) · shared device (> 2 accounts) · bypass after end (placement
+  ended ≥ 7 days ago, the masi's last location within 150 m of that home, no
+  jobs and no new placement since) · repeat claims (≥ 2 approved in 30 days).
+  A subject with an open or investigating flag isn't flagged twice.
+- **Not yet**: "freeze the booking" on SOS is a link on the incident (staff
+  decide on pay); the cash-without-check-in and duplicate-CNIC rules (duplicate
+  CNICs are already refused by a unique index at sign-up); real-time fraud
+  hooks (the scan is daily).

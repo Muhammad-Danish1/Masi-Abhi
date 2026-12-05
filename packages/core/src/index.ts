@@ -12,3 +12,4 @@ export * from './workers';
 export * from './hiring';
 export * from './placements';
 export * from './communication';
+export * from './safety';
