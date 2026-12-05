@@ -4,3 +4,4 @@ export * as s from './common';
 export * as identity from './identity';
 export * as catalog from './catalog';
 export * as staff from './staff';
+export * as workers from './workers';

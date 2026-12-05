@@ -204,6 +204,9 @@ export function createFakeProviders(clock: Clock): FakeProviders {
       },
     },
     authAdmin: {
+      async createPhoneUser() {
+        return { userId: id() };
+      },
       async inviteStaff() {
         return { userId: id() };
       },

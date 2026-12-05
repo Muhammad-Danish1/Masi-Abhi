@@ -1,11 +1,14 @@
 /**
- * drizzle-kit quotes column types it doesn't know, which breaks PostGIS
- * `geography(...)` columns (`"geography(point, 4326)"` is not a type). This
- * post-generate step unquotes them. Idempotent; runs after `db:generate`.
+ * `pnpm db:generate --name=<migration>`: runs drizzle-kit, then unquotes
+ * PostGIS column types. drizzle-kit quotes types it doesn't know, and
+ * `"geography(point, 4326)"` is not a type. The fix-up is idempotent.
  */
+import { execFileSync } from 'node:child_process';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { MIGRATIONS_FOLDER } from '../src/migrate';
+
+execFileSync('drizzle-kit', ['generate', ...process.argv.slice(2)], { stdio: 'inherit' });
 
 const QUOTED_POSTGIS = /"((?:geography|geometry)\([^)"]*\))"/g;
 

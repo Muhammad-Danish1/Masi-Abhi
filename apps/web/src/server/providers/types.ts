@@ -130,6 +130,8 @@ export interface Documents {
 }
 
 export interface AuthAdmin {
+  /** Creates a phone-OTP user (Center registration); returns the existing id if the phone has one. */
+  createPhoneUser(phone: string): Promise<{ userId: string }>;
   inviteStaff(email: string, redirectTo: string): Promise<{ userId: string }>;
   deleteUser(userId: string): Promise<void>;
   signOut(userId: string): Promise<void>;

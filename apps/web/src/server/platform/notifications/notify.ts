@@ -13,6 +13,8 @@ export interface NotifyOptions<T extends NotificationType> {
   /** Deep link + ids for the app (`{ screen: 'booking', bookingId }`). */
   data?: Record<string, string>;
   actions?: NotificationAction[];
+  /** Turns the template's voice call on or off for this one message. */
+  voice?: boolean;
 }
 
 /**
@@ -81,7 +83,7 @@ export async function notify<T extends NotificationType>(
         params: { title, body },
       });
     }
-    if (tpl.voice && prefs.voiceHelp !== false)
+    if ((options.voice ?? tpl.voice) && prefs.voiceHelp !== false)
       items.push({ channel: 'voice', to: user.phone, text: body });
   }
   await enqueue(executor, items);

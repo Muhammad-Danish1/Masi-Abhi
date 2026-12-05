@@ -7,6 +7,7 @@ import {
   STAFF_ROLES,
   UPLOAD_PURPOSES,
   USER_STATUSES,
+  VERIFICATION_STATUSES,
 } from '@masi/core';
 import { z } from 'zod';
 import * as s from './common';
@@ -75,6 +76,15 @@ export const staffSummary = z.object({
   areaIds: z.array(s.id),
 });
 
+export const workerSummary = z.object({
+  workerNumber: z.string(),
+  fullName: z.string(),
+  photoUrl: z.url().nullable(),
+  level: z.union([z.literal(0), s.workerLevel]),
+  verificationStatus: z.enum(VERIFICATION_STATUSES),
+  online: z.boolean(),
+});
+
 export const me = z.object({
   id: s.id,
   role: z.enum(['customer', 'worker', 'staff']).nullable(),
@@ -86,6 +96,8 @@ export const me = z.object({
   unreadNotifications: z.int(),
   customer: customerSummary.nullable(),
   customerStep: customerStep.nullable(),
+  /** Null until the worker saves registration step 1. */
+  worker: workerSummary.nullable(),
   staff: staffSummary.nullable(),
 });
 export type Me = z.infer<typeof me>;

@@ -34,6 +34,95 @@ export const NOTIFICATIONS = {
       }),
     },
   }),
+
+  // ② Workers & verification
+  'worker.submitted': template({
+    render: {
+      'ur-Latn': () => ({
+        title: 'Form jama ho gaya',
+        body: 'Hum 48 ghante mein aap ke kaghzaat check karenge.',
+      }),
+      en: () => ({
+        title: 'Registration received',
+        body: 'We will check your documents within 48 hours.',
+      }),
+      ur: () => ({ title: 'فارم جمع ہو گیا', body: 'ہم 48 گھنٹے میں آپ کے کاغذات چیک کریں گے۔' }),
+    },
+  }),
+  'worker.fix_requested': template<{ items: string }>({
+    sms: true,
+    voice: true,
+    critical: true,
+    render: {
+      'ur-Latn': ({ items }) => ({ title: 'Kuch cheezein theek karni hain', body: items }),
+      en: ({ items }) => ({ title: 'Please fix a few things', body: items }),
+      ur: ({ items }) => ({ title: 'کچھ چیزیں ٹھیک کرنی ہیں', body: items }),
+    },
+  }),
+  'worker.interview_booked': template<{ when: string; place: string }>({
+    sms: true,
+    render: {
+      'ur-Latn': ({ when, place }) => ({
+        title: 'Interview tay ho gaya',
+        body: `${when} — ${place}`,
+      }),
+      en: ({ when, place }) => ({ title: 'Interview booked', body: `${when} — ${place}` }),
+      ur: ({ when, place }) => ({ title: 'انٹرویو طے ہو گیا', body: `${when} — ${place}` }),
+    },
+  }),
+  'worker.approved': template<{ level: string }>({
+    sms: true,
+    critical: true,
+    render: {
+      'ur-Latn': ({ level }) => ({
+        title: 'Mubarak ho! Aap approve ho gayi hain',
+        body: `Level ${level} — ab aap ko kaam milna shuru hoga.`,
+      }),
+      en: ({ level }) => ({
+        title: 'Congratulations! You are approved',
+        body: `Level ${level} — you will start getting work now.`,
+      }),
+      ur: ({ level }) => ({
+        title: 'مبارک ہو! آپ منظور ہو گئی ہیں',
+        body: `لیول ${level} — اب آپ کو کام ملنا شروع ہو گا۔`,
+      }),
+    },
+  }),
+  'worker.level_up': template<{ level: string }>({
+    render: {
+      'ur-Latn': ({ level }) => ({
+        title: `Level ${level} mil gaya!`,
+        body: 'Ab aap ko naye kism ka kaam bhi mil sakta hai.',
+      }),
+      en: ({ level }) => ({
+        title: `You reached level ${level}!`,
+        body: 'New kinds of work are now open to you.',
+      }),
+      ur: ({ level }) => ({
+        title: `لیول ${level} مل گیا!`,
+        body: 'اب آپ کو نئی قسم کا کام بھی مل سکتا ہے۔',
+      }),
+    },
+  }),
+  'worker.police_issued': template({
+    render: {
+      'ur-Latn': () => ({
+        title: 'Police certificate ban gaya',
+        body: 'Aap ka police certificate tayyar hai.',
+      }),
+      en: () => ({ title: 'Police certificate issued', body: 'Your police certificate is ready.' }),
+      ur: () => ({ title: 'پولیس سرٹیفکیٹ بن گیا', body: 'آپ کا پولیس سرٹیفکیٹ تیار ہے۔' }),
+    },
+  }),
+  'worker.rejected': template<{ reason: string }>({
+    sms: true,
+    critical: true,
+    render: {
+      'ur-Latn': ({ reason }) => ({ title: 'Registration manzoor nahi hui', body: reason }),
+      en: ({ reason }) => ({ title: 'Registration not approved', body: reason }),
+      ur: ({ reason }) => ({ title: 'رجسٹریشن منظور نہیں ہوئی', body: reason }),
+    },
+  }),
 } as const;
 
 export type NotificationCatalog = typeof NOTIFICATIONS;

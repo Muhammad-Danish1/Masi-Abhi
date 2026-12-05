@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { StaffRole } from '@masi/core';
+import { LEVEL_REQUIREMENTS, type StaffRole, type Task } from '@masi/core';
 import { nextReference, schema } from '@masi/db';
 import type { AppContext } from '../context';
 import { geographyFromGeoJson, type GeoJsonPolygon } from '../platform/geo';
@@ -67,6 +67,92 @@ export function createFactories(ctx: AppContext) {
         staffRole,
       });
       return u;
+    },
+
+    /**
+     * A worker with a profile. `level` ≥ 1 also makes her approved with the
+     * checks that level needs; `online` puts her at `location`.
+     */
+    async worker(
+      values: {
+        fullName?: string;
+        level?: 0 | 1 | 2 | 3;
+        status?: 'draft' | 'submitted' | 'approved';
+        skills?: Task[];
+        areaIds?: string[];
+        online?: boolean;
+        location?: { lat: number; lng: number };
+        dateOfBirth?: string;
+      } = {},
+    ) {
+      const level = values.level ?? 0;
+      const u = await user({ role: 'worker' });
+      const workerNumber = await nextReference(db, 'worker');
+      const location = values.location ?? DHA5;
+      await db.insert(schema.workerProfiles).values({
+        userId: u.id,
+        workerNumber,
+        fullName: values.fullName ?? 'Shazia Bibi',
+        dateOfBirth: values.dateOfBirth ?? '1990-03-14',
+        homeAddress: 'Street 9, Bhatta Chowk',
+        homeLat: location.lat,
+        homeLng: location.lng,
+        skills: values.skills ?? ['jharu_pocha', 'dusting', 'bartan', 'kapre'],
+        experience: '3_5',
+        languages: ['urdu', 'punjabi'],
+        workTypes: ['part_time', 'one_time'],
+        commute: 'rickshaw',
+        level,
+        verificationStatus: values.status ?? (level > 0 ? 'approved' : 'draft'),
+        approvedAt: level > 0 ? ctx.clock.now() : null,
+        referralCode: workerNumber.replace('-', ''),
+        online: values.online ?? false,
+        ...(values.online
+          ? { lastLat: location.lat, lastLng: location.lng, lastLocationAt: ctx.clock.now() }
+          : {}),
+      });
+      const kinds = [
+        ...(level >= 1 ? LEVEL_REQUIREMENTS[1] : []),
+        ...(level >= 2 ? LEVEL_REQUIREMENTS[2] : []),
+        ...(level >= 3 ? LEVEL_REQUIREMENTS[3] : []),
+      ];
+      if (kinds.length > 0) {
+        await db
+          .insert(schema.verificationChecks)
+          .values(kinds.map((kind) => ({ workerId: u.id, kind, status: 'passed' as const })));
+      }
+      if (level >= 3) {
+        await db.insert(schema.policeCertificates).values({
+          workerId: u.id,
+          source: 'arranged',
+          status: 'issued',
+          issuedOn: '2026-06-01',
+          validUntil: '2027-06-01',
+        });
+      }
+      if (values.areaIds?.length) {
+        await db
+          .insert(schema.workerAreas)
+          .values(values.areaIds.map((areaId) => ({ workerId: u.id, areaId })));
+      }
+      return { ...u, workerNumber };
+    },
+
+    async center(values: { name?: string; hours?: Record<string, string> } = {}) {
+      const [row] = await db
+        .insert(schema.centers)
+        .values({
+          name: values.name ?? 'Masi Abhi Center Johar Town',
+          address: '45-G Johar Town, Lahore',
+          lat: 31.4697,
+          lng: 74.2728,
+          phone: '+924235550000',
+          hours:
+            values.hours ??
+            Object.fromEntries(['1', '2', '3', '4', '5', '6'].map((d) => [d, '09:00-17:00'])),
+        })
+        .returning();
+      return row!;
     },
 
     /** A live area around a point (default DHA Phase 5). */

@@ -59,6 +59,24 @@ export async function loadMe(
     }
   }
 
+  let worker: Me['worker'] = null;
+  if (user.role === 'worker') {
+    const [profile] = await executor
+      .select()
+      .from(schema.workerProfiles)
+      .where(eq(schema.workerProfiles.userId, userId));
+    if (profile) {
+      worker = {
+        workerNumber: profile.workerNumber,
+        fullName: profile.fullName,
+        photoUrl: await signedUrl(ctx, profile.photoPath),
+        level: profile.level,
+        verificationStatus: profile.verificationStatus,
+        online: profile.online,
+      };
+    }
+  }
+
   let staff: Me['staff'] = null;
   if (user.role === 'staff') {
     const [profile] = await executor
@@ -86,6 +104,7 @@ export async function loadMe(
     unreadNotifications: row.unread ?? 0,
     customer,
     customerStep,
+    worker,
     staff,
   };
 }
