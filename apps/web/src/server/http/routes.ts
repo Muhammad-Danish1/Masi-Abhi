@@ -1,5 +1,6 @@
 import type { Hono } from 'hono';
 import { registerJobRoutes } from '../jobs/routes';
+import { registerBookingRoutes } from '../modules/bookings/routes';
 import { registerCatalogRoutes } from '../modules/catalog/routes';
 import { registerIdentityRoutes } from '../modules/identity/routes';
 import { registerMoneyRoutes } from '../modules/money/routes';
@@ -17,6 +18,7 @@ export function registerRoutes(app: Hono<AppEnv>): void {
   registerStaffRoutes(app);
   registerWorkerRoutes(app);
   registerMoneyRoutes(app);
+  registerBookingRoutes(app);
 
   registerJobRoutes(app);
   registerWebhookRoutes(app);

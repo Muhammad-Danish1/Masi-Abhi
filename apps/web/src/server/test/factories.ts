@@ -186,6 +186,69 @@ export function createFactories(ctx: AppContext) {
       );
     },
 
+    /** A bookable service (one-time by default) with localized names. */
+    async service(values: Partial<typeof schema.services.$inferInsert> & { code?: string } = {}) {
+      const code = values.code ?? `svc_${randomUUID().slice(0, 6)}`;
+      const name = { 'ur-Latn': code, en: code, ur: code };
+      const [row] = await db
+        .insert(schema.services)
+        .values({
+          name,
+          summary: name,
+          icon: 'sparkles',
+          tasks: ['jharu_pocha', 'dusting', 'washroom'],
+          offersOneTime: true,
+          ...values,
+          code,
+        })
+        .returning();
+      return row!;
+    },
+
+    async package(
+      serviceId: string,
+      values: Partial<typeof schema.packages.$inferInsert> & { code?: string } = {},
+    ) {
+      const code = values.code ?? `pkg_${randomUUID().slice(0, 6)}`;
+      const name = { 'ur-Latn': code, en: code, ur: code };
+      const [row] = await db
+        .insert(schema.packages)
+        .values({
+          serviceId,
+          name,
+          description: name,
+          durationMinutes: 300,
+          workers: 1,
+          pricePaisa: 300_000,
+          payoutPerWorkerPaisa: 200_000,
+          ...values,
+          code,
+        })
+        .returning();
+      return row!;
+    },
+
+    /** A saved address inside `areaId` (default point DHA Phase 5). */
+    async address(
+      customerId: string,
+      areaId: string | null,
+      at: { lat: number; lng: number } = DHA5,
+    ) {
+      const [row] = await db
+        .insert(schema.addresses)
+        .values({
+          customerId,
+          line1: 'House 24, Street 7',
+          areaText: 'DHA Phase 5',
+          areaId,
+          lat: at.lat,
+          lng: at.lng,
+          isDefault: true,
+        })
+        .returning();
+      return row!;
+    },
+
     /** A live area around a point (default DHA Phase 5). */
     async area(
       values: {

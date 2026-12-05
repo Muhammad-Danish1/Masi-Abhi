@@ -111,6 +111,10 @@ export const workerProfiles = table(
     ratingTotal: integer().notNull().default(0),
     ratingCount: integer().notNull().default(0),
     jobsCompleted: integer().notNull().default(0),
+    /** Dispatch reliability: offers answered, accepted, and cancellations after accepting. */
+    offersReceived: integer().notNull().default(0),
+    offersAccepted: integer().notNull().default(0),
+    reliabilityStrikes: integer().notNull().default(0),
     attendanceRateBps: integer(),
     ...timestamps(),
   },

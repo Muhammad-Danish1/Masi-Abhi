@@ -173,6 +173,7 @@ export const UPLOAD_PURPOSES = values(
   'cnic_front',
   'cnic_back',
   'selfie',
+  'checkin_selfie',
   'profile_photo',
   'police_certificate',
   'guarantor_cnic_front',
@@ -363,3 +364,132 @@ export const ADVANCE_STATUSES = values(
   'repaid',
 );
 export type AdvanceStatus = (typeof ADVANCE_STATUSES)[number];
+
+// ⑤ Bookings (one-time, trial, substitute)
+export const BOOKING_KINDS = values('one_time', 'trial', 'substitute');
+export type BookingKind = (typeof BOOKING_KINDS)[number];
+
+/** `instant` = "Abhi chahiye"; `scheduled` = a chosen slot. */
+export const BOOKING_MODES = values('instant', 'scheduled');
+export type BookingMode = (typeof BOOKING_MODES)[number];
+
+export const BOOKING_STATUSES = values(
+  'pending_payment',
+  'searching',
+  'assigned',
+  'en_route',
+  'in_progress',
+  'completed',
+  'cancelled',
+  'unfulfilled',
+);
+export type BookingStatus = (typeof BOOKING_STATUSES)[number];
+
+/** Bookings still waiting for, or being worked by, a masi. */
+export const OPEN_BOOKING_STATUSES = [
+  'searching',
+  'assigned',
+  'en_route',
+  'in_progress',
+] as const satisfies readonly BookingStatus[];
+
+/** `free` = covered by Masi Abhi (plan quota, replacement under guarantee). */
+export const BOOKING_PAYMENT_STATUSES = values(
+  'unpaid',
+  'paid',
+  'refunded',
+  'partially_refunded',
+  'cash_due',
+  'cash_paid',
+  'free',
+);
+export type BookingPaymentStatus = (typeof BOOKING_PAYMENT_STATUSES)[number];
+
+/** How the customer pays for a booking: any payment method, or cash to the masi. */
+export const BOOKING_PAYMENT_METHODS = values('jazzcash', 'easypaisa', 'card', 'wallet', 'cash');
+export type BookingPaymentMethod = (typeof BOOKING_PAYMENT_METHODS)[number];
+
+export const ASSIGNMENT_ROLES = values('lead', 'helper');
+export type AssignmentRole = (typeof ASSIGNMENT_ROLES)[number];
+
+export const ASSIGNMENT_STATUSES = values(
+  'assigned',
+  'en_route',
+  'arrived',
+  'working',
+  'completed',
+  'cancelled',
+  'no_show',
+);
+export type AssignmentStatus = (typeof ASSIGNMENT_STATUSES)[number];
+
+/** Assignments that still hold a slot on the booking. */
+export const ACTIVE_ASSIGNMENT_STATUSES = [
+  'assigned',
+  'en_route',
+  'arrived',
+  'working',
+  'completed',
+] as const satisfies readonly AssignmentStatus[];
+
+export const OFFER_STATUSES = values('pending', 'accepted', 'declined', 'expired', 'withdrawn');
+export type OfferStatus = (typeof OFFER_STATUSES)[number];
+
+export const OFFER_DECLINE_REASONS = values('too_far', 'busy', 'timing', 'low_pay', 'other');
+export type OfferDeclineReason = (typeof OFFER_DECLINE_REASONS)[number];
+
+/** `tap` = within the geofence (monthly); `code` = customer's start code; `selfie` = photo + geofence. */
+export const CHECK_IN_METHODS = values('tap', 'code', 'selfie');
+export type CheckInMethod = (typeof CHECK_IN_METHODS)[number];
+
+export const EXTENSION_STATUSES = values('requested', 'accepted', 'declined');
+export type ExtensionStatus = (typeof EXTENSION_STATUSES)[number];
+
+export const RATING_DIRECTIONS = values('customer_to_worker', 'worker_to_customer');
+export type RatingDirection = (typeof RATING_DIRECTIONS)[number];
+
+export const CANCELLED_BY = values('customer', 'worker', 'staff', 'system');
+export type CancelledBy = (typeof CANCELLED_BY)[number];
+
+export const WORKER_CANCEL_REASONS = values('sick', 'emergency', 'transport', 'unsafe', 'other');
+export type WorkerCancelReason = (typeof WORKER_CANCEL_REASONS)[number];
+
+/** Timeline entries on c-booking-detail and a-booking-detail. */
+export const BOOKING_EVENT_TYPES = values(
+  'created',
+  'paid',
+  'searching',
+  'offered',
+  'accepted',
+  'declined',
+  'assigned',
+  'en_route',
+  'arrived',
+  'task_done',
+  'extension_requested',
+  'extension_accepted',
+  'extension_declined',
+  'checked_out',
+  'completed',
+  'cash_received',
+  'cash_confirmed',
+  'worker_cancelled',
+  'no_show',
+  'cancelled',
+  'unfulfilled',
+  'rated',
+);
+export type BookingEventType = (typeof BOOKING_EVENT_TYPES)[number];
+
+/** Where a booking or hiring request came from (a-crm records phone/WhatsApp orders). */
+export const ORDER_SOURCES = values('app', 'whatsapp', 'call', 'crm');
+export type OrderSource = (typeof ORDER_SOURCES)[number];
+
+/** A plan or company benefit that paid for (part of) a booking. */
+export const BOOKING_BENEFITS = values(
+  'deep_clean_discount',
+  'free_deep_clean',
+  'substitute_quota',
+  'replacement_guarantee',
+);
+export type BookingBenefit = (typeof BOOKING_BENEFITS)[number];

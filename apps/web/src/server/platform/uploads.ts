@@ -28,6 +28,7 @@ export const UPLOAD_RULES: Record<UploadPurpose, UploadRule> = {
   cnic_front: { bucket: 'identity', maxBytes: 8 * MB, types: IMAGE },
   cnic_back: { bucket: 'identity', maxBytes: 8 * MB, types: IMAGE },
   selfie: { bucket: 'identity', maxBytes: 8 * MB, types: IMAGE },
+  checkin_selfie: { bucket: 'media', maxBytes: 5 * MB, types: IMAGE, roles: ['worker'] },
   police_certificate: {
     bucket: 'identity',
     maxBytes: 10 * MB,

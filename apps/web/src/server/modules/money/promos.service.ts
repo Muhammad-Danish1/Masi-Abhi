@@ -32,7 +32,8 @@ export interface PromoQuote {
 
 export interface PromoOrder {
   customerId: string;
-  scope: PromoScope;
+  /** Where the code is used; a list when several scopes fit (deep cleaning is also one-time). */
+  scope: PromoScope | readonly PromoScope[];
   amountPaisa: number;
   /** The order being priced; its own reservation doesn't count against limits. */
   subjectId?: string;
@@ -40,20 +41,33 @@ export interface PromoOrder {
 
 const normalize = (code: string) => code.trim().toUpperCase();
 
-/** Whether the customer has paid for a booking or placement before. */
+/** Whether the customer has paid for a booking or placement before (cash jobs count once done). */
 async function hasPaidOrder(executor: Executor, customerId: string): Promise<boolean> {
-  const [row] = await executor
-    .select({ id: schema.payments.id })
-    .from(schema.payments)
-    .where(
-      and(
-        eq(schema.payments.payerId, customerId),
-        eq(schema.payments.status, 'succeeded'),
-        inArray(schema.payments.purpose, ['booking', 'placement_fee']),
-      ),
-    )
-    .limit(1);
-  return Boolean(row);
+  const [[paid], [cashJob]] = await Promise.all([
+    executor
+      .select({ id: schema.payments.id })
+      .from(schema.payments)
+      .where(
+        and(
+          eq(schema.payments.payerId, customerId),
+          eq(schema.payments.status, 'succeeded'),
+          inArray(schema.payments.purpose, ['booking', 'placement_fee']),
+        ),
+      )
+      .limit(1),
+    executor
+      .select({ id: schema.bookings.id })
+      .from(schema.bookings)
+      .where(
+        and(
+          eq(schema.bookings.customerId, customerId),
+          eq(schema.bookings.status, 'completed'),
+          eq(schema.bookings.paymentMethod, 'cash'),
+        ),
+      )
+      .limit(1),
+  ]);
+  return Boolean(paid ?? cashJob);
 }
 
 async function isReferred(executor: Executor, customerId: string): Promise<boolean> {
@@ -88,7 +102,9 @@ async function check(
   if (!promo.active || promo.startsAt > now || (promo.endsAt && promo.endsAt <= now)) {
     throw precondition('promo.expired', 'This code is not active');
   }
-  if (!promo.appliesTo.includes(order.scope)) {
+  const scopes: readonly PromoScope[] =
+    typeof order.scope === 'string' ? [order.scope] : order.scope;
+  if (!scopes.some((scope) => promo.appliesTo.includes(scope))) {
     throw precondition('promo.not_applicable', 'This code does not apply here');
   }
   if (order.amountPaisa < promo.minOrderPaisa) {

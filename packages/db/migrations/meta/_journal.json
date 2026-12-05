@@ -43,6 +43,13 @@
       "when": 1796464570831,
       "tag": "0005_growth",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796466311161,
+      "tag": "0006_bookings",
+      "breakpoints": true
     }
   ]
 }

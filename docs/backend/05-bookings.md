@@ -84,3 +84,47 @@ assigned / searching / en_route ─cancel─► cancelled                       
 Realtime: `booking:{id}` (status, assignment, location, task progress) for the
 customer and assigned workers; `user:{workerId}` for new offers (plus the loud
 job alarm push and optional WhatsApp alert).
+
+## Implementation notes
+
+Code lives in `apps/web/src/server/modules/bookings/`; pure pricing and slot rules in
+`@masi/core` (`bookings.ts`).
+
+- **Pricing** (`pricing.ts`, `quoteOneTime`): items × area multiplier, + surcharge
+  (Sunday, or starting before 08:00 / ending after 20:00), + platform fee, − plan
+  benefit (free or discounted deep clean), − promo. A typed code that fails returns
+  `promoError` in the quote instead of failing it; with no code the automatic referral
+  promo applies. Instant jobs start at now + 45 min. Add-on pay is shared across the
+  team.
+- **Placing** (`lifecycle.ts`, `placeBooking`): cash bookings go straight to
+  `searching`; wallet / card / JazzCash bookings wait in `pending_payment` and the
+  `booking` payment purpose starts the search when it settles. An abandoned payment
+  closes the booking (`close.ts`); money that lands after a cancel goes to the wallet.
+  Old receivables are collected with the next prepaid booking.
+- **Dispatch** (`dispatch.ts`): `findCandidates` is one SQL query applying every
+  eligibility rule — approved, level ≥ the service's, skills, area or radius, online
+  with a fresh location (instant), no clashing job (±60 min), dues under the limit, no
+  block in either direction, not already asked — ranked by favourite, distance and
+  rating. Offers go out `batchSize` × open slots at a time; the `bookings.dispatch` job
+  (every minute) expires them and sends the next batch. When nobody is left the booking
+  drops off auto-dispatch and shows as _needs attention_ on a-dispatch, where staff can
+  request one masi, assign her outright or broadcast to up to 50.
+- **Team jobs**: the first to accept is the lead (start code, extensions, cash); the
+  booking is `assigned` once every slot is filled and the remaining offers are
+  withdrawn (`offer.taken`). Workers are always listed lead first.
+- **On the day**: start trip → check-in (tap within range, the customer's 4-digit code,
+  or a selfie) → tasks → check-out; the booking completes when the last masi checks
+  out. Extensions are priced per masi-hour and need the lead's answer.
+- **Settlement** (`settlement.ts`): prepaid jobs release escrow to each wallet (her
+  dues are settled first, then advance qist); the commission goes to revenue. On cash
+  jobs the lead's dues take the cash she collected less her own pay, helpers are paid
+  from the company; "cash not received" turns the amount into a customer receivable.
+  Tips are paid from the wallet on prepaid jobs and only recorded on cash jobs.
+- **Cancelling**: free until 12 h before the start or while nobody is assigned; after
+  that `cancellationFee` applies and is split between the assigned masiyan. Refunds go
+  to the wallet. A masi cancelling earns a reliability strike and the booking is
+  dispatched again; so does a no-show (`noShowAfterMinutes` after the start with no
+  check-in). A search that finds nobody within 10 minutes (instant) or by the start
+  time (scheduled) becomes `unfulfilled` and is refunded in full.
+- **Deferred to ③/④**: FK links to placements, skipping masiyan on a placement shift
+  when matching, and the trial work-type filter.

@@ -21,7 +21,6 @@ import {
   PAYOUT_STATUSES,
   REVENUE_ACCOUNTS,
   SAVED_METHOD_KINDS,
-  USER_ROLES,
 } from '@masi/core';
 import { z } from 'zod';
 import * as s from './common';
@@ -128,12 +127,7 @@ export const payout = z.object({
   paidAt: s.timestamp.nullable(),
 });
 
-const personRef = z.object({
-  id: s.id,
-  name: z.string().nullable(),
-  role: z.enum(USER_ROLES).nullable(),
-  number: z.string().nullable(),
-});
+const personRef = s.personRef;
 
 // ─── Payments ────────────────────────────────────────────────────────────────
 

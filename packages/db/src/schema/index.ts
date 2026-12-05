@@ -8,3 +8,5 @@ export * from './identity';
 export * from './platform';
 export * from './workers';
 export * from './money';
+export * from './bookings';
+export * from './safety';

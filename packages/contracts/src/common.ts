@@ -5,6 +5,7 @@ import {
   normalizePkPhone,
   parseTime,
   formatTime,
+  USER_ROLES,
 } from '@masi/core';
 import { z } from 'zod';
 
@@ -146,3 +147,12 @@ export function patchOf<T extends z.ZodRawShape>(
   );
   return z.object(shape) as unknown as z.ZodObject<PatchShape<T>>;
 }
+
+/** A user as shown in admin tables and timelines (name + WK-/CU- number). */
+export const personRef = z.object({
+  id,
+  name: z.string().nullable(),
+  role: z.enum(USER_ROLES).nullable(),
+  number: z.string().nullable(),
+});
+export type PersonRef = z.infer<typeof personRef>;

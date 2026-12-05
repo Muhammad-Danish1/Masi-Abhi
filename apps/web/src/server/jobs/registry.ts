@@ -1,4 +1,5 @@
 import type { AppContext } from '../context';
+import { runDispatchTick } from '../modules/bookings/lifecycle';
 import { recoverDueAdvances } from '../modules/money/advances.service';
 import { expirePayments } from '../modules/money/payments.service';
 import { qualifyReferrals } from '../modules/money/referrals.service';
@@ -15,6 +16,7 @@ export type Job = (ctx: AppContext) => Promise<Record<string, unknown>>;
  */
 export const JOBS: Record<string, Job> = {
   'outbox.deliver': (ctx) => deliverOutbox(ctx, { limit: 200 }),
+  'bookings.dispatch': (ctx) => runDispatchTick(ctx),
   'payments.expire': (ctx) => expirePayments(ctx),
   'subscriptions.renew': (ctx) => renewSubscriptions(ctx),
   'advances.recover': (ctx) => recoverDueAdvances(ctx),

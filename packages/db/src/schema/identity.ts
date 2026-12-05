@@ -101,6 +101,9 @@ export const customerProfiles = table(
     cnicVerifiedAt: instant(),
     referralCode: text().notNull(),
     referredBy: ref().references(() => users.id),
+    /** Private household rating from masiyan (shown to workers on offers). */
+    ratingTotal: integer().notNull().default(0),
+    ratingCount: integer().notNull().default(0),
     ...timestamps(),
   },
   (t) => [
