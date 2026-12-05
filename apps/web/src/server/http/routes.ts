@@ -3,6 +3,7 @@ import { registerJobRoutes } from '../jobs/routes';
 import { registerBookingRoutes } from '../modules/bookings/routes';
 import { registerHiringRoutes } from '../modules/hiring/routes';
 import { registerCatalogRoutes } from '../modules/catalog/routes';
+import { registerCommunicationRoutes } from '../modules/communication/routes';
 import { registerIdentityRoutes } from '../modules/identity/routes';
 import { registerMoneyRoutes } from '../modules/money/routes';
 import { registerPlacementRoutes } from '../modules/placements/routes';
@@ -23,6 +24,7 @@ export function registerRoutes(app: Hono<AppEnv>): void {
   registerBookingRoutes(app);
   registerHiringRoutes(app);
   registerPlacementRoutes(app);
+  registerCommunicationRoutes(app);
 
   registerJobRoutes(app);
   registerWebhookRoutes(app);

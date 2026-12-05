@@ -88,6 +88,16 @@ export interface Messaging {
   ): Promise<{ messageId: string }>;
   voice(to: string, text: string): Promise<{ messageId: string }>;
   email(to: string, subject: string, body: string): Promise<{ messageId: string }>;
+  /** An inbound WhatsApp message (a-crm), or null when the signature doesn't verify. */
+  parseInbound(headers: Record<string, string>, body: string): InboundMessage | null;
+}
+
+export interface InboundMessage {
+  from: string;
+  messageId: string;
+  text: string | null;
+  /** Voice note already stored in the `media` bucket. */
+  voicePath: string | null;
 }
 
 export interface PushMessage {
@@ -119,6 +129,15 @@ export interface CallMasking {
     callee: string,
     context: string,
   ): Promise<{ sessionId: string; virtualNumber: string }>;
+  /** A call status callback, or null when the signature doesn't verify. */
+  parseCallback(headers: Record<string, string>, body: string): CallEvent | null;
+}
+
+export interface CallEvent {
+  sessionId: string;
+  status: 'ringing' | 'connected' | 'completed' | 'failed' | 'missed';
+  durationSeconds: number | null;
+  recordingPath: string | null;
 }
 
 export type StorageBucket = 'identity' | 'media' | 'documents' | 'public';

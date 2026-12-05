@@ -636,3 +636,63 @@ export type ReplacementStatus = (typeof REPLACEMENT_STATUSES)[number];
 /** c-end-contract: a week's notice, or today with a week's salary in lieu. */
 export const END_MODES = values('notice', 'immediate');
 export type EndMode = (typeof END_MODES)[number];
+
+// ─── ⑦ Communication ─────────────────────────────────────────────────────────
+
+/** Who a chat is between: customer ↔ masi (booking, placement), customer ↔ hiring manager. */
+export const CONVERSATION_KINDS = values('booking', 'placement', 'hiring');
+export type ConversationKind = (typeof CONVERSATION_KINDS)[number];
+
+export const MESSAGE_KINDS = values('text', 'voice', 'quick', 'system');
+export type MessageKind = (typeof MESSAGE_KINDS)[number];
+
+export const MASKED_CALL_STATUSES = values(
+  'initiated',
+  'ringing',
+  'connected',
+  'completed',
+  'failed',
+  'missed',
+);
+export type MaskedCallStatus = (typeof MASKED_CALL_STATUSES)[number];
+
+export const BROADCAST_AUDIENCES = values(
+  'all_customers',
+  'customers_in_areas',
+  'all_workers',
+  'workers_inactive',
+);
+export type BroadcastAudience = (typeof BROADCAST_AUDIENCES)[number];
+
+export const BROADCAST_CHANNELS = values('push', 'sms', 'whatsapp');
+export type BroadcastChannel = (typeof BROADCAST_CHANNELS)[number];
+
+/** `promo` respects opt-outs and quiet hours; `service` notices don't. */
+export const BROADCAST_KINDS = values('promo', 'service');
+export type BroadcastKind = (typeof BROADCAST_KINDS)[number];
+
+export const BROADCAST_STATUSES = values('draft', 'scheduled', 'sending', 'sent', 'cancelled');
+export type BroadcastStatus = (typeof BROADCAST_STATUSES)[number];
+
+export const CRM_CHANNELS = values('whatsapp', 'call');
+export type CrmChannel = (typeof CRM_CHANNELS)[number];
+
+export const CRM_THREAD_STATUSES = values('open', 'pending', 'closed');
+export type CrmThreadStatus = (typeof CRM_THREAD_STATUSES)[number];
+
+export const CRM_DIRECTIONS = values('in', 'out');
+export type CrmDirection = (typeof CRM_DIRECTIONS)[number];
+
+export const CALL_LOG_DIRECTIONS = values('incoming', 'outgoing', 'missed');
+export type CallLogDirection = (typeof CALL_LOG_DIRECTIONS)[number];
+
+/** a-modal-call "Topic". */
+export const CALL_TOPICS = values(
+  'new_masi',
+  'booking_change',
+  'payment',
+  'complaint',
+  'rates',
+  'other',
+);
+export type CallTopic = (typeof CALL_TOPICS)[number];

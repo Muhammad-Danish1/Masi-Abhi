@@ -57,3 +57,36 @@ approved · advance decided · payout paid / failed · saheli bonus · training 
 Realtime: `conversation:{id}` (new messages, typing) and `user:{id}`
 (notification badge). Authorization is enforced by Supabase Realtime RLS
 policies that check `conversation_participants` / booking assignments.
+
+## Implementation notes
+
+Built in `apps/web/src/server/modules/communication/` (contracts in
+`packages/contracts/src/communication.ts`; masking and quiet hours in
+`packages/core/src/communication.ts`).
+
+- **Notifications** (`notifications.ts`): the feed already filled by `notify()`
+  (since ①) is read newest first with keyset paging; marking read resets the
+  badge counter from the feed itself, so it can't drift.
+- **Chat** (`chat.ts`): one conversation per booking, per placement and per
+  hiring request (customer ↔ hiring manager), unique in the database. Opening it
+  syncs the participants to the booking's current team. Who may send is worked
+  out live: booking — assigned onwards until 24 h after completion; placement —
+  from the chosen masi until 7 days after it ends; hiring — while the request
+  isn't cancelled. Numbers in Latin, Arabic or Urdu digits become `•••` and the
+  message is flagged `contained_phone` (⑧'s fraud scan reads it). New messages
+  publish on `conversation:{id}` and push to the others unless muted.
+- **Masked calls**: `POST /v1/calls` opens a provider session for the two sides
+  of an open chat; `/webhooks/calls/:provider` records ringing/connected/
+  completed, duration and recording (idempotent on the session).
+- **CRM** (`crm.ts`): `/webhooks/whatsapp` threads inbound messages by phone
+  (deduplicated on the provider id) and matches the user; replies go out as the
+  `crm_reply` WhatsApp template through the outbox; "Log a call" adds a call log
+  (and a thread for the number); lookup shows the user's latest bookings and
+  placements.
+- **Broadcasts** (`broadcasts.ts`): drafts with a live audience estimate;
+  scheduling a promotion inside 21:00–08:00 moves it to 08:00; `broadcasts.send`
+  (every 5 min) fans out through the outbox, skipping people who turned promotions
+  off (service notices go to everyone).
+- **Not yet**: open tracking for broadcasts (`opened_count` waits on push
+  receipts); typing indicators; voice-note transcripts in the CRM (vendor);
+  opening a ticket from a call log (⑧ links `ticket_id`).

@@ -18,6 +18,7 @@ Every job is idempotent (safe to run twice) and works in bounded batches.
 | `placements.milestones` | 06:00          | Guarantee ended, placement anniversaries                                                                                                                        |
 | `subscriptions.renew`   | 06:30          | Charge renewals, past_due → expired after 3 days, reset substitute days                                                                                         |
 | `advances.recover`      | 07:00          | Recover due advance qist from wallets; shortfall at month end → dues                                                                                            |
+| `broadcasts.send`       | every 5 min    | Scheduled broadcasts that are due, through the outbox (promo opt-outs skipped)                                                                                  |
 | `referrals.qualify`     | 07:30          | Saheli 30-day rule, pending customer referrals                                                                                                                  |
 | `fraud.scan`            | 03:00          | Run detection rules, open flags                                                                                                                                 |
 | `reports.send`          | hourly         | Send due report schedules                                                                                                                                       |

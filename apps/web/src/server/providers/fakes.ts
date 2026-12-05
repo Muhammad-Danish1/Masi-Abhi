@@ -182,6 +182,16 @@ export function createFakeProviders(clock: Clock): FakeProviders {
         sent.messages.push({ channel: 'email', to, text: `${subject}\n\n${body}` });
         return { messageId: id() };
       },
+      parseInbound(headers, body) {
+        const parsed = parseFakeCallback(headers, body);
+        if (typeof parsed?.from !== 'string' || typeof parsed.messageId !== 'string') return null;
+        return {
+          from: parsed.from,
+          messageId: parsed.messageId,
+          text: typeof parsed.text === 'string' ? parsed.text : null,
+          voicePath: typeof parsed.voicePath === 'string' ? parsed.voicePath : null,
+        };
+      },
     },
     push: {
       async send(tokens, message) {
@@ -207,6 +217,20 @@ export function createFakeProviders(clock: Clock): FakeProviders {
       async createSession() {
         const n = String(Math.floor(Math.random() * 10_000)).padStart(4, '0');
         return { sessionId: id(), virtualNumber: `+924211110${n}`.slice(0, 13) };
+      },
+      parseCallback(headers, body) {
+        const parsed = parseFakeCallback(headers, body);
+        const status = parsed?.status;
+        if (typeof parsed?.sessionId !== 'string' || typeof status !== 'string') return null;
+        if (!['ringing', 'connected', 'completed', 'failed', 'missed'].includes(status))
+          return null;
+        return {
+          sessionId: parsed.sessionId,
+          status: status as 'ringing' | 'connected' | 'completed' | 'failed' | 'missed',
+          durationSeconds:
+            typeof parsed.durationSeconds === 'number' ? parsed.durationSeconds : null,
+          recordingPath: typeof parsed.recordingPath === 'string' ? parsed.recordingPath : null,
+        };
       },
     },
     storage: {

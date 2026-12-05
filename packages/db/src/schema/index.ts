@@ -12,3 +12,4 @@ export * from './hiring';
 export * from './bookings';
 export * from './placement-ops';
 export * from './safety';
+export * from './communication';

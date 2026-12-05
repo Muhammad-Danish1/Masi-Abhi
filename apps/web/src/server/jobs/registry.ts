@@ -1,5 +1,6 @@
 import type { AppContext } from '../context';
 import { runDispatchTick } from '../modules/bookings/lifecycle';
+import { sendDue as sendBroadcasts } from '../modules/communication/broadcasts';
 import { runHiringDaily, runSlaCheck } from '../modules/hiring/jobs';
 import { recoverDueAdvances } from '../modules/money/advances.service';
 import { expirePayments } from '../modules/money/payments.service';
@@ -27,4 +28,5 @@ export const JOBS: Record<string, Job> = {
   'subscriptions.renew': (ctx) => renewSubscriptions(ctx),
   'advances.recover': (ctx) => recoverDueAdvances(ctx),
   'referrals.qualify': (ctx) => qualifyReferrals(ctx),
+  'broadcasts.send': (ctx) => sendBroadcasts(ctx),
 };

@@ -7,6 +7,8 @@ export const topic = {
   /** Everything addressed to one user: payment status, offers, chat badges. */
   user: (userId: string) => `user:${userId}`,
   booking: (bookingId: string) => `booking:${bookingId}`,
+  /** New messages in a chat (participants only). */
+  conversation: (conversationId: string) => `conversation:${conversationId}`,
   /** Admin dashboards (dispatch board, SOS, payouts queue). */
   staff: (board: string) => `staff:${board}`,
 } as const;
