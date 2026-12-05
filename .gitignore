@@ -31,3 +31,6 @@ coverage/
 .vercel/
 .DS_Store
 *.log
+
+# next
+next-env.d.ts
