@@ -24,8 +24,8 @@ export function isRtl(language: Language): boolean {
 
 /**
  * Looks up a key and fills `{{name}}` placeholders. Falls back to Roman Urdu,
- * then to the key itself. Used on the server (notifications, SMS); the apps use
- * i18next with the same catalogs.
+ * then to the key itself. Used by the server (notifications, SMS) and by the
+ * apps' i18n providers.
  */
 export function translate(
   language: Language,
