@@ -2,6 +2,7 @@ import type { AnyEndpoint, OutputOf, ParsedInputOf, ParsedParamsOf } from '@masi
 import type { Context, Hono } from 'hono';
 import type { z } from 'zod';
 import type { AppContext } from '../context';
+import { idempotent } from '../platform/idempotency';
 import { AppError, badRequest, forbidden, unauthorized } from './errors';
 import type { Principal } from './principal';
 import type { AppEnv } from './types';
@@ -73,8 +74,9 @@ function assertAudience(ctx: AppContext, endpoint: AnyEndpoint, principal: Princ
 
 /**
  * Registers a contract endpoint on the Hono app: validates params and input,
- * authenticates and checks the audience/permission, runs the handler and (outside
- * production) validates the output against the contract to catch drift early.
+ * authenticates and checks the audience/permission, runs the handler (once per
+ * `Idempotency-Key` for idempotent endpoints) and (outside production)
+ * validates the output against the contract to catch drift early.
  */
 export function route<E extends AnyEndpoint>(
   app: Hono<AppEnv>,
@@ -91,13 +93,24 @@ export function route<E extends AnyEndpoint>(
     const input = endpoint.input.safeParse(await readInput(c, endpoint));
     if (!input.success) throw validationError(input.error, 'input');
 
-    const result = await handler({
-      params: params.data as ParsedParamsOf<E>,
-      input: input.data as ParsedInputOf<E>,
-      ctx: c.var.ctx,
-      principal: principal as PrincipalFor<E>,
-      c,
-    });
+    const run = async () =>
+      handler({
+        params: params.data as ParsedParamsOf<E>,
+        input: input.data as ParsedInputOf<E>,
+        ctx: c.var.ctx,
+        principal: principal as PrincipalFor<E>,
+        c,
+      });
+    const result =
+      endpoint.idempotent && principal
+        ? await idempotent(
+            c.var.ctx,
+            principal.userId,
+            c.req.header('idempotency-key'),
+            { path: c.req.path, params: params.data, input: input.data },
+            run,
+          )
+        : await run();
 
     if (c.var.ctx.config.validateResponses) {
       const checked = endpoint.output.safeParse(result);

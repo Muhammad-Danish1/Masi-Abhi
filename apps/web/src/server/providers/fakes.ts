@@ -31,9 +31,24 @@ export interface FakeProviders extends Providers {
   resolveWalletApproval(providerRef: string, approved: boolean): void;
   /** Push tokens the push service should report as invalid. */
   invalidPushTokens: Set<string>;
+  /** Account titles the payout provider reports, by account number (default: the expected name). */
+  payoutTitles: Map<string, string>;
+  /** Payout account numbers whose transfers stay pending until a callback. */
+  pendingPayoutAccounts: Set<string>;
 }
 
 const WALLET_APPROVAL_SECONDS = 120;
+/** Fake callbacks are "signed" with this header value. */
+export const FAKE_CALLBACK_SIGNATURE = 'fake-valid-signature';
+
+function parseFakeCallback(headers: Record<string, string>, body: string) {
+  if (headers['x-fake-signature'] !== FAKE_CALLBACK_SIGNATURE) return null;
+  try {
+    return JSON.parse(body) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
 
 function fakePayments(clock: Clock): PaymentGateway & {
   resolve(ref: string, approved: boolean): void;
@@ -85,6 +100,10 @@ function fakePayments(clock: Clock): PaymentGateway & {
     async linkWallet(_method, msisdn) {
       return { accountTitle: `Account ${msisdn.slice(-4)}` };
     },
+    parseCallback(headers, body) {
+      const parsed = parseFakeCallback(headers, body);
+      return typeof parsed?.providerRef === 'string' ? { providerRef: parsed.providerRef } : null;
+    },
     resolve(ref, approved) {
       const found = charges.get(ref);
       if (!found) throw new Error(`Unknown fake charge ${ref}`);
@@ -101,6 +120,8 @@ export function createFakeProviders(clock: Clock): FakeProviders {
   const sent: FakeProviders['sent'] = { messages: [], pushes: [], broadcasts: [] };
   const objects = new Map<string, { contentType: string; size: number }>();
   const invalidPushTokens = new Set<string>();
+  const payoutTitles = new Map<string, string>();
+  const pendingPayoutAccounts = new Set<string>();
   const payments = fakePayments(clock);
   const id = () => randomUUID();
 
@@ -108,6 +129,8 @@ export function createFakeProviders(clock: Clock): FakeProviders {
     sent,
     objects,
     invalidPushTokens,
+    payoutTitles,
+    pendingPayoutAccounts,
     upload(bucket, path, contentType = 'image/jpeg') {
       objects.set(`${bucket}/${path}`, { contentType, size: 1024 });
     },
@@ -117,12 +140,29 @@ export function createFakeProviders(clock: Clock): FakeProviders {
     payouts: {
       async send({ account }) {
         const providerRef = `FAKE-PO-${id().slice(0, 8)}`;
-        return account.endsWith('999')
-          ? { status: 'failed', providerRef, failureReason: 'account_closed' }
+        if (account.endsWith('999')) {
+          return { status: 'failed', providerRef, failureReason: 'account_closed' };
+        }
+        return pendingPayoutAccounts.has(account)
+          ? { status: 'pending', providerRef }
           : { status: 'paid', providerRef };
       },
-      async verifyAccount(_method, account) {
-        return account.endsWith('999') ? null : { accountTitle: `Account ${account.slice(-4)}` };
+      async verifyAccount(_method, account, expectedName) {
+        if (account.endsWith('999')) return null;
+        return {
+          accountTitle: payoutTitles.get(account) ?? expectedName ?? `Account ${account.slice(-4)}`,
+        };
+      },
+      parseCallback(headers, body) {
+        const parsed = parseFakeCallback(headers, body);
+        if (typeof parsed?.providerRef !== 'string') return null;
+        if (parsed.status !== 'paid' && parsed.status !== 'failed') return null;
+        return {
+          providerRef: parsed.providerRef,
+          status: parsed.status,
+          failureReason:
+            typeof parsed.failureReason === 'string' ? parsed.failureReason : undefined,
+        };
       },
     },
     messaging: {

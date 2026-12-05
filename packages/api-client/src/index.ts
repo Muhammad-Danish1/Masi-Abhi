@@ -56,9 +56,10 @@ export function createApiClient(options: ApiClientOptions) {
     endpoint: E,
     ...rest: ArgsTuple<E>
   ): Promise<OutputOf<E>> {
-    const { params, input } = (rest[0] ?? {}) as {
+    const { params, input, idempotencyKey } = (rest[0] ?? {}) as {
       params?: Record<string, unknown>;
       input?: unknown;
+      idempotencyKey?: string;
     };
     const hasBody = endpoint.method !== 'GET' && endpoint.method !== 'DELETE';
     const url =
@@ -70,6 +71,7 @@ export function createApiClient(options: ApiClientOptions) {
     const token = await options.getAccessToken?.();
     if (token) headers.Authorization = `Bearer ${token}`;
     if (hasBody) headers['Content-Type'] = 'application/json';
+    if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
 
     let response: Response;
     try {

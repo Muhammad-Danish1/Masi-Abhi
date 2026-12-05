@@ -108,3 +108,28 @@ Key postings:
 | `GET/POST/PATCH /v1/admin/promos[/:id]`                                                         | `promotions.manage`     | a-promotions, a-modal-promo                |
 | `GET /v1/admin/plans` · `PATCH /v1/admin/plans/:id`                                             | `promotions.manage`     | plans                                      |
 | `GET /v1/admin/referrals`                                                                       | `promotions.manage`     | referral program                           |
+
+## Implementation notes
+
+- **Ledger** (`modules/money/ledger.ts`): `post(tx, { kind, at, lines })` validates the
+  lines balance (`@masi/core` `consolidateLines`), creates missing accounts, locks
+  them in id order and updates the cached balances; non-negative accounts throw
+  `wallet.insufficient_balance` / `ledger.insufficient_funds`. Postings with an
+  `idempotencyKey` are applied once. `ledger_transactions.seq` orders postings made
+  at the same instant.
+- **Payments** (`payments.service.ts`): `startPayment(ctx, payer, { purpose, subjectId,
+amountPaisa, source })` is the single checkout entry point. Each purpose has a handler
+  in `purposes/` (`prepare` prices and locks the subject, `settle` returns the credit
+  lines and runs the domain effect in the same transaction, `abandon` releases
+  reservations). Only one `initiated`/`awaiting_approval` payment may exist per
+  purpose + subject (`payment.in_progress`). The provider is called outside any DB
+  transaction; its answer is applied idempotently, and callbacks re-read the status
+  from the provider instead of trusting the body.
+- **Idempotency**: endpoints declared `idempotent: true` replay the stored response for
+  a repeated `Idempotency-Key` (the api-client sends it from `call(…, { idempotencyKey })`).
+- **Feeds**: c-transactions = successful payments (however paid) + wallet movements
+  that were not payments; w-transactions = one row per ledger transaction touching her
+  wallet/dues/advance with the net change to each.
+- **Cards** are tokenised at the provider through the API (the number is never stored
+  or logged). Once a vendor is chosen, switch to the provider's client-side SDK so card
+  numbers never reach our servers.

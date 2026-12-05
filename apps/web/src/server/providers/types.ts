@@ -36,6 +36,12 @@ export interface PaymentGateway {
     last4: string;
   }>;
   linkWallet(method: WalletMethod, msisdn: string): Promise<{ accountTitle: string }>;
+  /**
+   * Checks a callback's signature and returns the provider reference it is
+   * about (null when the signature is invalid). The status is then re-read
+   * with `status()`, never taken from the body.
+   */
+  parseCallback(headers: Record<string, string>, body: string): { providerRef: string } | null;
 }
 
 export interface PayoutGateway {
@@ -49,7 +55,28 @@ export interface PayoutGateway {
     providerRef: string;
     failureReason?: string;
   }>;
-  verifyAccount(method: string, account: string): Promise<{ accountTitle: string } | null>;
+  /**
+   * Title fetch: the name the account is registered to, or null when it does
+   * not exist. `expectedName` is ignored by real providers; the fake echoes it
+   * so local accounts verify.
+   */
+  verifyAccount(
+    method: string,
+    account: string,
+    expectedName?: string,
+  ): Promise<{ accountTitle: string } | null>;
+  /**
+   * Checks a callback's signature and reads it. Returns null when the
+   * signature is invalid.
+   */
+  parseCallback(
+    headers: Record<string, string>,
+    body: string,
+  ): {
+    providerRef: string;
+    status: 'paid' | 'failed';
+    failureReason?: string;
+  } | null;
 }
 
 export interface Messaging {

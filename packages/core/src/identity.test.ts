@@ -4,6 +4,7 @@ import {
   findPhoneNumbers,
   formatCnic,
   maskCnic,
+  namesMatch,
   maskPhone,
   maskPhoneNumbersInText,
   normalizeCnic,
@@ -51,5 +52,15 @@ describe('CNIC', () => {
     expect(ageOn('1992-03-12', '2026-11-21')).toBe(34);
     expect(ageOn('2008-12-06', '2026-12-05')).toBe(17);
     expect(ageOn('2008-12-05', '2026-12-05')).toBe(18);
+  });
+});
+
+describe('namesMatch', () => {
+  it('matches account titles to CNIC names ignoring case, honorifics and extra names', () => {
+    expect(namesMatch('Shazia Bibi', 'SHAZIA BIBI MUNIR')).toBe(true);
+    expect(namesMatch('Mst. Rukhsana Akhtar', 'rukhsana akhtar')).toBe(true);
+    expect(namesMatch('Shazia Bibi', 'Shazia Akhtar')).toBe(false);
+    expect(namesMatch('Shazia', 'Shazia Bibi')).toBe(false);
+    expect(namesMatch('', 'Shazia')).toBe(false);
   });
 });

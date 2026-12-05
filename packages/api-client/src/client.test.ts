@@ -53,6 +53,14 @@ describe('api client', () => {
     expect(init.body).toBe('{"name":"Shazia"}');
   });
 
+  it('sends the idempotency key as a header', async () => {
+    const fetchMock = vi.fn(async () => jsonResponse(200, { id: '3' }));
+    const client = createApiClient({ baseUrl: 'https://x.test/api', fetch: fetchMock });
+    await client.call(createThing, { input: { name: 'Shazia' }, idempotencyKey: 'k-1' });
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect((init.headers as Record<string, string>)['Idempotency-Key']).toBe('k-1');
+  });
+
   it('turns error bodies into ApiError', async () => {
     const fetchMock = vi.fn(async () =>
       jsonResponse(412, {

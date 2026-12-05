@@ -13,7 +13,10 @@ import { createFakeProviders } from './providers/fakes';
 /** Builds the runtime context from environment variables (once per server instance). */
 export function buildContext(): AppContext {
   const env = loadEnv();
-  const config = configFor(env.APP_ENV, env.ADMIN_ORIGIN);
+  const config = configFor(env.APP_ENV, {
+    adminOrigin: env.ADMIN_ORIGIN,
+    cronSecret: env.CRON_SECRET ?? null,
+  });
   const { db } = createDatabase({ url: env.DATABASE_URL, pooled: env.DATABASE_POOLED });
   const crypto = createDataCrypto(
     env.DATA_ENCRYPTION_KEYS && env.DATA_HASH_KEY

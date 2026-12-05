@@ -188,3 +188,130 @@ export type UploadPurpose = (typeof UPLOAD_PURPOSES)[number];
 /** Verification level: 1 one-time · 2 monthly/trial/bench · 3 children/elderly/live-in. */
 export const WORKER_LEVELS = [1, 2, 3] as const;
 export type WorkerLevel = (typeof WORKER_LEVELS)[number];
+
+// ⑥ Money
+/** Ledger account families; `psp`, `revenue` and `expense` are split by a sub-account code. */
+export const LEDGER_ACCOUNT_KINDS = values(
+  'customer_wallet',
+  'customer_receivable',
+  'worker_wallet',
+  'worker_dues',
+  'worker_advance',
+  'psp',
+  'booking_escrow',
+  'payouts_in_transit',
+  'revenue',
+  'expense',
+);
+export type LedgerAccountKind = (typeof LEDGER_ACCOUNT_KINDS)[number];
+
+/** Money held at (or paid out through) each payment rail. */
+export const PSP_ACCOUNTS = values('jazzcash', 'easypaisa', 'card', 'bank');
+export type PspAccount = (typeof PSP_ACCOUNTS)[number];
+
+export const REVENUE_ACCOUNTS = values(
+  'placement_fees',
+  'commission',
+  'platform_fees',
+  'subscriptions',
+  'cancellation_fees',
+);
+export type RevenueAccount = (typeof REVENUE_ACCOUNTS)[number];
+
+export const EXPENSE_ACCOUNTS = values(
+  'promotions',
+  'referrals',
+  'standby',
+  'bonuses',
+  'substitutes',
+  'replacements',
+  'worker_support',
+  'damage_fund',
+  'incident_pay',
+  'goodwill',
+);
+export type ExpenseAccount = (typeof EXPENSE_ACCOUNTS)[number];
+
+/** What a ledger transaction records; the apps localise the title from this. */
+export const LEDGER_TX_KINDS = values(
+  'topup',
+  'booking_paid',
+  'booking_completed',
+  'booking_cancelled',
+  'placement_fee',
+  'salary',
+  'subscription',
+  'dues_settled',
+  'receivable_paid',
+  'payout_requested',
+  'payout_paid',
+  'payout_reversed',
+  'advance_disbursed',
+  'advance_recovered',
+  'adjustment',
+  'refund',
+  'claim',
+  'reward',
+  'standby_pay',
+  'bonus',
+  'substitute_pay',
+  'tip',
+);
+export type LedgerTxKind = (typeof LEDGER_TX_KINDS)[number];
+
+export const PAYMENT_PURPOSES = values(
+  'booking',
+  'placement_fee',
+  'salary',
+  'topup',
+  'subscription',
+  'dues',
+  'receivable',
+);
+export type PaymentPurpose = (typeof PAYMENT_PURPOSES)[number];
+
+/** Saved/linkable methods; `wallet` (Masi Abhi balance) is a payment method but never saved. */
+export const SAVED_METHOD_KINDS = values('jazzcash', 'easypaisa', 'card');
+export type SavedMethodKind = (typeof SAVED_METHOD_KINDS)[number];
+
+export const PAYMENT_METHODS = values('jazzcash', 'easypaisa', 'card', 'wallet');
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+
+export const PAYMENT_STATUSES = values(
+  'initiated',
+  'awaiting_approval',
+  'succeeded',
+  'failed',
+  'expired',
+  'refunded',
+);
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
+
+export const PAYMENT_METHOD_STATUSES = values('active', 'removed');
+export type PaymentMethodStatus = (typeof PAYMENT_METHOD_STATUSES)[number];
+
+export const PAYOUT_ACCOUNT_KINDS = values('jazzcash', 'easypaisa', 'bank');
+export type PayoutAccountKind = (typeof PAYOUT_ACCOUNT_KINDS)[number];
+
+export const PAYOUT_PURPOSES = values('withdrawal', 'salary', 'advance');
+export type PayoutPurpose = (typeof PAYOUT_PURPOSES)[number];
+
+export const PAYOUT_STATUSES = values(
+  'requested',
+  'held',
+  'approved',
+  'processing',
+  'paid',
+  'failed',
+  'rejected',
+);
+export type PayoutStatus = (typeof PAYOUT_STATUSES)[number];
+
+export const PAYOUT_HOLD_REASONS = values('amount_over_limit', 'dues_over_limit', 'fraud_flag');
+export type PayoutHoldReason = (typeof PAYOUT_HOLD_REASONS)[number];
+
+export const ADJUSTMENT_DIRECTIONS = values('credit', 'debit');
+export type AdjustmentDirection = (typeof ADJUSTMENT_DIRECTIONS)[number];
+
+export const ADJUSTMENT_STATUSES = values('applied', 'pending_approval', 'rejected');
+export type AdjustmentStatus = (typeof ADJUSTMENT_STATUSES)[number];

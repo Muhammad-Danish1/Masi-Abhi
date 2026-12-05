@@ -5,3 +5,4 @@ export * as identity from './identity';
 export * as catalog from './catalog';
 export * as staff from './staff';
 export * as workers from './workers';
+export * as money from './money';

@@ -52,6 +52,14 @@ export const settingsSchema = z.object({
       policeCertificateFeePaisa: paisa.default(50_000),
     })
     .prefault({}),
+  wallet: z
+    .object({
+      topupMinPaisa: paisa.default(10_000),
+      topupMaxPaisa: paisa.default(5_000_000),
+      /** Manual adjustments above this need `wallet.adjust_large`. */
+      adjustmentApprovalAbovePaisa: paisa.default(100_000),
+    })
+    .prefault({}),
   bench: z
     .object({
       standbyPayPaisa: paisa.default(30_000),

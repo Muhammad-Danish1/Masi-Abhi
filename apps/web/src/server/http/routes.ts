@@ -1,11 +1,14 @@
 import type { Hono } from 'hono';
+import { registerJobRoutes } from '../jobs/routes';
 import { registerCatalogRoutes } from '../modules/catalog/routes';
 import { registerIdentityRoutes } from '../modules/identity/routes';
+import { registerMoneyRoutes } from '../modules/money/routes';
 import { registerStaffRoutes } from '../modules/staff/routes';
 import { registerWorkerRoutes } from '../modules/workers/routes';
+import { registerWebhookRoutes } from '../webhooks/routes';
 import type { AppEnv } from './types';
 
-/** Every module registers its endpoints here. */
+/** Every module registers its endpoints here, then jobs and provider webhooks. */
 export function registerRoutes(app: Hono<AppEnv>): void {
   app.get('/health', (c) => c.json({ status: 'ok', time: c.var.ctx.clock.now().toISOString() }));
 
@@ -13,4 +16,8 @@ export function registerRoutes(app: Hono<AppEnv>): void {
   registerCatalogRoutes(app);
   registerStaffRoutes(app);
   registerWorkerRoutes(app);
+  registerMoneyRoutes(app);
+
+  registerJobRoutes(app);
+  registerWebhookRoutes(app);
 }

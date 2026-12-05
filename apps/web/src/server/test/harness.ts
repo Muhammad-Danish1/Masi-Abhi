@@ -11,6 +11,9 @@ import { createFakeProviders, type FakeProviders } from '../providers/fakes';
 import { testClock, type TestClock } from './context';
 import { createFactories, type Factories } from './factories';
 
+/** What the harness's job runner sends as `Authorization: Bearer …`. */
+export const TEST_CRON_SECRET = 'test-cron-secret-0123456789';
+
 export interface Harness {
   ctx: AppContext;
   clock: TestClock;
@@ -18,6 +21,10 @@ export interface Harness {
   factories: Factories;
   /** API client acting as a user (`null` = signed out). `aal1` simulates staff without MFA. */
   as(userId: string | null, options?: { aal?: 'aal1' | 'aal2' }): ApiClient;
+  /** Raw request to the app (jobs, webhooks), path relative to the server root (`/api/...`). */
+  http(path: string, init?: RequestInit): Promise<Response>;
+  /** Runs a scheduled job the way Supabase Cron would. */
+  runJob(name: string): Promise<Record<string, unknown>>;
   /** Runs deferred work (outbox delivery) the way the runtime would after a response. */
   flush(): Promise<void>;
   close(): Promise<void>;
@@ -35,7 +42,7 @@ export async function createHarness(options: { now?: string } = {}): Promise<Har
   const deferred: (() => Promise<unknown>)[] = [];
 
   const ctx: AppContext = {
-    config: { ...configFor('test'), requireStaffMfa: true },
+    config: { ...configFor('test', { cronSecret: TEST_CRON_SECRET }), requireStaffMfa: true },
     clock,
     logger: memoryLogger(),
     authenticator: testAuthenticator,
@@ -60,6 +67,15 @@ export async function createHarness(options: { now?: string } = {}): Promise<Har
         getAccessToken: () => (userId ? `${userId}:${aal}` : null),
         fetch: (input, init) => Promise.resolve(app.request(String(input), init)),
       });
+    },
+    http: (path, init) => Promise.resolve(app.request(path, init)),
+    async runJob(name) {
+      const response = await app.request(`/api/jobs/${name}`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${TEST_CRON_SECRET}` },
+      });
+      if (!response.ok) throw new Error(`Job ${name} failed: ${response.status}`);
+      return (await response.json()) as Record<string, unknown>;
     },
     async flush() {
       deferred.length = 0;

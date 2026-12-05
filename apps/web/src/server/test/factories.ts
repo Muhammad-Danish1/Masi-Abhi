@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { LEVEL_REQUIREMENTS, type StaffRole, type Task } from '@masi/core';
 import { nextReference, schema } from '@masi/db';
 import type { AppContext } from '../context';
+import { account, credit, debit, post } from '../modules/money/ledger';
 import { geographyFromGeoJson, type GeoJsonPolygon } from '../platform/geo';
 
 let phoneSeq = 0;
@@ -153,6 +154,36 @@ export function createFactories(ctx: AppContext) {
         })
         .returning();
       return row!;
+    },
+
+    /** Puts money in a wallet as if earned or topped up (company goodwill account). */
+    async fundWallet(userId: string, role: 'customer' | 'worker', amountPaisa: number) {
+      await db.transaction((tx) =>
+        post(tx, {
+          kind: role === 'worker' ? 'booking_completed' : 'topup',
+          at: ctx.clock.now(),
+          lines: [
+            debit(account.expense('goodwill'), amountPaisa),
+            credit(account.walletOf(role, userId), amountPaisa),
+          ],
+          memo: 'Test funds',
+        }),
+      );
+    },
+
+    /** Dues as if she collected cash for a job and owes the company share. */
+    async addDues(workerId: string, amountPaisa: number) {
+      await db.transaction((tx) =>
+        post(tx, {
+          kind: 'booking_completed',
+          at: ctx.clock.now(),
+          lines: [
+            debit(account.workerDues(workerId), amountPaisa),
+            credit(account.revenue('commission'), amountPaisa),
+          ],
+          memo: 'Cash job',
+        }),
+      );
     },
 
     /** A live area around a point (default DHA Phase 5). */

@@ -31,6 +31,11 @@ export interface EndpointDef<
   readonly input: TInput;
   readonly output: TOutput;
   readonly summary: string;
+  /**
+   * Money-moving POST: the client sends an `Idempotency-Key` header and a
+   * retried request replays the first response instead of acting twice.
+   */
+  readonly idempotent?: boolean;
 }
 
 export function endpoint<
@@ -46,6 +51,7 @@ export function endpoint<
   input?: TInput;
   output: TOutput;
   summary: string;
+  idempotent?: boolean;
 }): EndpointDef<TParams, TInput, TOutput> {
   return {
     ...def,
@@ -72,7 +78,10 @@ export type CallArgs<E extends AnyEndpoint> = (IsEmpty<ParamsOf<E>> extends true
     ? { input?: undefined }
     : AllOptional<InputOf<E>> extends true
       ? { input?: InputOf<E> }
-      : { input: InputOf<E> });
+      : { input: InputOf<E> }) & {
+    /** Sent as `Idempotency-Key`; reuse it when retrying the same action. */
+    idempotencyKey?: string;
+  };
 
 /** Builds the concrete path for an endpoint, e.g. `/v1/placements/123`. */
 export function buildPath(path: string, params: Record<string, unknown> | undefined): string {

@@ -1,3 +1,4 @@
+import { MONEY_NOTIFICATIONS } from './money';
 import { template } from './template';
 
 /**
@@ -123,6 +124,8 @@ export const NOTIFICATIONS = {
       ur: ({ reason }) => ({ title: 'رجسٹریشن منظور نہیں ہوئی', body: reason }),
     },
   }),
+
+  ...MONEY_NOTIFICATIONS,
 } as const;
 
 export type NotificationCatalog = typeof NOTIFICATIONS;

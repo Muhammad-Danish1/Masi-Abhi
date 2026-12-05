@@ -16,6 +16,11 @@ export interface AppConfig {
   validateResponses: boolean;
   /** Public origin of the admin, for links in emails (staff invites). */
   adminOrigin: string;
+  /**
+   * Bearer secret Supabase Cron sends to `/api/jobs/*`. When unset (local and
+   * tests only — it is required in staging/production) jobs are open.
+   */
+  cronSecret: string | null;
 }
 
 /**
@@ -41,7 +46,10 @@ export interface AppContext {
 
 export function configFor(
   environment: AppEnvironment,
-  adminOrigin = 'http://localhost:3000',
+  {
+    adminOrigin = 'http://localhost:3000',
+    cronSecret = null,
+  }: Partial<Pick<AppConfig, 'adminOrigin' | 'cronSecret'>> = {},
 ): AppConfig {
   const deployed = environment === 'production' || environment === 'staging';
   return {
@@ -49,5 +57,6 @@ export function configFor(
     requireStaffMfa: deployed,
     validateResponses: environment !== 'production',
     adminOrigin,
+    cronSecret,
   };
 }

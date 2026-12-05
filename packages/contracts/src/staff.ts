@@ -190,6 +190,7 @@ const sectionPatch = z.record(z.string(), z.unknown()).optional();
 export const settingsPatch = z.object({
   policy: sectionPatch,
   worker: sectionPatch,
+  wallet: sectionPatch,
   bench: sectionPatch,
   agreement: sectionPatch,
   dispatch: sectionPatch,

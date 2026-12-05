@@ -99,6 +99,16 @@ export function paged<T extends z.ZodType>(item: T) {
   });
 }
 
+/** App feed pagination (keyset): pass the previous page's `nextCursor`. */
+export const cursorQuery = z.object({
+  cursor: z.string().max(200).optional(),
+  limit: z.coerce.number().int().min(1).max(50).default(20),
+});
+
+export function feed<T extends z.ZodType>(item: T) {
+  return z.object({ items: z.array(item), nextCursor: z.string().nullable() });
+}
+
 export function list<T extends z.ZodType>(item: T) {
   return z.object({ items: z.array(item) });
 }

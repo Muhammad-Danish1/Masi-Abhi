@@ -7,3 +7,4 @@ export * from './catalog';
 export * from './identity';
 export * from './platform';
 export * from './workers';
+export * from './money';

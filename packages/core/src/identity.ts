@@ -97,3 +97,36 @@ export function ageOn(birthDate: string, onDate: string): number {
   if (m < bm || (m === bm && d < bd)) age -= 1;
   return age;
 }
+
+const HONORIFICS = new Set(['mst', 'mrs', 'mr', 'ms', 'miss']);
+
+function nameTokens(name: string): string[] {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z\s]/g, ' ')
+    .split(/\s+/)
+    .filter((t) => t.length > 1 && !HONORIFICS.has(t));
+}
+
+/**
+ * Whether an account title (as the bank/wallet reports it) belongs to the
+ * person on the CNIC: case, punctuation and honorifics are ignored, and the
+ * shorter name's words (at least two of them) must all appear in the longer
+ * one ("Shazia Bibi" ~ "SHAZIA BIBI MUNIR", but not "Shazia Akhtar" or "Shazia").
+ */
+export function namesMatch(a: string, b: string): boolean {
+  const left = nameTokens(a);
+  const right = nameTokens(b);
+  if (left.length === 0 || right.length === 0) return false;
+  const [shorter, longer] = left.length <= right.length ? [left, right] : [right, left];
+  // A lone first name is not enough to identify someone with a full name.
+  if (shorter.length === 1 && longer.length > 1) return false;
+  const pool = new Set(longer);
+  return shorter.every((t) => pool.has(t));
+}
+
+/** `03001234567` / IBAN / card → `•••• 4567` for lists and receipts. */
+export function maskAccount(value: string): string {
+  const digits = value.replace(/\s/g, '');
+  return `•••• ${digits.slice(-4)}`;
+}
