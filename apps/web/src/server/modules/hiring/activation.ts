@@ -8,7 +8,7 @@ import {
   type FollowUpMilestone,
 } from '@masi/core';
 import { schema, type Transaction } from '@masi/db';
-import { and, eq, inArray, isNull } from 'drizzle-orm';
+import { and, eq, inArray, isNull, notInArray } from 'drizzle-orm';
 import type { AppContext } from '../../context';
 import { notify } from '../../platform/notifications/notify';
 import { enqueue } from '../../platform/outbox';
@@ -103,6 +103,19 @@ export async function activate(
     .where(
       and(eq(pf.placementId, placement.id), eq(pf.installment, 2), eq(pf.status, 'scheduled')),
     );
+
+  if (placement.kind === 'replacement') {
+    // ④: the replacement request this placement answers is done.
+    await tx
+      .update(schema.replacementRequests)
+      .set({ status: 'fulfilled', resolvedAt: ctx.clock.now() })
+      .where(
+        and(
+          eq(schema.replacementRequests.newPlacementId, placement.id),
+          notInArray(schema.replacementRequests.status, ['fulfilled', 'resolved', 'cancelled']),
+        ),
+      );
+  }
 
   await releaseClashingCandidacies(tx, active);
   await payInviteBonus(tx, ctx, active);

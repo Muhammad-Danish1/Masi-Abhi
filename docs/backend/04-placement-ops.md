@@ -101,3 +101,59 @@ Substitutes are `bookings` with `kind = substitute`, `placement_id` and `date`
 | `POST /v1/admin/substitutes`                                                              | `attendance.manage` | assign a substitute                   |
 | `GET /v1/admin/bench`                                                                     | `bench.manage`      | a-bench                               |
 | `PUT /v1/admin/workers/:id/bench`                                                         | `bench.manage`      | put on / take off bench               |
+
+## Implementation notes
+
+Built in `apps/web/src/server/modules/placements/` (contracts in
+`packages/contracts/src/placements.ts`, money maths in `packages/core/src/placements.ts`).
+
+- **Attendance** (`attendance.ts`): `attendance_days` is the one record of each
+  working day: status, check-in/out, the household's 4-digit start code, notices,
+  tasks, extra work, leave and the substitute booking. Days are stored when first
+  touched (w-home, the 5-minute watch, the daily job); calendars show the days
+  ahead as projected `scheduled` rows. Check-in: tap within `checkInRadiusMeters`
+  when the household's location match is on, else the code or a selfie near the
+  house; after `lateAfterMinutes` it is `late`. The watch tells the household at 15
+  min (unless she sent "Late hoon" with an ETA, which buys her until the ETA + 15
+  min) and marks her absent at 30 min with a substitute offer.
+- **Leave** (`leave.ts`): planned leave (tomorrow to 60 days, working days only,
+  no overlaps) waits on the household; "Aaj nahi aa sakti" is recorded as same-day
+  leave. Each month's paid days (agreement terms, default 2) go to the first leave
+  days in that month; the rest cost salary/30. "Substitute bhejein" is stored on
+  the request; the household books the substitute from the day itself.
+- **Salary** (`salary.ts`, `money/purposes/salary.ts`): a month is worked out
+  live from the calendar and frozen on the 1st (or when paid on its last day, or
+  when the placement ends). Absences and unpaid leave cost salary/30; extra work
+  not paid in cash is added; household advances are recovered oldest first,
+  capped so the net is never negative. Paying moves the money through booking
+  escrow to her wallet with `creditWorker`, which first clears her dues and any
+  Masi Abhi advance qist. "Cash de diya" records `paid_cash`.
+- **Substitutes** (`substitutes.ts`): booking kind `substitute` with its own
+  handler. The nearest bench masi on shift that day (area, hours covered, L2+,
+  free, not blocked) gets the offer for `bench.responseMinutes`; a decline counts
+  against her standby pay, a lapse marks the shift missed; then the next bench
+  masi, then normal dispatch. Free on the plan's substitute days or while a
+  guarantee replacement is open (Masi Abhi pays her from `expense:promotions`
+  through the plan-discount path); otherwise hours × the service's hourly rate.
+  Staff can send a chosen masi (free, or paid in cash on the day).
+- **Bench** (`bench.ts`): verified L2+ masiyan opt in and set weekly hours and
+  areas; shifts are laid out a week ahead. Standby pay (`expense:standby`) is
+  paid the next day for each shift she stood by uncalled, unless her declines this
+  month exceed `declinesAllowedPerMonth`. a-bench shows one bench masi per 8–10
+  running placements per area.
+- **Replacement** (`replacements.ts`): only inside the guarantee (or on a plan
+  with unlimited replacement), one open at a time, owned by the hiring manager
+  with the 48 h promise. "Replace" ends her placement today (final month frozen),
+  opens a `replacement` placement for the same home, hours and salary, moves an
+  unpaid qist 2 across, and makes its trials free; the request is fulfilled when
+  the new placement starts. Its shortlist/trial progress shows on the request.
+- **Ending** (`ending.ts`): notice → last day in `noticeDays`; immediate → today
+  with that many days' salary added to the final statement. The guarantee stops,
+  pending leave is withdrawn, substitutes after the last day are cancelled and
+  refunded, qist 2 is waived before day 30, and the household rates her
+  (`ratings.placement_id`). `placements.daily` closes notices that have run out.
+- **Bonuses**: `worker.attendanceBonusPaisa` to every masi who worked last month
+  with no absence (`expense:bonuses`, once per month by ledger key).
+- **Not yet**: automatic withdrawal of salary to the masi's bank (it stays in her
+  wallet until she withdraws); welfare-call scheduling for live-in beyond ③'s
+  calls; an automatic replacement after three absences in a row (staff open it).

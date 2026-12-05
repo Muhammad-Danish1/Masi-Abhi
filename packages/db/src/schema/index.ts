@@ -10,4 +10,5 @@ export * from './workers';
 export * from './money';
 export * from './hiring';
 export * from './bookings';
+export * from './placement-ops';
 export * from './safety';

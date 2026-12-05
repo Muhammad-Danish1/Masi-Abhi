@@ -104,7 +104,12 @@ export async function trialPrice(
   const { pricing } = await ctx.settings.get();
   const service = placement.serviceId ? await serviceById(tx, placement.serviceId) : null;
   const feePaisa = service?.trialFeePaisa ?? DEFAULT_TRIAL_FEE_PAISA;
-  return quoteTrial({ feePaisa, platformFeePaisa: pricing.platformFeeTrialPaisa });
+  // A replacement's trials are part of the free replacement (④).
+  return quoteTrial({
+    feePaisa,
+    platformFeePaisa: pricing.platformFeeTrialPaisa,
+    free: placement.kind === 'replacement',
+  });
 }
 
 /** c-trial-book → c-checkout. */

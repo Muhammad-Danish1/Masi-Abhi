@@ -3,6 +3,7 @@ import { runDispatchTick } from '../modules/bookings/lifecycle';
 import { runHiringDaily, runSlaCheck } from '../modules/hiring/jobs';
 import { recoverDueAdvances } from '../modules/money/advances.service';
 import { expirePayments } from '../modules/money/payments.service';
+import { runAttendanceWatch, runPlacementsDaily } from '../modules/placements/jobs';
 import { qualifyReferrals } from '../modules/money/referrals.service';
 import { renewSubscriptions } from '../modules/money/subscriptions.service';
 import { deliverOutbox } from '../platform/outbox';
@@ -20,6 +21,8 @@ export const JOBS: Record<string, Job> = {
   'bookings.dispatch': (ctx) => runDispatchTick(ctx),
   'hiring.sla': (ctx) => runSlaCheck(ctx),
   'hiring.daily': (ctx) => runHiringDaily(ctx),
+  'placements.attendance': (ctx) => runAttendanceWatch(ctx),
+  'placements.daily': (ctx) => runPlacementsDaily(ctx),
   'payments.expire': (ctx) => expirePayments(ctx),
   'subscriptions.renew': (ctx) => renewSubscriptions(ctx),
   'advances.recover': (ctx) => recoverDueAdvances(ctx),

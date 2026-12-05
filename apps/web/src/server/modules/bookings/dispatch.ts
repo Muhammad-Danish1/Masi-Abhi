@@ -275,6 +275,14 @@ export async function sendOffers(
         params: { when: whenText(booking.scheduledStart), pay: formatRs(offer.payPaisa) },
         data: { screen: 'monthly_offer', offerId: offer.id, bookingId: booking.id },
       });
+    } else if (booking.kind === 'substitute') {
+      // w-bench: a household's masi is away today.
+      await notify(tx, {
+        userId: offer.workerId,
+        type: 'placement.substitute_offer',
+        params: { when: whenText(booking.scheduledStart), pay: formatRs(offer.payPaisa) },
+        data: { screen: 'job_request', offerId: offer.id, bookingId: booking.id },
+      });
     } else {
       await notify(tx, {
         userId: offer.workerId,

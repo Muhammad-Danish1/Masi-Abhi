@@ -580,3 +580,59 @@ export const PLACEMENT_END_REASONS = values(
   'other',
 );
 export type PlacementEndReason = (typeof PLACEMENT_END_REASONS)[number];
+
+// ─── ④ After placement ───────────────────────────────────────────────────────
+
+/** One scheduled working day of a monthly masi. */
+export const ATTENDANCE_STATUSES = values(
+  'scheduled',
+  'present',
+  'late',
+  'absent',
+  'leave',
+  'holiday',
+  'substituted',
+);
+export type AttendanceStatus = (typeof ATTENDANCE_STATUSES)[number];
+
+/** w-sheet-cancel-job "Aaj nahi aa sakti". */
+export const NOTICE_KINDS = values('sick', 'emergency', 'late');
+export type NoticeKind = (typeof NOTICE_KINDS)[number];
+
+export const LEAVE_REASONS = values('sick', 'wedding_funeral', 'home', 'other');
+export type LeaveReason = (typeof LEAVE_REASONS)[number];
+
+/** `planned` needs the household's approval; `same_day` is a notice they are told about. */
+export const LEAVE_KINDS = values('planned', 'same_day');
+export type LeaveKind = (typeof LEAVE_KINDS)[number];
+
+export const LEAVE_STATUSES = values('pending', 'approved', 'rejected', 'notified', 'cancelled');
+export type LeaveStatus = (typeof LEAVE_STATUSES)[number];
+
+/** Money the household lends its masi (recovered from her salary). */
+export const HOUSEHOLD_ADVANCE_METHODS = values('cash', 'app');
+export type HouseholdAdvanceMethod = (typeof HOUSEHOLD_ADVANCE_METHODS)[number];
+
+export const STATEMENT_STATUSES = values('open', 'due', 'paid', 'paid_cash');
+export type StatementStatus = (typeof STATEMENT_STATUSES)[number];
+
+export const BENCH_SHIFT_STATUSES = values('scheduled', 'on_duty', 'used', 'missed', 'off');
+export type BenchShiftStatus = (typeof BENCH_SHIFT_STATUSES)[number];
+
+export const REPLACEMENT_REASONS = values('worker_left', 'not_satisfied', 'absent_3_days');
+export type ReplacementReason = (typeof REPLACEMENT_REASONS)[number];
+
+export const REPLACEMENT_STATUSES = values(
+  'open',
+  'worker_contacted',
+  'shortlist_ready',
+  'trial_scheduled',
+  'fulfilled',
+  'resolved',
+  'cancelled',
+);
+export type ReplacementStatus = (typeof REPLACEMENT_STATUSES)[number];
+
+/** c-end-contract: a week's notice, or today with a week's salary in lieu. */
+export const END_MODES = values('notice', 'immediate');
+export type EndMode = (typeof END_MODES)[number];

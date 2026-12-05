@@ -2,6 +2,7 @@ import type { BookingKind } from '@masi/core';
 import type { Transaction } from '@masi/db';
 import type { AppContext } from '../../context';
 import { trialBookingHandler } from '../hiring/trials';
+import { substituteBookingHandler } from '../placements/substitutes';
 import type { BookingRow } from './repo';
 
 /** Why the masi a trial / substitute was meant for will not do it. */
@@ -33,6 +34,8 @@ export function kindHandler(kind: BookingKind): BookingKindHandler | null {
   switch (kind) {
     case 'trial':
       return trialBookingHandler;
+    case 'substitute':
+      return substituteBookingHandler;
     default:
       return null;
   }

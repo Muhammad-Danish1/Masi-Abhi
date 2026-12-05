@@ -8,3 +8,4 @@ export * as workers from './workers';
 export * as money from './money';
 export * as bookings from './bookings';
 export * as hiring from './hiring';
+export * as placements from './placements';

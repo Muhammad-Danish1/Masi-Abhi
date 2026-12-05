@@ -129,6 +129,9 @@ export async function createAgreement(
       .returning(),
   );
 
+  // A replacement carries over the fee of the placement it replaces (④).
+  if (placement.kind === 'replacement') return agreement;
+
   // Unpaid fees follow the latest terms.
   await tx
     .delete(pf)
