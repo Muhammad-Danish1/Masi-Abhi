@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@masi/ui-tokens/tokens.css';
+
+/*
+ * shadcn/ui theme mapped onto the Masi Abhi tokens (packages/ui-tokens).
+ * Note: shadcn's `accent` is its neutral hover surface — the Masi marigold
+ * brand colour is exposed separately as `marigold`.
+ */
+:root {
+  --radius: 14px;
+
+  --background: var(--masi-bg);
+  --foreground: var(--masi-ink);
+  --card: var(--masi-surface);
+  --card-foreground: var(--masi-ink);
+  --popover: var(--masi-surface);
+  --popover-foreground: var(--masi-ink);
+  --primary: var(--masi-primary);
+  --primary-foreground: var(--masi-white);
+  --secondary: var(--masi-primary-soft);
+  --secondary-foreground: var(--masi-primary);
+  --muted: var(--masi-fill);
+  --muted-foreground: var(--masi-muted);
+  --accent: var(--masi-fill2);
+  --accent-foreground: var(--masi-ink);
+  --destructive: var(--masi-danger2);
+  --border: var(--masi-line);
+  --input: var(--masi-line);
+  --ring: var(--masi-primary);
+
+  --chart-1: var(--masi-chart1);
+  --chart-2: var(--masi-chart2);
+  --chart-3: var(--masi-chart3);
+
+  --sidebar: var(--masi-sidebar);
+  --sidebar-foreground: var(--masi-sidebar-ink);
+  --sidebar-primary: var(--masi-sidebar2);
+  --sidebar-primary-foreground: var(--masi-white);
+  --sidebar-accent: var(--masi-sidebar2);
+  --sidebar-accent-foreground: var(--masi-white);
+  --sidebar-border: var(--masi-sidebar2);
+  --sidebar-ring: var(--masi-accent);
+}
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans Variable', var(--masi-font-sans), system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Masi brand + status colours */
+  --color-primary-soft: var(--masi-primary-soft);
+  --color-primary-tint: var(--masi-primary-tint);
+  --color-marigold: var(--masi-accent);
+  --color-marigold-soft: var(--masi-accent-soft);
+  --color-marigold-ink: var(--masi-accent-ink);
+  --color-success: var(--masi-success);
+  --color-success-soft: var(--masi-success-soft);
+  --color-success-ink: var(--masi-success-ink);
+  --color-danger: var(--masi-danger);
+  --color-danger-soft: var(--masi-danger-soft);
+  --color-info: var(--masi-info);
+  --color-info-soft: var(--masi-info-soft);
+  --color-faint: var(--masi-faint);
+  --color-line-2: var(--masi-line2);
+  --color-table-head: var(--masi-table-head);
+
+  --radius-sm: var(--masi-radius-sm);
+  --radius-md: var(--masi-radius-md);
+  --radius-lg: var(--masi-radius-lg);
+  --radius-xl: var(--masi-radius-lg);
+  --radius-2xl: var(--masi-radius-xl);
+  --radius-3xl: var(--masi-radius-xxl);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-weight: 500;
+  }
+}

@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Exact versions keep web, mobile and CI on the same dependency graph.
+savePrefix: ''
+
+# Packages allowed to run install scripts (pnpm blocks all others).
+onlyBuiltDependencies:
+  - esbuild
