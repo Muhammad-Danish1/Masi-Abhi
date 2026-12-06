@@ -1,6 +1,9 @@
 import { en } from './locales/en';
 import { ur } from './locales/ur';
 import { urLatn, type Catalog } from './locales/ur-Latn';
+import { reasonsEn } from './reasons/en';
+import { reasonsUr } from './reasons/ur';
+import { reasonsUrLatn, type ReasonKey } from './reasons/ur-Latn';
 
 export type Language = 'ur-Latn' | 'en' | 'ur';
 
@@ -41,4 +44,18 @@ export function translate(
   return template.replace(/\{\{(\w+)\}\}/g, (_, name: string) =>
     String(values[name] ?? `{{${name}}}`),
   );
+}
+
+/** Messages for API error reasons, per language (same keys in each). */
+export const reasonCatalogs: Record<Language, Record<ReasonKey, string>> = {
+  'ur-Latn': reasonsUrLatn,
+  en: reasonsEn,
+  ur: reasonsUr,
+};
+export type { ReasonKey };
+
+/** The user-facing message for an API error reason, or undefined when there is none. */
+export function reasonMessage(language: Language, reason: string): string | undefined {
+  const key = reason as ReasonKey;
+  return reasonCatalogs[language][key] ?? reasonCatalogs[DEFAULT_LANGUAGE][key];
 }

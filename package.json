@@ -1,7 +1,7 @@
 {
   "name": "masi-abhi",
   "private": true,
-  "description": "Masi Abhi — verified domestic workers for Lahore: customer + worker mobile app, admin dashboard and API.",
+  "description": "Masi Abhi \u2014 verified domestic workers for Lahore: customer + worker mobile app, admin dashboard and API.",
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=22.12"
@@ -16,8 +16,8 @@
     "format:check": "prettier --check .",
     "db:generate": "pnpm --filter @masi/db db:generate",
     "db:migrate": "pnpm --filter @masi/db db:migrate",
-    "db:seed": "pnpm --filter @masi/db db:seed",
-    "db:reset": "pnpm --filter @masi/db db:reset",
+    "db:seed": "pnpm --filter @masi/web db:seed",
+    "db:reset": "pnpm --filter @masi/web db:reset",
     "tokens:css": "pnpm --filter @masi/ui-tokens build:css"
   },
   "devDependencies": {

@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import type { AppContext } from '../context';
+import { registerDevRoutes } from '../dev/routes';
 import { AppError } from './errors';
 import { registerRoutes } from './routes';
 import type { AppEnv } from './types';
@@ -37,5 +38,7 @@ export function createApp(ctx: AppContext): Hono<AppEnv> {
   );
 
   registerRoutes(app);
+  const local = ctx.config.environment === 'local' || ctx.config.environment === 'test';
+  if (ctx.dev && local) registerDevRoutes(app);
   return app;
 }

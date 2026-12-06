@@ -17,6 +17,14 @@ export interface ApiClientOptions {
   /** Validate responses against the contract (recommended in development). */
   validateResponses?: boolean;
   fetch?: typeof fetch;
+  /** Abort a request after this long (slow network); throws `network.timeout`. Default: none. */
+  timeoutMs?: number;
+  /**
+   * Called once when the API answers 401 with an expired/invalid token. Return
+   * a fresh access token to retry the request with it, or null to give up
+   * (the 401 is then thrown and the app signs out).
+   */
+  refreshAccessToken?: () => Promise<string | null>;
 }
 
 export class ApiError extends Error {
@@ -68,20 +76,42 @@ export function createApiClient(options: ApiClientOptions) {
       (hasBody ? '' : toQuery(input));
 
     const headers: Record<string, string> = { Accept: 'application/json', ...options.headers?.() };
-    const token = await options.getAccessToken?.();
-    if (token) headers.Authorization = `Bearer ${token}`;
     if (hasBody) headers['Content-Type'] = 'application/json';
     if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
 
-    let response: Response;
-    try {
-      response = await doFetch(url, {
-        method: endpoint.method,
-        headers,
-        body: hasBody ? JSON.stringify(input ?? {}) : undefined,
-      });
-    } catch (cause) {
-      throw new ApiError(0, 'network', 'Internet nahi chal raha', undefined, cause);
+    const send = async (token: string | null | undefined): Promise<Response> => {
+      const controller = options.timeoutMs ? new AbortController() : undefined;
+      const timer = controller
+        ? setTimeout(() => controller.abort(), options.timeoutMs)
+        : undefined;
+      try {
+        return await doFetch(url, {
+          method: endpoint.method,
+          headers: token ? { ...headers, Authorization: `Bearer ${token}` } : headers,
+          body: hasBody ? JSON.stringify(input ?? {}) : undefined,
+          signal: controller?.signal,
+        });
+      } catch (cause) {
+        if (controller?.signal.aborted) {
+          throw new ApiError(0, 'network', 'Request timed out', 'network.timeout', cause);
+        }
+        throw new ApiError(0, 'network', 'Internet nahi chal raha', 'network.offline', cause);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    };
+
+    let response = await send(await options.getAccessToken?.());
+    if (response.status === 401 && options.refreshAccessToken) {
+      const reason = await response
+        .clone()
+        .json()
+        .then((b: unknown) => (b as { error?: { reason?: string } } | null)?.error?.reason)
+        .catch(() => undefined);
+      if (reason === 'auth.invalid_token') {
+        const fresh = await options.refreshAccessToken();
+        if (fresh) response = await send(fresh);
+      }
     }
 
     const body: unknown = response.status === 204 ? null : await response.json().catch(() => null);

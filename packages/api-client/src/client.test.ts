@@ -76,4 +76,77 @@ describe('api client', () => {
       reason: 'fee.not_due',
     });
   });
+
+  it('times out slow requests as network.timeout', async () => {
+    const fetchMock = vi.fn(
+      (_url: string | URL | Request, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
+        }),
+    );
+    const client = createApiClient({
+      baseUrl: 'https://x.test/api',
+      fetch: fetchMock,
+      timeoutMs: 20,
+    });
+    await expect(client.call(getThing, { params: { thingId: '1' } })).rejects.toMatchObject({
+      code: 'network',
+      reason: 'network.timeout',
+    });
+  });
+
+  it('marks a failed fetch as network.offline', async () => {
+    const client = createApiClient({
+      baseUrl: 'https://x.test/api',
+      fetch: vi.fn(async () => {
+        throw new TypeError('Network request failed');
+      }),
+    });
+    await expect(client.call(getThing, { params: { thingId: '1' } })).rejects.toMatchObject({
+      code: 'network',
+      reason: 'network.offline',
+    });
+  });
+
+  it('refreshes an expired token once and retries', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse(401, {
+          error: { code: 'unauthorized', message: 'expired', reason: 'auth.invalid_token' },
+        }),
+      )
+      .mockResolvedValueOnce(jsonResponse(200, { id: '1' }));
+    const refresh = vi.fn(async () => 'fresh');
+    const client = createApiClient({
+      baseUrl: 'https://x.test/api',
+      getAccessToken: () => 'stale',
+      refreshAccessToken: refresh,
+      fetch: fetchMock,
+    });
+    await expect(client.call(getThing, { params: { thingId: '1' } })).resolves.toEqual({ id: '1' });
+    expect(refresh).toHaveBeenCalledTimes(1);
+    const second = fetchMock.mock.calls[1] as unknown as [string, RequestInit];
+    expect((second[1].headers as Record<string, string>).Authorization).toBe('Bearer fresh');
+  });
+
+  it('gives up when the refresh fails (signed out)', async () => {
+    const fetchMock = vi.fn(async () =>
+      jsonResponse(401, {
+        error: { code: 'unauthorized', message: 'expired', reason: 'auth.invalid_token' },
+      }),
+    );
+    const client = createApiClient({
+      baseUrl: 'https://x.test/api',
+      getAccessToken: () => 'stale',
+      refreshAccessToken: async () => null,
+      fetch: fetchMock,
+    });
+    const error = await client
+      .call(getThing, { params: { thingId: '1' } })
+      .catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(ApiError);
+    expect(error).toMatchObject({ status: 401, reason: 'auth.invalid_token' });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
 });

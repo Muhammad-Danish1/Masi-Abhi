@@ -7,6 +7,11 @@ const config = [
   ...nextCoreWebVitals,
   ...nextTypescript,
   ...base,
+  {
+    // Seed data is fixture code, like the test factories.
+    files: ['scripts/seed/**/*.ts'],
+    rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
+  },
 ];
 
 export default config;

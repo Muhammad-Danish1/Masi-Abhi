@@ -14,6 +14,8 @@ export interface SentMessage {
   text: string;
   template?: string;
   params?: Record<string, string>;
+  /** When the fake "sent" it (dev SMS inbox). */
+  at?: Date;
 }
 
 export interface FakeProviders extends Providers {
@@ -169,19 +171,31 @@ export function createFakeProviders(clock: Clock): FakeProviders {
     },
     messaging: {
       async sms(to, text) {
-        sent.messages.push({ channel: 'sms', to, text });
+        sent.messages.push({ channel: 'sms', to, text, at: clock.now() });
         return { messageId: id() };
       },
       async whatsapp(to, template, params) {
-        sent.messages.push({ channel: 'whatsapp', to, text: template, template, params });
+        sent.messages.push({
+          channel: 'whatsapp',
+          to,
+          text: template,
+          template,
+          params,
+          at: clock.now(),
+        });
         return { messageId: id() };
       },
       async voice(to, text) {
-        sent.messages.push({ channel: 'voice', to, text });
+        sent.messages.push({ channel: 'voice', to, text, at: clock.now() });
         return { messageId: id() };
       },
       async email(to, subject, body) {
-        sent.messages.push({ channel: 'email', to, text: `${subject}\n\n${body}` });
+        sent.messages.push({
+          channel: 'email',
+          to,
+          text: `${subject}\n\n${body}`,
+          at: clock.now(),
+        });
         return { messageId: id() };
       },
       parseInbound(headers, body) {

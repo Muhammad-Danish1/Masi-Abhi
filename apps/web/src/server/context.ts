@@ -1,5 +1,6 @@
 import type { Clock } from '@masi/core';
 import type { Database } from '@masi/db';
+import type { DevTools } from './dev/routes';
 import type { Authenticator } from './http/principal';
 import type { Logger } from './logger';
 import type { DataCrypto } from './platform/crypto';
@@ -42,6 +43,8 @@ export interface AppContext {
    * this to Next's `after()`; tests run it on demand.
    */
   defer(task: () => Promise<unknown>): void;
+  /** Local/test only: dev sign-in, fake-provider inbox and disk storage (`/api/dev/*`). */
+  dev?: DevTools;
 }
 
 export function configFor(
