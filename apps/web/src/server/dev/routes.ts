@@ -38,6 +38,9 @@ export function registerDevRoutes(app: Hono<AppEnv>): void {
       input.phone,
       `Masi Abhi: aap ka code ${dev.DEV_OTP} hai. Yeh code kisi ko na batayein.`,
     );
+    if (input.whatsapp) {
+      await fakes.messaging.whatsapp(input.phone, 'auth_otp', { code: dev.DEV_OTP });
+    }
     return { sent: true as const, resendInSeconds: OTP_RESEND_SECONDS };
   });
 

@@ -42,6 +42,13 @@ describe('dev phone sign-in (Supabase Auth stand-in)', () => {
     expect(again.userId).toBe(session.userId);
   });
 
+  it('also sends the code on WhatsApp when asked', async () => {
+    const api = h.as(null);
+    await api.call(dev.sendOtp, { input: { phone: '0321 7654321', whatsapp: true } });
+    const inbox = await api.call(dev.listMessages, { input: { to: '03217654321' } });
+    expect(inbox.items.map((m) => m.channel).sort()).toEqual(['sms', 'whatsapp']);
+  });
+
   it('rejects a wrong code and a blocked number', async () => {
     const api = h.as(null);
     const wrong = await rejection(

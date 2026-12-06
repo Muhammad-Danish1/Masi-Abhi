@@ -27,7 +27,11 @@ export const sendOtp = endpoint({
   method: 'POST',
   path: '/dev/auth/otp',
   audience: 'public',
-  input: z.object({ phone: s.phone }),
+  input: z.object({
+    phone: s.phone,
+    /** c-login "Code WhatsApp pe bhi bhejein": also send it on WhatsApp. */
+    whatsapp: z.boolean().default(false),
+  }),
   output: z.object({ sent: z.literal(true), resendInSeconds: z.int() }),
   summary: 'Dev stand-in for supabase.auth.signInWithOtp — "sends" the fixed code by SMS.',
 });

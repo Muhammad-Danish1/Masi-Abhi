@@ -1,6 +1,7 @@
 import type { ReasonKey } from './ur-Latn';
 
 export const reasonsEn: Record<ReasonKey, string> = {
+  'account.has_blockers': 'Settle what’s outstanding first, then the account can be deleted.',
   'address.not_found': 'This address could not be found — it may have been removed.',
   'advance.decided': 'This request has already been decided.',
   'advance.future': 'Choose today or an earlier day.',

@@ -1,3 +1,4 @@
+import { m1En } from './m1/en';
 import type { Catalog } from './ur-Latn';
 
 export const en: Catalog = {
@@ -47,6 +48,7 @@ export const en: Catalog = {
     banner: 'You are offline — showing saved data',
     body: 'Check your WiFi or mobile data, then try again.',
   },
+  ...m1En,
   errors: {
     title: 'Something went wrong',
     timeout: 'The network is very slow. Please try again.',

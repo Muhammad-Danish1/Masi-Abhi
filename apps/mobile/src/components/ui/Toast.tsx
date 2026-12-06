@@ -1,5 +1,14 @@
 import { CircleAlert, CircleCheck, Info, type LucideIcon } from 'lucide-react-native';
-import { createContext, use, useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { Animated, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, radius, type ColorToken } from '@/theme';
@@ -38,6 +47,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     },
     [opacity],
   );
+  // No toast timer may outlive the provider.
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
+
   const value = useMemo(() => ({ show }), [show]);
 
   return (

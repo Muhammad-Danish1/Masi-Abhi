@@ -4,6 +4,7 @@
  * Roman Urdu defines the keys; en and ur must have the same ones.
  */
 export const reasonsUrLatn = {
+  'account.has_blockers': 'Pehle baqi hisaab saaf karein, phir account delete ho sakta hai.',
   'address.not_found': 'Yeh pata ab maujood nahi. List refresh karein.',
   'advance.decided': 'Is darkhwast ka faisla ho chuka hai.',
   'advance.future': 'Aaj ya pichla din chunein.',

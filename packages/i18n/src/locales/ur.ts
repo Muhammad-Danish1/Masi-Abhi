@@ -1,3 +1,4 @@
+import { m1Ur } from './m1/ur';
 import type { Catalog } from './ur-Latn';
 
 export const ur: Catalog = {
@@ -47,6 +48,7 @@ export const ur: Catalog = {
     banner: 'آپ آف لائن ہیں — پرانا ڈیٹا دکھ رہا ہے',
     body: 'اپنا وائی فائی یا موبائل ڈیٹا چیک کریں، پھر دوبارہ کوشش کریں۔',
   },
+  ...m1Ur,
   errors: {
     title: 'کچھ غلط ہو گیا',
     timeout: 'نیٹ ورک بہت سست ہے۔ دوبارہ کوشش کریں۔',

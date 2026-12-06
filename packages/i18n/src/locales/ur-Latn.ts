@@ -1,3 +1,4 @@
+import { m1UrLatn } from './m1/ur-Latn';
 /**
  * Roman Urdu — the default app language. This catalog defines the keys;
  * `en` and `ur` must provide every key (enforced by the type below).
@@ -49,6 +50,7 @@ export const urLatn = {
     banner: 'Aap offline hain — purana data dikh raha hai',
     body: 'Apna WiFi ya mobile data check karein, phir dobara koshish karein.',
   },
+  ...m1UrLatn,
   errors: {
     title: 'Kuch ghalat ho gaya',
     timeout: 'Network bohat slow hai. Dobara koshish karein.',

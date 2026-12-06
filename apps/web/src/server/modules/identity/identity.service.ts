@@ -1,7 +1,7 @@
 import { DEFAULT_SETTINGS, type Language } from '@masi/core';
 import { schema } from '@masi/db';
 import type { UserPrefs } from '@masi/db/schema';
-import { and, asc, count, desc, eq, isNull, ne } from 'drizzle-orm';
+import { and, asc, count, desc, eq, isNull, ne, sql } from 'drizzle-orm';
 import type { AppContext } from '../../context';
 import { conflict, forbidden, notFound, precondition } from '../../http/errors';
 import type { Principal } from '../../http/principal';
@@ -275,7 +275,14 @@ export async function joinWaitlist(
 
 // ─── App config ──────────────────────────────────────────────────────────────
 
-const CITIES = [{ code: 'lahore', name: 'Lahore', live: true }];
+/** Lahore is live; the rest show "jald aa raha hai" and take waitlist sign-ups. */
+const CITIES = [
+  { code: 'lahore', name: 'Lahore', live: true },
+  { code: 'karachi', name: 'Karachi', live: false },
+  { code: 'islamabad', name: 'Islamabad', live: false },
+  { code: 'rawalpindi', name: 'Rawalpindi', live: false },
+  { code: 'faisalabad', name: 'Faisalabad', live: false },
+];
 
 export async function appConfig(ctx: AppContext) {
   const settings = await ctx.settings.get().catch(() => DEFAULT_SETTINGS);
@@ -285,6 +292,13 @@ export async function appConfig(ctx: AppContext) {
       name: schema.areas.name,
       status: schema.areas.status,
       instantEnabled: schema.areas.instantEnabled,
+      // Where the app centres the map when the area is picked from search (c-address).
+      lat: sql<
+        number | null
+      >`extensions.st_y(extensions.st_centroid(${schema.areas.boundary}::extensions.geometry))`,
+      lng: sql<
+        number | null
+      >`extensions.st_x(extensions.st_centroid(${schema.areas.boundary}::extensions.geometry))`,
     })
     .from(schema.areas)
     .where(ne(schema.areas.status, 'paused'))
@@ -298,7 +312,14 @@ export async function appConfig(ctx: AppContext) {
       safety: settings.app.safetyHelpline,
     },
     supportHours: settings.app.supportHours,
+    pricing: {
+      fairRatePerHourPaisa: settings.pricing.fairRatePerHourPaisa,
+      salaryRoundingPaisa: settings.pricing.salaryRoundingPaisa,
+    },
     cities: CITIES,
-    areas,
+    areas: areas.map(({ lat, lng, ...area }) => ({
+      ...area,
+      center: lat === null || lng === null ? null : { lat: Number(lat), lng: Number(lng) },
+    })),
   };
 }

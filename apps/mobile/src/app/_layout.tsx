@@ -3,6 +3,8 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Gate } from '@/components/app/Gate';
+import { OfflineBanner } from '@/components/app/OfflineBanner';
 import { AppProviders } from '@/providers/AppProviders';
 import { colors } from '@/theme';
 import { fontAssets } from '@/theme/fontAssets';
@@ -23,6 +25,8 @@ export default function RootLayout() {
     <AppProviders>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
+      <Gate />
+      <OfflineBanner />
     </AppProviders>
   );
 }

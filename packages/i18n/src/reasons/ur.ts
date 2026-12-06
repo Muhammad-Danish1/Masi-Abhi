@@ -1,6 +1,7 @@
 import type { ReasonKey } from './ur-Latn';
 
 export const reasonsUr: Record<ReasonKey, string> = {
+  'account.has_blockers': 'پہلے باقی حساب صاف کریں، پھر اکاؤنٹ ڈیلیٹ ہو سکتا ہے۔',
   'address.not_found': 'یہ پتہ اب موجود نہیں۔ فہرست ریفریش کریں۔',
   'advance.decided': 'اس درخواست کا فیصلہ ہو چکا ہے۔',
   'advance.future': 'آج یا پچھلا دن چنیں۔',

@@ -27,7 +27,14 @@ describe('app config', () => {
     const config = await h.as(null).call(identity.getAppConfig);
     expect(config.minVersion).toBe('1.0.0');
     expect(config.maintenance).toBe(false);
+    expect(config.pricing).toEqual({ fairRatePerHourPaisa: 19_200, salaryRoundingPaisa: 50_000 });
     expect(config.areas).toContainEqual(expect.objectContaining({ id: area.id, status: 'live' }));
+    const listed = config.areas.find((a) => a.id === area.id);
+    expect(listed?.center?.lat).toBeCloseTo(DHA5.lat, 3);
+    expect(listed?.center?.lng).toBeCloseTo(DHA5.lng, 3);
+    // Lahore is live; other cities are listed for the waitlist.
+    expect(config.cities.filter((c) => c.live).map((c) => c.code)).toEqual(['lahore']);
+    expect(config.cities.length).toBeGreaterThan(1);
   });
 });
 
