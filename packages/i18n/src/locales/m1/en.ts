@@ -302,6 +302,9 @@ export const m1En: M1Catalog = {
   maintenance: {
     title: 'Back shortly',
     body: 'We’re improving the app. Please try again shortly.',
+    retry: 'Check again',
+    call: 'Call the helpline',
+    safety: 'Emergency? Safety team: {{phone}}',
   },
   tasks: {
     jharu_pocha: 'Sweep & mop',

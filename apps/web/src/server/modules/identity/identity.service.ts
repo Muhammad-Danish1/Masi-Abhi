@@ -276,7 +276,7 @@ export async function joinWaitlist(
 // ─── App config ──────────────────────────────────────────────────────────────
 
 /** Lahore is live; the rest show "jald aa raha hai" and take waitlist sign-ups. */
-const CITIES = [
+export const CITIES = [
   { code: 'lahore', name: 'Lahore', live: true },
   { code: 'karachi', name: 'Karachi', live: false },
   { code: 'islamabad', name: 'Islamabad', live: false },

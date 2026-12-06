@@ -19,6 +19,25 @@ const rejection = (promise: Promise<unknown>) =>
     (error: unknown) => error as ApiError,
   );
 
+describe('staff password reset (Supabase stand-in)', () => {
+  it('emails active staff only, and answers the same for unknown emails', async () => {
+    const api = h.as(null);
+    const member = await h.factories.staff('support_agent', { email: 'reset.me@masiabhi.pk' });
+    expect(member).toBeTruthy();
+    await expect(
+      api.call(dev.staffPasswordReset, { input: { email: 'Reset.Me@masiabhi.pk' } }),
+    ).resolves.toEqual({ ok: true });
+    await expect(
+      api.call(dev.staffPasswordReset, { input: { email: 'nobody@masiabhi.pk' } }),
+    ).resolves.toEqual({ ok: true });
+    const inbox = await api.call(dev.listMessages, { input: { to: 'reset.me@masiabhi.pk' } });
+    expect(inbox.items).toHaveLength(1);
+    expect(inbox.items[0]).toMatchObject({ channel: 'email' });
+    const none = await api.call(dev.listMessages, { input: { to: 'nobody@masiabhi.pk' } });
+    expect(none.items).toHaveLength(0);
+  });
+});
+
 describe('dev phone sign-in (Supabase Auth stand-in)', () => {
   it('sends the code by fake SMS, verifies it and issues a working session', async () => {
     const api = h.as(null);

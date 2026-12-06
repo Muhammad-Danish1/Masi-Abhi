@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { identity, workers } from '@masi/contracts';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import LanguageScreen from '@/app/(public)/language';
@@ -70,5 +71,13 @@ describe('c-language', () => {
       prefs: { voiceHelp: true },
     });
     expect(await screen.findByText('Choose your language')).toBeTruthy();
+  });
+
+  it('moves a first-time visitor on to the intro', async () => {
+    await renderScreen(<LanguageScreen />, { signedIn: false });
+    await fireEvent.press(screen.getByTestId('language-ur'));
+    await fireEvent.press(screen.getByTestId('language-continue'));
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith('/intro'));
+    expect(callsTo(identity.updateSettings)).toHaveLength(0);
   });
 });

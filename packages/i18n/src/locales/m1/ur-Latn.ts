@@ -301,6 +301,9 @@ export const m1UrLatn = {
   maintenance: {
     title: 'Thori der mein wapas',
     body: 'Hum app behtar kar rahe hain. Thori der baad dobara kholein.',
+    retry: 'Dobara check karein',
+    call: 'Helpline call karein',
+    safety: 'Emergency? Safety team: {{phone}}',
   },
   tasks: {
     jharu_pocha: 'Jharu & pocha',

@@ -1,0 +1,12 @@
+# Module ①, worker: sign in as an approved masi, profile and settings.
+appId: pk.masiabhi.app
+env:
+  PHONE: '3012345678'
+---
+- runFlow: ../shared/signin.yaml
+- extendedWaitUntil:
+    visible: Profile
+    timeout: 20000
+- tapOn: Profile
+- assertVisible: Shazia Bibi
+- takeScreenshot: e-w-profile

@@ -28,6 +28,8 @@ export function registerStaffRoutes(app: Hono<AppEnv>): void {
     svc.revealPhone(ctx, principal, params.userId, input.reason),
   );
 
+  route(app, staff.listIntegrations, ({ ctx }) => svc.listIntegrations(ctx));
+  route(app, staff.getPricing, async ({ ctx }) => (await ctx.settings.get()).pricing);
   route(app, staff.getSettings, ({ ctx }) => ctx.settings.get());
   route(app, staff.updateSettings, ({ ctx, principal, input }) =>
     svc.updateSettings(ctx, principal, input as Record<string, Record<string, unknown>>),

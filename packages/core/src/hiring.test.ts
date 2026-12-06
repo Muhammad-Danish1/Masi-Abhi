@@ -4,6 +4,7 @@ import {
   hiringLevel,
   matchScore,
   monthlySalary,
+  monthlySalaryTiers,
   placementFeeInstallments,
   quoteTrial,
   schedulesOverlap,
@@ -128,5 +129,21 @@ describe('trial price', () => {
       totalPaisa: 0,
       workerPayTotalPaisa: 150_000,
     });
+  });
+});
+
+describe('monthlySalaryTiers', () => {
+  it('lists part-time, full day and live-in at the fair rate plus the add-on', () => {
+    const pricing = { fairRatePerHourPaisa: 19_200, salaryRoundingPaisa: 50_000 };
+    const none = { code: 'safai', monthlyAddonPaisa: { partTime: 0, fullDay: 0, liveIn: 0 } };
+    expect(monthlySalaryTiers(none, pricing)).toEqual({
+      partTime: 1_500_000,
+      fullDay: 4_000_000,
+      liveIn: 4_000_000,
+    });
+    const cook = { code: 'khana', monthlyAddonPaisa: { partTime: 300_000, fullDay: 500_000, liveIn: 500_000 } };
+    const tiers = monthlySalaryTiers(cook, pricing);
+    expect(tiers.partTime).toBeGreaterThan(1_500_000);
+    expect(tiers.fullDay).toBeGreaterThan(4_000_000);
   });
 });

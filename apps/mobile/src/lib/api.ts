@@ -1,8 +1,8 @@
 import { createApiClient } from '@masi/api-client';
-import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import { env } from './env';
 import { sessionStore } from './session';
+import { APP_VERSION } from './version';
 
 let language = 'ur-Latn';
 /** The i18n provider keeps this in step so the API speaks the user's language. */
@@ -21,7 +21,7 @@ export const api = createApiClient({
   timeoutMs: 20_000,
   headers: () => ({
     'Accept-Language': language,
-    'X-App-Version': Constants.expoConfig?.version ?? '0.0.0',
+    'X-App-Version': APP_VERSION ?? 'unknown',
     'X-Platform': Platform.OS,
   }),
   validateResponses: __DEV__,

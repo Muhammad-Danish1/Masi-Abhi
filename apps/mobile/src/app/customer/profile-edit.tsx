@@ -12,6 +12,8 @@ export default function ProfileEditScreen() {
   const c = me.data?.customer;
   return (
     <ProfileForm
+      // Opened cold (deep link, restart) the profile arrives after the first render.
+      key={c ? 'loaded' : 'loading'}
       header={<AppBar title={t('profile.editTitle')} />}
       initial={c ? { fullName: c.fullName, email: c.email, photoUrl: c.photoUrl } : undefined}
       submitLabel={t('common.save')}

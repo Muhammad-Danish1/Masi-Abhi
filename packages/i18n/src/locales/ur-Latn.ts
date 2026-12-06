@@ -34,7 +34,7 @@ export const urLatn = {
     worker: 'Main kaam dhoond rahi hoon',
   },
   placeholder: {
-    comingSoon: 'Yeh screen Phase 4 mein banegi',
+    comingSoon: 'Yeh hissa jald aa raha hai',
   },
   calendar: {
     mon: 'Pir',

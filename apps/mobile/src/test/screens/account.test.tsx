@@ -5,6 +5,7 @@ import { AddressEditor } from '@/components/app/AddressEditor';
 import { Gate } from '@/components/app/Gate';
 import AcceptPolicies from '@/app/legal/accept';
 import AddressesScreen from '@/app/customer/addresses/index';
+import ProfileEditScreen from '@/app/customer/profile-edit';
 import CustomerSettings from '@/app/customer/settings';
 import { sessionStore } from '@/lib/session';
 import { apiError, callsTo, onCall } from '@/test/api';
@@ -172,5 +173,12 @@ describe('gate', () => {
     await renderScreen(<Gate />);
     await waitFor(() => expect(callsTo(identity.getMe)).toHaveLength(1));
     expect(router.replace).not.toHaveBeenCalled();
+  });
+});
+
+describe('c-profile edit', () => {
+  it('fills in the saved name even when opened before the profile has loaded', async () => {
+    await renderScreen(<ProfileEditScreen />);
+    expect(await screen.findByDisplayValue(meFixture().customer?.fullName ?? '')).toBeTruthy();
   });
 });

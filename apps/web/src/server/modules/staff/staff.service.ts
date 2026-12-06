@@ -1,11 +1,12 @@
 import {
+  STAFF_ROLE_LABELS,
   DEFAULT_ROLE_PERMISSIONS,
   type Permission,
   type SettingsSection,
   type StaffRole,
 } from '@masi/core';
 import { schema, type Executor } from '@masi/db';
-import type { staff } from '@masi/contracts';
+import { staff } from '@masi/contracts';
 import { and, count, desc, eq, gte, ilike, isNull, lte, or } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import type { z } from 'zod';
@@ -14,6 +15,7 @@ import type { AppContext } from '../../context';
 import { AppError, conflict, forbidden, notFound, precondition } from '../../http/errors';
 import type { Principal } from '../../http/principal';
 import { audit } from '../../platform/audit';
+import { maskIp } from '../../platform/request-scope';
 import { enqueue } from '../../platform/outbox';
 import { NOTIFICATIONS } from '../../platform/notifications/catalog';
 import { firstRow } from '../../platform/rows';
@@ -21,15 +23,7 @@ import { inTransaction } from '../../platform/tx';
 
 const INVITE_TTL_MS = 48 * 60 * 60 * 1000;
 
-const ROLE_LABELS: Record<StaffRole, string> = {
-  super_admin: 'Super admin',
-  operations_manager: 'Operations manager',
-  hiring_manager: 'Hiring manager',
-  verification: 'Verification officer',
-  support_agent: 'Support agent',
-  safety: 'Safety officer',
-  finance: 'Finance',
-};
+const ROLE_LABELS = STAFF_ROLE_LABELS;
 
 type StaffMember = z.infer<typeof staff.staffMember>;
 
@@ -316,6 +310,7 @@ export async function listAuditLogs(
       entityId: log.entityId,
       summary: log.summary,
       metadata: log.metadata,
+      ip: maskIp(log.ip),
       createdAt: log.createdAt.toISOString(),
     })),
     page: input.page,
@@ -404,48 +399,56 @@ async function patchSettings(
   patch: Partial<Record<SettingsSection, Record<string, unknown> | undefined>>,
   action: string,
 ) {
+  return inTransaction(ctx, (tx) => applySettingsPatch(ctx, tx, principal, patch, action));
+}
+
+/**
+ * Merges a settings patch inside the caller's transaction (validated against
+ * the schema, audited with before/after). Used by settings, pricing and the
+ * catalog publish.
+ */
+export async function applySettingsPatch(
+  ctx: AppContext,
+  tx: Executor,
+  principal: Principal,
+  patch: Partial<Record<SettingsSection, Record<string, unknown> | undefined>>,
+  action: string,
+) {
   const sections = (Object.keys(patch) as SettingsSection[]).filter((k) => patch[k]);
-  return inTransaction(ctx, async (tx) => {
-    const current = await ctx.settings.get();
-    ctx.settings.invalidate();
-    let result = current;
-    for (const section of sections) {
-      const merged = { ...current[section], ...patch[section] };
-      try {
-        result = await ctx.settings.update(tx, section, merged as never, principal.userId);
-      } catch (error) {
-        if (error instanceof Error && 'issues' in error) {
-          throw new AppError(
-            'validation_failed',
-            `Invalid ${section} settings`,
-            'settings.invalid',
-            {
-              issues: (error as { issues: { path: PropertyKey[]; message: string }[] }).issues.map(
-                (i) => ({
-                  path: [section, ...i.path].join('.'),
-                  message: i.message,
-                }),
-              ),
-            },
-          );
-        }
-        throw error;
+  const current = await ctx.settings.get();
+  ctx.settings.invalidate();
+  let result = current;
+  for (const section of sections) {
+    const merged = { ...current[section], ...patch[section] };
+    try {
+      result = await ctx.settings.update(tx, section, merged as never, principal.userId);
+    } catch (error) {
+      if (error instanceof Error && 'issues' in error) {
+        throw new AppError('validation_failed', `Invalid ${section} settings`, 'settings.invalid', {
+          issues: (error as { issues: { path: PropertyKey[]; message: string }[] }).issues.map(
+            (i) => ({
+              path: [section, ...i.path].join('.'),
+              message: i.message,
+            }),
+          ),
+        });
       }
+      throw error;
     }
-    if (sections.length > 0) {
-      await audit(tx, {
-        actorId: principal.userId,
-        action,
-        entityType: 'settings',
-        entityId: sections.join(','),
-        summary: `Changed ${sections.join(', ')} settings`,
-        metadata: Object.fromEntries(
-          sections.map((s) => [s, { before: pick(current[s], patch[s] ?? {}), after: patch[s] }]),
-        ),
-      });
-    }
-    return result;
-  });
+  }
+  if (sections.length > 0) {
+    await audit(tx, {
+      actorId: principal.userId,
+      action,
+      entityType: 'settings',
+      entityId: sections.join(','),
+      summary: `Changed ${sections.join(', ')} settings`,
+      metadata: Object.fromEntries(
+        sections.map((s) => [s, { before: pick(current[s], patch[s] ?? {}), after: patch[s] }]),
+      ),
+    });
+  }
+  return result;
 }
 
 function pick(source: object, keys: Record<string, unknown>) {
@@ -469,4 +472,19 @@ export async function updatePricing(
   patch: Record<string, unknown>,
 ) {
   return patchSettings(ctx, principal, { pricing: patch }, 'pricing.updated');
+}
+
+/**
+ * Every provider is the in-memory fake until its vendor adapter lands
+ * (FakeProviders carry their `sent` log); local storage may be on disk.
+ */
+export function listIntegrations(ctx: AppContext) {
+  const fakes = 'sent' in ctx.providers;
+  const mode = (key: (typeof staff.INTEGRATIONS)[number]) => {
+    if (key === 'storage' && ctx.dev?.storage && ctx.providers.storage === ctx.dev.storage) {
+      return 'local' as const;
+    }
+    return fakes ? ('fake' as const) : ('live' as const);
+  };
+  return { items: staff.INTEGRATIONS.map((key) => ({ key, mode: mode(key) })) };
 }

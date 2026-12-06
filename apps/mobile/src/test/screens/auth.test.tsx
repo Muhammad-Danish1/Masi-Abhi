@@ -2,6 +2,7 @@ import { ApiError } from '@masi/api-client';
 import { identity } from '@masi/contracts';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
+import IntroScreen from '@/app/(public)/intro';
 import LoginScreen from '@/app/(public)/login';
 import OtpScreen from '@/app/(public)/otp';
 import RoleScreen from '@/app/(public)/role';
@@ -103,5 +104,13 @@ describe('s-role', () => {
     await fireEvent.press(screen.getByTestId('role-next'));
     await waitFor(() => expect(callsTo(identity.chooseRole)).toHaveLength(1));
     expect(callsTo(identity.chooseRole)[0]?.input).toEqual({ role: 'worker' });
+  });
+});
+
+describe('c-onboard', () => {
+  it('skipping the intro goes on to sign-in and is remembered', async () => {
+    await renderScreen(<IntroScreen />, { signedIn: false });
+    await fireEvent.press(screen.getByTestId('intro-skip'));
+    expect(router.replace).toHaveBeenCalledWith('/login');
   });
 });

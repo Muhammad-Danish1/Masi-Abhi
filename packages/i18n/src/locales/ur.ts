@@ -32,7 +32,7 @@ export const ur: Catalog = {
     worker: 'میں کام ڈھونڈ رہی ہوں',
   },
   placeholder: {
-    comingSoon: 'یہ اسکرین فیز 4 میں بنے گی',
+    comingSoon: 'یہ حصہ جلد آ رہا ہے',
   },
   calendar: {
     mon: 'پیر',

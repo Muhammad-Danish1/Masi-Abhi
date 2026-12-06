@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { ArrowRight, CalendarDays, RefreshCw, ShieldCheck } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import {
@@ -33,6 +34,11 @@ const DAYS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
 export default function IntroScreen() {
   const { t, rtl } = useI18n();
   const { markIntroSeen } = useSession();
+  // The gate lets people step back here from login, so it won't move them on.
+  const finish = () => {
+    markIntroSeen();
+    router.replace('/login');
+  };
   const { width } = useWindowDimensions();
   const [page, setPage] = useState(0);
   const scroller = useRef<ScrollViewInstance>(null);
@@ -62,10 +68,10 @@ export default function IntroScreen() {
             size="lg"
             fullWidth
             iconRight={last ? undefined : ArrowRight}
-            onPress={() => (last ? markIntroSeen() : go(page + 1))}
+            onPress={() => (last ? finish() : go(page + 1))}
             testID="intro-next"
           />
-          {last ? <Link label={t('onboard.invited')} onPress={markIntroSeen} /> : null}
+          {last ? <Link label={t('onboard.invited')} onPress={finish} /> : null}
         </Footer>
       }
     >
@@ -74,7 +80,7 @@ export default function IntroScreen() {
           <Logo size={28} />
           <Text variant="h3">Masi Abhi</Text>
         </Row>
-        <Link label={t('onboard.skip')} onPress={markIntroSeen} testID="intro-skip" />
+        <Link label={t('onboard.skip')} onPress={finish} testID="intro-skip" />
       </Row>
       <ScrollView
         ref={scroller}

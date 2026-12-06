@@ -9,6 +9,8 @@ import { audit } from '../../platform/audit';
 import { geographyFromGeoJson, geoJsonOf } from '../../platform/geo';
 import { firstRow } from '../../platform/rows';
 import { inTransaction } from '../../platform/tx';
+import { CITIES } from '../identity/identity.service';
+import { applySettingsPatch } from '../staff/staff.service';
 
 type ServiceRow = typeof schema.services.$inferSelect;
 type PackageRow = typeof schema.packages.$inferSelect;
@@ -272,6 +274,68 @@ export async function updatePackage(
   });
 }
 
+export async function publishCatalog(
+  ctx: AppContext,
+  principal: Principal,
+  input: z.output<typeof catalog.publishCatalog.input>,
+) {
+  return inTransaction(ctx, async (tx) => {
+    for (const change of input.packages) {
+      const [current] = await tx.select().from(schema.packages).where(eq(schema.packages.id, change.id));
+      if (!current) throw notFound('package');
+      const set = {
+        ...(change.pricePaisa === undefined ? {} : { pricePaisa: change.pricePaisa }),
+        ...(change.active === undefined ? {} : { active: change.active }),
+      };
+      assertPackageEconomics({ ...current, ...set });
+      await tx.update(schema.packages).set(set).where(eq(schema.packages.id, change.id));
+      const parts = [
+        change.pricePaisa !== undefined && change.pricePaisa !== current.pricePaisa
+          ? `price Rs ${current.pricePaisa / 100} → Rs ${change.pricePaisa / 100}`
+          : null,
+        change.active !== undefined && change.active !== current.active
+          ? change.active
+            ? 'switched on'
+            : 'switched off'
+          : null,
+      ].filter(Boolean);
+      await audit(tx, {
+        actorId: principal.userId,
+        action: 'package.updated',
+        entityType: 'package',
+        entityId: change.id,
+        summary: `${current.name.en}: ${parts.join(', ') || 'no change'}`,
+        metadata: { before: { pricePaisa: current.pricePaisa, active: current.active }, after: set },
+      });
+    }
+    for (const change of input.services) {
+      const [row] = await tx
+        .update(schema.services)
+        .set({ active: change.active })
+        .where(eq(schema.services.id, change.id))
+        .returning({ name: schema.services.name });
+      if (!row) throw notFound('service');
+      await audit(tx, {
+        actorId: principal.userId,
+        action: 'service.updated',
+        entityType: 'service',
+        entityId: change.id,
+        summary: `${row.name.en}: ${change.active ? 'switched on' : 'switched off'}`,
+        metadata: { fields: ['active'] },
+      });
+    }
+    const pricing = input.pricing ?? {};
+    if (Object.keys(pricing).length > 0) {
+      await applySettingsPatch(ctx, tx, principal, { pricing }, 'pricing.updated');
+    }
+    return {
+      packages: input.packages.length,
+      services: input.services.length,
+      pricing: Object.keys(pricing).length,
+    };
+  });
+}
+
 // ─── Areas ───────────────────────────────────────────────────────────────────
 
 const slugify = (name: string) =>
@@ -287,17 +351,35 @@ async function areasWithCounts(executor: Executor, areaId?: string) {
     .where(isNull(schema.addresses.deletedAt))
     .groupBy(schema.addresses.areaId)
     .as('counts');
+  // Approved masiyan who work in the area.
+  const workerCounts = executor
+    .select({ areaId: schema.workerAreas.areaId, total: count().as('workers') })
+    .from(schema.workerAreas)
+    .innerJoin(schema.workerProfiles, eq(schema.workerProfiles.userId, schema.workerAreas.workerId))
+    .where(eq(schema.workerProfiles.verificationStatus, 'approved'))
+    .groupBy(schema.workerAreas.areaId)
+    .as('worker_counts');
+  const placementCounts = executor
+    .select({ areaId: schema.placements.areaId, total: count().as('placements') })
+    .from(schema.placements)
+    .where(eq(schema.placements.status, 'active'))
+    .groupBy(schema.placements.areaId)
+    .as('placement_counts');
   const rows = await executor
     .select({
       area: schema.areas,
       boundary: geoJsonOf(schema.areas.boundary),
       addressCount: sql<number>`coalesce(${counts.total}, 0)`.mapWith(Number),
+      workerCount: sql<number>`coalesce(${workerCounts.total}, 0)`.mapWith(Number),
+      activePlacements: sql<number>`coalesce(${placementCounts.total}, 0)`.mapWith(Number),
     })
     .from(schema.areas)
     .leftJoin(counts, eq(counts.areaId, schema.areas.id))
+    .leftJoin(workerCounts, eq(workerCounts.areaId, schema.areas.id))
+    .leftJoin(placementCounts, eq(placementCounts.areaId, schema.areas.id))
     .where(areaId ? eq(schema.areas.id, areaId) : undefined)
     .orderBy(asc(schema.areas.name));
-  return rows.map(({ area, boundary, addressCount }) => ({
+  return rows.map(({ area, boundary, addressCount, workerCount, activePlacements }) => ({
     id: area.id,
     city: area.city,
     name: area.name,
@@ -308,7 +390,39 @@ async function areasWithCounts(executor: Executor, areaId?: string) {
     instantEnabled: area.instantEnabled,
     waitlistEnabled: area.waitlistEnabled,
     addressCount,
+    workerCount,
+    activePlacements,
   }));
+}
+
+export async function listCities(ctx: AppContext) {
+  const [areaRows, waitRows] = await Promise.all([
+    ctx.db
+      .select({ city: schema.areas.city, status: schema.areas.status, total: count() })
+      .from(schema.areas)
+      .groupBy(schema.areas.city, schema.areas.status),
+    ctx.db
+      .select({ city: sql<string>`lower(${schema.cityWaitlist.city})`, total: count() })
+      .from(schema.cityWaitlist)
+      .groupBy(sql`lower(${schema.cityWaitlist.city})`),
+  ]);
+  return {
+    items: CITIES.map((c) => {
+      const areasFor = (status: string) =>
+        areaRows.find((r) => r.city === c.code && r.status === status)?.total ?? 0;
+      const waitlist = waitRows
+        .filter((r) => r.city === c.code || r.city === c.name.toLowerCase())
+        .reduce((sum, r) => sum + r.total, 0);
+      return {
+        code: c.code,
+        name: c.name,
+        live: c.live,
+        liveAreas: areasFor('live'),
+        comingSoonAreas: areasFor('coming_soon'),
+        waitlist,
+      };
+    }),
+  };
 }
 
 /** Re-assigns every saved address after an area boundary changes. */

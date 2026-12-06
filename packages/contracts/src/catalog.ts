@@ -164,6 +164,32 @@ export const updatePackage = endpoint({
   summary: 'Edits a one-time package.',
 });
 
+/**
+ * a-services "Publish changes": every staged edit (package prices and switches,
+ * service switches, fees) applied together in one transaction, or none.
+ */
+export const publishCatalog = endpoint({
+  method: 'POST',
+  path: '/v1/admin/catalog/publish',
+  audience: 'staff',
+  permission: 'pricing.manage',
+  input: z
+    .object({
+      packages: z
+        .array(z.object({ id: s.id, pricePaisa: s.paisa.optional(), active: z.boolean().optional() }))
+        .max(200)
+        .default([]),
+      services: z.array(z.object({ id: s.id, active: z.boolean() })).max(100).default([]),
+      /** Fee changes (`settings.pricing` keys). */
+      pricing: z.record(z.string(), z.int().min(0)).optional(),
+    })
+    .refine((v) => v.packages.length + v.services.length > 0 || Object.keys(v.pricing ?? {}).length > 0, {
+      message: 'Nothing to publish',
+    }),
+  output: z.object({ packages: z.int(), services: z.int(), pricing: z.int() }),
+  summary: 'Publishes staged catalog and fee changes atomically. New prices apply to new requests only.',
+});
+
 // ─── Areas ───────────────────────────────────────────────────────────────────
 
 export const geoJsonPolygon = z.object({
@@ -184,6 +210,10 @@ export const area = z.object({
   instantEnabled: z.boolean(),
   waitlistEnabled: z.boolean(),
   addressCount: z.int(),
+  /** Approved masiyan who work here. */
+  workerCount: z.int(),
+  /** Monthly placements running here now. */
+  activePlacements: z.int(),
 });
 
 export const listAreas = endpoint({
@@ -193,6 +223,25 @@ export const listAreas = endpoint({
   permission: 'areas.manage',
   output: s.list(area),
   summary: 'Service areas with boundaries (a-areas).',
+});
+
+export const listCities = endpoint({
+  method: 'GET',
+  path: '/v1/admin/cities',
+  audience: 'staff',
+  permission: 'areas.manage',
+  output: s.list(
+    z.object({
+      code: z.string(),
+      name: z.string(),
+      live: z.boolean(),
+      liveAreas: z.int(),
+      comingSoonAreas: z.int(),
+      /** "Mujhe batayein" sign-ups for the city. */
+      waitlist: z.int(),
+    }),
+  ),
+  summary: 'Cities with area counts and waitlist demand (a-areas KPIs and city picker).',
 });
 
 const areaInput = z.object({

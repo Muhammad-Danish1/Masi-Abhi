@@ -32,7 +32,7 @@ export const en: Catalog = {
     worker: 'I am looking for work',
   },
   placeholder: {
-    comingSoon: 'This screen is built in Phase 4',
+    comingSoon: 'Coming soon',
   },
   calendar: {
     mon: 'Mon',

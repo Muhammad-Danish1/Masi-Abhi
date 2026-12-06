@@ -42,6 +42,17 @@ export const PERMISSIONS = [
 
 export type Permission = (typeof PERMISSIONS)[number];
 
+/** How a staff role is named in the admin and in audit sentences. */
+export const STAFF_ROLE_LABELS: Record<StaffRole, string> = {
+  super_admin: 'Super admin',
+  operations_manager: 'Operations manager',
+  hiring_manager: 'Hiring manager',
+  verification: 'Verification officer',
+  support_agent: 'Support agent',
+  safety: 'Safety officer',
+  finance: 'Finance',
+};
+
 const all = new Set<Permission>(PERMISSIONS);
 const except = (...excluded: Permission[]) => PERMISSIONS.filter((p) => !excluded.includes(p));
 

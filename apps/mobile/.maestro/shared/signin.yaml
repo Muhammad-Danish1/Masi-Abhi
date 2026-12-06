@@ -1,0 +1,17 @@
+# Shared: fresh launch → language → intro → phone + OTP (dev OTP 123456).
+appId: pk.masiabhi.app
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: language-continue
+- tapOn:
+    id: intro-skip
+- tapOn:
+    id: phone-input
+- inputText: ${PHONE}
+- tapOn:
+    id: send-code
+- tapOn:
+    id: otp-input
+- inputText: '123456'

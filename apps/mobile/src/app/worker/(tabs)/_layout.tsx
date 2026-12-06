@@ -14,6 +14,10 @@ export default function WorkerTabs() {
     <Tabs
       screenOptions={{ headerShown: false }}
       tabBar={(props) => <TabBar {...props} items={items} />}
-    />
+    >
+      {items.map((item) => (
+        <Tabs.Screen key={item.name} name={item.name} />
+      ))}
+    </Tabs>
   );
 }

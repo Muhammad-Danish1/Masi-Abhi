@@ -105,6 +105,24 @@ export function registerDevRoutes(app: Hono<AppEnv>): void {
     return { ...session, mfaRequired: true as const };
   });
 
+  route(app, dev.staffPasswordReset, async ({ ctx, input }) => {
+    const { fakes } = tools(ctx);
+    const email = input.email.toLowerCase();
+    const [staff] = await ctx.db
+      .select({ status: schema.staffProfiles.status })
+      .from(schema.staffProfiles)
+      .where(eq(schema.staffProfiles.email, email));
+    // Same answer either way, so the form can't be used to find staff emails.
+    if (staff?.status === 'active') {
+      await fakes.messaging.email(
+        email,
+        'Masi Abhi admin — password reset',
+        `Naya password set karne ke liye yeh link kholein (1 ghanta): ${ctx.config.adminOrigin}/admin/login?reset=1`,
+      );
+    }
+    return { ok: true as const };
+  });
+
   route(app, dev.staffMfa, async ({ ctx, principal, input }) => {
     const { auth } = tools(ctx);
     if (principal.role !== 'staff') throw forbidden('auth.wrong_role', 'Only for staff accounts');

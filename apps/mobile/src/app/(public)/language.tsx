@@ -37,7 +37,7 @@ export default function LanguageScreen() {
   const { from } = useLocalSearchParams<{ from?: string }>();
   const fromSettings = from === 'settings';
   const { language, setLanguage, t } = useI18n();
-  const { status } = useSession();
+  const { status, introSeen } = useSession();
   const toast = useToast();
   const update = useUpdateSettings();
   const [picked, setPicked] = useState<Language>(language);
@@ -58,7 +58,12 @@ export default function LanguageScreen() {
       }
     }
     setLanguage(picked);
-    if (fromSettings && router.canGoBack()) router.back();
+    if (fromSettings) {
+      if (router.canGoBack()) router.back();
+    } else if (status !== 'signedIn') {
+      // The gate lets people come back here from intro/login, so it won't move them on.
+      router.replace(introSeen ? '/login' : '/intro');
+    }
   };
 
   return (

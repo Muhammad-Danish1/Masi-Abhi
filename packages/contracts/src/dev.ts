@@ -72,6 +72,16 @@ export const staffMfa = endpoint({
   summary: 'Staff step 2 (a-login-2fa): authenticator code → aal2 session.',
 });
 
+export const staffPasswordReset = endpoint({
+  method: 'POST',
+  path: '/dev/auth/staff/reset',
+  audience: 'public',
+  input: z.object({ email: z.email() }),
+  output: s.ok,
+  summary:
+    'Dev stand-in for supabase.auth.resetPasswordForEmail (a-forgot): emails a reset link to active staff; always answers ok.',
+});
+
 export const sentMessage = z.object({
   channel: z.enum(['sms', 'whatsapp', 'voice', 'email']),
   to: z.string(),

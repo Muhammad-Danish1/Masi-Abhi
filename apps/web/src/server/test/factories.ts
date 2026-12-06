@@ -58,8 +58,11 @@ export function createFactories(ctx: AppContext) {
       return { ...u, customerNumber };
     },
 
-    async staff(staffRole: StaffRole = 'super_admin', values: { fullName?: string } = {}) {
-      const email = `${staffRole}.${randomUUID().slice(0, 6)}@masiabhi.pk`;
+    async staff(
+      staffRole: StaffRole = 'super_admin',
+      values: { fullName?: string; email?: string } = {},
+    ) {
+      const email = values.email ?? `${staffRole}.${randomUUID().slice(0, 6)}@masiabhi.pk`;
       const u = await user({ role: 'staff', phone: null, email });
       await db.insert(schema.staffProfiles).values({
         userId: u.id,

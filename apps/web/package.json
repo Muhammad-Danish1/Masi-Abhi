@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "5.3.0",
+    "@masi/api-client": "workspace:*",
     "@masi/contracts": "workspace:*",
     "@masi/core": "workspace:*",
     "@masi/db": "workspace:*",
@@ -39,7 +40,6 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@masi/api-client": "workspace:*",
     "@masi/config": "workspace:*",
     "@playwright/test": "1.63.0",
     "@tailwindcss/postcss": "4.3.5",

@@ -262,3 +262,26 @@ export function quoteTrial(input: {
   });
   return quote;
 }
+
+/**
+ * The three fixed monthly salaries a service is listed at (c-service-detail,
+ * a-services): part-time 3 h a day, full day and live-in 8 h, Monday–Saturday,
+ * each with the service's add-on.
+ */
+export function monthlySalaryTiers(
+  service: { code: string; monthlyAddonPaisa: { partTime: number; fullDay: number; liveIn: number } },
+  pricing: { fairRatePerHourPaisa: number; salaryRoundingPaisa: number },
+): { partTime: Paisa; fullDay: Paisa; liveIn: Paisa } {
+  const quote = (workType: 'part_time' | 'full_day' | 'live_in', hours: number, addon: number) =>
+    monthlySalary({
+      schedule: { workType, weekdays: [1, 2, 3, 4, 5, 6], startMinute: 9 * 60, endMinute: (9 + hours) * 60 },
+      addons: [{ code: service.code, amountPaisa: addon }],
+      fairRatePerHourPaisa: pricing.fairRatePerHourPaisa,
+      roundingPaisa: pricing.salaryRoundingPaisa,
+    }).salaryPaisa;
+  return {
+    partTime: quote('part_time', 3, service.monthlyAddonPaisa.partTime),
+    fullDay: quote('full_day', 8, service.monthlyAddonPaisa.fullDay),
+    liveIn: quote('live_in', 8, service.monthlyAddonPaisa.liveIn),
+  };
+}

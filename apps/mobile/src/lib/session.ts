@@ -51,6 +51,8 @@ function createSessionStore() {
     },
     /** A token good for the next request, refreshing first when it is about to expire. */
     async accessToken(): Promise<string | null> {
+      // Cold start (deep link, push tap): screens can ask before the store is read.
+      if (!loaded) await this.load();
       if (!current) return null;
       if (current.expiresAt - EARLY_MS > Date.now()) return current.accessToken;
       return this.refresh();

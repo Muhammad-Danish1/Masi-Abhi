@@ -301,6 +301,9 @@ export const m1Ur: M1Catalog = {
   maintenance: {
     title: 'تھوڑی دیر میں واپس',
     body: 'ہم ایپ بہتر کر رہے ہیں۔',
+    retry: 'دوبارہ چیک کریں',
+    call: 'ہیلپ لائن پر کال کریں',
+    safety: 'ایمرجنسی؟ سیفٹی ٹیم: {{phone}}',
   },
   tasks: {
     jharu_pocha: 'جھاڑو پوچا',

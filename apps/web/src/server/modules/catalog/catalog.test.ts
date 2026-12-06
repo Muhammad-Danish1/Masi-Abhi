@@ -1,5 +1,5 @@
 import type { ApiError } from '@masi/api-client';
-import { catalog, identity } from '@masi/contracts';
+import { catalog, identity, staff } from '@masi/contracts';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { squareAround } from '../../test/factories';
 import { createHarness, type Harness } from '../../test/harness';
@@ -132,6 +132,75 @@ describe('catalog', () => {
   });
 });
 
+describe('publish', () => {
+  it('applies package, service and fee changes together, or none of them', async () => {
+    const api = h.as(admin.id);
+    const svc = await api.call(catalog.createService, {
+      input: { code: 'pub_svc', name: text('Pub'), summary: text('Pub'), icon: 'sparkles', offersOneTime: true },
+    });
+    const pkg = await api.call(catalog.createPackage, {
+      input: {
+        serviceId: svc.id,
+        code: 'pub_pkg',
+        name: text('Kitchen'),
+        description: text('Kitchen'),
+        durationMinutes: 180,
+        pricePaisa: 300_000,
+        payoutPerWorkerPaisa: 255_000,
+      },
+    });
+
+    // One bad change (payout above price) rolls back the whole publish.
+    const bad = await rejection(
+      api.call(catalog.publishCatalog, {
+        input: {
+          packages: [{ id: pkg.id, pricePaisa: 200_000 }],
+          services: [{ id: svc.id, active: false }],
+          pricing: { lateCancellationFeePaisa: 40_000 },
+        },
+      }),
+    );
+    expect(bad.reason).toBe('package.payout_exceeds_price');
+    let all = await api.call(catalog.getAdminCatalog);
+    let saved = all.items.find((s) => s.id === svc.id)!;
+    expect(saved.active).toBe(true);
+    expect(saved.packages[0]?.pricePaisa).toBe(300_000);
+    expect((await api.call(staff.getSettings)).pricing.lateCancellationFeePaisa).toBe(30_000);
+
+    const ok = await api.call(catalog.publishCatalog, {
+      input: {
+        packages: [{ id: pkg.id, pricePaisa: 320_000, active: false }],
+        services: [{ id: svc.id, active: false }],
+        pricing: { lateCancellationFeePaisa: 40_000 },
+      },
+    });
+    expect(ok).toEqual({ packages: 1, services: 1, pricing: 1 });
+    all = await api.call(catalog.getAdminCatalog);
+    saved = all.items.find((s) => s.id === svc.id)!;
+    expect(saved.active).toBe(false);
+    expect(saved.packages[0]).toMatchObject({ pricePaisa: 320_000, active: false });
+    expect((await api.call(staff.getSettings)).pricing.lateCancellationFeePaisa).toBe(40_000);
+
+    const logs = await api.call(staff.listAuditLogs, { input: { entityId: pkg.id } });
+    expect(logs.items[0]?.summary).toBe('Kitchen: price Rs 3000 → Rs 3200, switched off');
+
+    // Fee validation goes through the settings schema.
+    const fee = await rejection(
+      api.call(catalog.publishCatalog, { input: { pricing: { placementFeeBps: 20_000 } } }),
+    );
+    expect(fee.reason).toBe('settings.invalid');
+
+    // Nothing staged → validation error; non-pricing staff → forbidden.
+    const empty = await rejection(api.call(catalog.publishCatalog, { input: {} }));
+    expect(empty.code).toBe('validation_failed');
+    const agent = await h.factories.staff('support_agent');
+    const denied = await rejection(
+      h.as(agent.id).call(catalog.publishCatalog, { input: { services: [{ id: svc.id, active: true }] } }),
+    );
+    expect(denied.reason).toBe('auth.missing_permission');
+  });
+});
+
 describe('areas', () => {
   it('creates areas with boundaries and re-assigns saved addresses', async () => {
     const customer = await h.factories.customer();
@@ -166,8 +235,22 @@ describe('areas', () => {
     });
     expect(shrunk.addressCount).toBe(0);
 
+    // Approved masiyan working here are counted; unapproved ones are not.
+    await h.factories.worker({ level: 1, areaIds: [area.id] });
+    await h.factories.worker({ level: 0, status: 'submitted', areaIds: [area.id] });
+
     const { items } = await api.call(catalog.listAreas);
-    expect(items.find((a) => a.id === area.id)?.priceMultiplierBps).toBe(11_000);
+    expect(items.find((a) => a.id === area.id)).toMatchObject({
+      priceMultiplierBps: 11_000,
+      workerCount: 1,
+      activePlacements: 0,
+    });
+
+    await h.as(null).call(identity.joinWaitlist, { input: { phone: '+923001112233', city: 'karachi' } });
+    await h.as(null).call(identity.joinWaitlist, { input: { phone: '+923001112234', city: 'Karachi' } });
+    const cities = await api.call(catalog.listCities);
+    expect(cities.items.find((c) => c.code === 'lahore')).toMatchObject({ live: true, liveAreas: 1 });
+    expect(cities.items.find((c) => c.code === 'karachi')).toMatchObject({ live: false, waitlist: 2 });
 
     const logs = await h.ctx.db.query.auditLogs.findMany({
       where: (t, { eq }) => eq(t.entityId, area.id),
