@@ -262,6 +262,8 @@ design-source     design (jaisa hai)
 | 3 · Backend | Module-wise (tables + rules + API + tests): ① Auth, roles, staff, audit, settings, areas, services & pricing ② Workers & verification ③ Monthly hiring ④ Placement ke baad (attendance, chhutti, salary, substitute, bench, replacement) ⑤ One-time bookings ⑥ Paisa (ledger, payments, wallet, payouts, dues, advance, refunds/claims, plans, promos, referrals) ⑦ Communication (notifications, chat, calls, CRM) ⑧ Support & safety (tickets, SOS, blacklist, fraud) ⑨ Training, content, reports |
 | 4 · UI + integration | Pehle component kit + shadcn theme; phir isi module order mein app + admin screens API se jor kar; zaroorat pe backend badlein. Emulator Phase 4 mein |
 
+**Status (6 Dec 2026):** Phase 0–3 mukammal · agla Phase 4 (UI + integration). Report: `docs/PHASE3_REPORT.md`.
+
 Qawaid: design ka sample data hi seed data (Ayesha, Shazia, Sana, DHA Phase 5…) · fake providers jab tak vendor tay na ho · har flow ke API tests · design mein badlao sirf app theme ke andar.
 
 ---
@@ -270,7 +272,7 @@ Qawaid: design ka sample data hi seed data (Ayesha, Shazia, Sana, DHA Phase 5…
 
 - [x] **Admin Dashboard design** — 22–23 Nov 2026 (46 artboards)
 - [x] **Tech stack ka faisla** — 5 Dec 2026 (section 5)
-- [ ] **Database design** — Phase 2/3 mein (design se)
+- [x] **Database design + backend (Phase 3)** — 6 Dec 2026: 9 modules, 12 migrations, ~300 endpoints, 14 jobs, 228 tests (`docs/PHASE3_REPORT.md`)
 - [ ] Vendors tay karna: payment (JazzCash/Easypaisa seedha ya aggregator), payout agreement, SMS + WhatsApp provider, number masking (Pakistani virtual numbers), NADRA Verisys access, region (latency test)
 - [ ] Asal **pricing, placement fee, commission %** tay karna
 - [ ] Asal photos / brand logo (abhi illustrated placeholders hain; JazzCash/Easypaisa ke logo "JC"/"EP" text hain)
@@ -290,6 +292,7 @@ Auth & roles · Hiring & placement engine · Booking engine · Matching & dispat
 ---
 
 ## 8. Changelog
+- **6 Dec 2026** — **Phase 3 backend mukammal**: modules ①–⑨ (identity/staff/catalog, workers & verification, monthly hiring, placement ops, one-time bookings, money, communication, support & safety, training/content/reports). Har module: tables + rules + API + integration tests. Sab vendors fake providers ke peeche. Tafseel `docs/PHASE3_REPORT.md`.
 - **5 Dec 2026** — **Tech stack + build plan** (section 5, 6): Next.js full stack (Hono API) + Expo + Supabase + Drizzle + PostGIS, mobile UI StyleSheet + apna component kit, fake providers jab tak vendor tay na hon, phases 0–4.
 - **5 Dec 2026** — **A-to-Z audit (teeno apps).** 9 naye screens: worker — Invite mila (Baji ki taraf se), Bench / standby; customer — Masi ka invite, Masi nahi aayi → substitute sheet, Substitute pakka, Placement fee qist 2 sheet, Qist 2 ada, Wallet top-up success, Plus plan active. Galat raaste theek: "Plus lein" aur "Paise daalein" salary receipt pe ja rahe thay. Purani wording theek (budget, "8 masiyan mil jayengi", live-in Rs 28,000 → Rs 40,000). Admin: Placements mein "Apni masi" request card, CRM mein 30 din follow-up call. `g14` spacing class CSS mein missing thi (19 screens) → add. 73 phone screens ki height content ke mutabiq (5 screens mein content footer ke neeche chhup raha tha).
 - **5 Dec 2026** — **Lahore strategy ke hisaab se flow update** (decisions 17–34). Customer: signup 3 qadam (CNIC trial se pehle, Ghar ki details hiring step 4/5), budget slider ki jagah fixed fair salary, "Masiyan dhoondein" ki jagah "Request bhejein" → Request mil gayi (hiring manager, 24h) → Shortlist of 3, filters ab "shortlist badlein", agreement mein model contract + police indraj + masi ke haqooq + fee 2 qist, Placement done aur Meri Masi pe police indraj / follow-up / 2nd qist, Home pe "Apni masi laayein", Premium ka chori cover insurance partner se. Worker: registration pe Center help + call-back, police certificate free, verification levels, Center Bhatta Chowk, monthly 1-tap check-in, availability mein "mere ghar" + "isi gali mein kaam", WhatsApp job alerts. Admin: sidebar mein Bench, placements pe 24h SLA, placement detail pe follow-ups, register worker pe source/referral/Center, dashboard pe naye "needs attention" items. **6 naye screens:** C12.1–C12.3 Apni masi laayein, W6.5 Baji ko invite karein, W9.7 Saheli ko laayein, A3.2 Bench. Total 184 artboards.
