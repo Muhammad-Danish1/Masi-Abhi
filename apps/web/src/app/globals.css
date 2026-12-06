@@ -22,24 +22,24 @@
   --secondary-foreground: var(--masi-primary);
   --muted: var(--masi-fill);
   --muted-foreground: var(--masi-muted);
-  --accent: var(--masi-fill2);
+  --accent: var(--masi-fill-2);
   --accent-foreground: var(--masi-ink);
-  --destructive: var(--masi-danger2);
+  --destructive: var(--masi-danger-2);
   --border: var(--masi-line);
   --input: var(--masi-line);
   --ring: var(--masi-primary);
 
-  --chart-1: var(--masi-chart1);
-  --chart-2: var(--masi-chart2);
-  --chart-3: var(--masi-chart3);
+  --chart-1: var(--masi-chart-1);
+  --chart-2: var(--masi-chart-2);
+  --chart-3: var(--masi-chart-3);
 
   --sidebar: var(--masi-sidebar);
   --sidebar-foreground: var(--masi-sidebar-ink);
-  --sidebar-primary: var(--masi-sidebar2);
+  --sidebar-primary: var(--masi-sidebar-2);
   --sidebar-primary-foreground: var(--masi-white);
-  --sidebar-accent: var(--masi-sidebar2);
+  --sidebar-accent: var(--masi-sidebar-2);
   --sidebar-accent-foreground: var(--masi-white);
-  --sidebar-border: var(--masi-sidebar2);
+  --sidebar-border: var(--masi-sidebar-2);
   --sidebar-ring: var(--masi-accent);
 }
 
@@ -90,8 +90,10 @@
   --color-info: var(--masi-info);
   --color-info-soft: var(--masi-info-soft);
   --color-faint: var(--masi-faint);
-  --color-line-2: var(--masi-line2);
+  --color-line-2: var(--masi-line-2);
   --color-table-head: var(--masi-table-head);
+  --color-disabled: var(--masi-disabled-bg);
+  --color-disabled-ink: var(--masi-disabled-ink);
 
   --radius-sm: var(--masi-radius-sm);
   --radius-md: var(--masi-radius-md);

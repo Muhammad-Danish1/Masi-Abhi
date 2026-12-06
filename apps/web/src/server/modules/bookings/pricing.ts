@@ -74,11 +74,7 @@ export interface PricedBooking {
 }
 
 /** The customer's own saved address, in a live area. */
-export async function loadServedAddress(
-  executor: Executor,
-  customerId: string,
-  addressId: string,
-) {
+export async function loadServedAddress(executor: Executor, customerId: string, addressId: string) {
   const a = schema.addresses;
   const [row] = await executor
     .select()

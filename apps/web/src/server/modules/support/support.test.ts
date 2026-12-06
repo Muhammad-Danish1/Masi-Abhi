@@ -387,15 +387,13 @@ describe('fraud', () => {
       createdAt: h.clock.now(),
     });
     const sharers = [customer, await h.factories.customer(), await h.factories.customer()];
-    await h.ctx.db
-      .insert(schema.devices)
-      .values(
-        sharers.map((u) => ({
-          userId: u.id,
-          platform: 'android' as const,
-          fingerprint: 'fp-shared-1',
-        })),
-      );
+    await h.ctx.db.insert(schema.devices).values(
+      sharers.map((u) => ({
+        userId: u.id,
+        platform: 'android' as const,
+        fingerprint: 'fp-shared-1',
+      })),
+    );
 
     const first = await h.runJob('safety.daily');
     expect(first.flagsRaised).toBeGreaterThanOrEqual(2);

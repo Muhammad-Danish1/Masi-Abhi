@@ -34,3 +34,10 @@ coverage/
 
 # next
 next-env.d.ts
+
+# local dev data (dev storage, playwright output)
+apps/web/.data/
+apps/web/AGENTS.md
+test-results/
+playwright-report/
+apps/web/e2e/.out/
