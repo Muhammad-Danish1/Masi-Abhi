@@ -1,4 +1,5 @@
 import { BOOKING_NOTIFICATIONS } from './bookings';
+import { CONTENT_NOTIFICATIONS } from './content';
 import { HIRING_NOTIFICATIONS } from './hiring';
 import { MONEY_NOTIFICATIONS } from './money';
 import { PLACEMENT_NOTIFICATIONS } from './placements';
@@ -133,6 +134,7 @@ export const NOTIFICATIONS = {
   ...HIRING_NOTIFICATIONS,
   ...PLACEMENT_NOTIFICATIONS,
   ...SUPPORT_NOTIFICATIONS,
+  ...CONTENT_NOTIFICATIONS,
   ...MONEY_NOTIFICATIONS,
 } as const;
 

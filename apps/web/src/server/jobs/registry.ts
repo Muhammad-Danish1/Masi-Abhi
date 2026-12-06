@@ -1,12 +1,14 @@
 import type { AppContext } from '../context';
 import { runDispatchTick } from '../modules/bookings/lifecycle';
 import { sendDue as sendBroadcasts } from '../modules/communication/broadcasts';
+import { sendReminders as sendTrainingReminders } from '../modules/content/training';
 import { runHiringDaily, runSlaCheck } from '../modules/hiring/jobs';
 import { recoverDueAdvances } from '../modules/money/advances.service';
 import { expirePayments } from '../modules/money/payments.service';
 import { runAttendanceWatch, runPlacementsDaily } from '../modules/placements/jobs';
 import { qualifyReferrals } from '../modules/money/referrals.service';
 import { renewSubscriptions } from '../modules/money/subscriptions.service';
+import { sendDue as sendReports } from '../modules/reports/service';
 import { runSafetyDaily } from '../modules/support/jobs';
 import { deliverOutbox } from '../platform/outbox';
 
@@ -31,4 +33,6 @@ export const JOBS: Record<string, Job> = {
   'referrals.qualify': (ctx) => qualifyReferrals(ctx),
   'broadcasts.send': (ctx) => sendBroadcasts(ctx),
   'safety.daily': (ctx) => runSafetyDaily(ctx),
+  'training.remind': (ctx) => sendTrainingReminders(ctx),
+  'reports.send': (ctx) => sendReports(ctx),
 };

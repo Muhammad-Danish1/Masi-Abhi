@@ -4,6 +4,7 @@ import {
   CONTACT_RELATIONS,
   HOME_TYPES,
   PLATFORMS,
+  POLICY_KINDS,
   STAFF_ROLES,
   UPLOAD_PURPOSES,
   USER_STATUSES,
@@ -99,6 +100,8 @@ export const me = z.object({
   /** Null until the worker saves registration step 1. */
   worker: workerSummary.nullable(),
   staff: staffSummary.nullable(),
+  /** Policy versions to accept before going on (the app blocks until then). */
+  pendingPolicies: z.array(z.object({ id: s.id, kind: z.enum(POLICY_KINDS), version: z.int() })),
 });
 export type Me = z.infer<typeof me>;
 

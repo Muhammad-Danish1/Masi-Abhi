@@ -20,9 +20,9 @@ Every job is idempotent (safe to run twice) and works in bounded batches.
 | `advances.recover`      | 07:00          | Recover due advance qist from wallets; shortfall at month end → dues                                                                                            |
 | `broadcasts.send`       | every 5 min    | Scheduled broadcasts that are due, through the outbox (promo opt-outs skipped)                                                                                  |
 | `safety.daily`          | 03:30          | End suspensions that are up; run the fraud rules (phone in chat, shared device, bypass after end, repeat claims)                                                |
+| `training.remind`       | 10:00          | Daily voice reminder for assigned courses until passed or past the deadline                                                                                     |
+| `reports.send`          | hourly         | Scheduled reports that are due: build, store and email a link                                                                                                   |
 | `referrals.qualify`     | 07:30          | Saheli 30-day rule, pending customer referrals                                                                                                                  |
-| `fraud.scan`            | 03:00          | Run detection rules, open flags                                                                                                                                 |
-| `reports.send`          | hourly         | Send due report schedules                                                                                                                                       |
 | `cleanup`               | 04:00          | Prune location pings (30 d), expired OTPs/idempotency keys, stale uploads                                                                                       |
 
 ## Webhooks (`/api/webhooks/*`)

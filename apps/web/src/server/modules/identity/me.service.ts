@@ -7,6 +7,7 @@ import { permissionsFor } from '../../auth/principal-loader';
 import type { AppContext } from '../../context';
 import { notFound } from '../../http/errors';
 import { signedUrl } from '../../platform/uploads';
+import { pendingPolicies } from '../content/policies';
 
 type Me = z.infer<typeof identity.me>;
 
@@ -106,5 +107,6 @@ export async function loadMe(
     customerStep,
     worker,
     staff,
+    pendingPolicies: await pendingPolicies(executor, user.id, user.role),
   };
 }

@@ -115,8 +115,8 @@ export async function assertOwnUpload(
 /** Bucket of a stored private path (`{userId}/{purpose}/…`). */
 export function bucketOf(path: string): StorageBucket {
   if (path.startsWith('content/')) return 'public';
-  // Generated documents (agreements, statements) live in their own bucket.
-  if (path.startsWith('agreements/') || path.startsWith('statements/')) return 'documents';
+  // Generated documents (agreements, statements, reports) live in their own bucket.
+  if (/^(agreements|statements|reports)\//.test(path)) return 'documents';
   const purpose = path.split('/')[1] as UploadPurpose;
   return UPLOAD_RULES[purpose]?.bucket ?? 'media';
 }

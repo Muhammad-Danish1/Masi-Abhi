@@ -13,3 +13,4 @@ export * from './hiring';
 export * from './placements';
 export * from './communication';
 export * from './safety';
+export * from './training';

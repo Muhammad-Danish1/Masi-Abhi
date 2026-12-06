@@ -13,3 +13,4 @@ export * from './bookings';
 export * from './placement-ops';
 export * from './safety';
 export * from './communication';
+export * from './content';

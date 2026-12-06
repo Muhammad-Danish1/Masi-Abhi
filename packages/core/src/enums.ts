@@ -766,3 +766,49 @@ export const FRAUD_RULE_CODES = values(
   'repeat_claims',
 );
 export type FraudRuleCode = (typeof FRAUD_RULE_CODES)[number];
+
+// ─── ⑨ Training, content and reports ─────────────────────────────────────────
+
+export const COURSE_FORMATS = values('video', 'in_person', 'mixed');
+export type CourseFormat = (typeof COURSE_FORMATS)[number];
+
+export const COURSE_STATUSES = values('draft', 'live', 'archived');
+export type CourseStatus = (typeof COURSE_STATUSES)[number];
+
+/** `self` from w-training, `assigned` by staff (a-modal-training), `onboarding` for required courses. */
+export const ENROLLMENT_SOURCES = values('self', 'assigned', 'onboarding');
+export type EnrollmentSource = (typeof ENROLLMENT_SOURCES)[number];
+
+export const ENROLLMENT_STATUSES = values('enrolled', 'in_progress', 'passed', 'failed');
+export type EnrollmentStatus = (typeof ENROLLMENT_STATUSES)[number];
+
+export const BANNER_STATUSES = values('draft', 'live', 'archived');
+export type BannerStatus = (typeof BANNER_STATUSES)[number];
+
+export const FAQ_AUDIENCES = values('customer', 'worker');
+export type FaqAudience = (typeof FAQ_AUDIENCES)[number];
+
+export const POLICY_KINDS = values('customer_terms', 'privacy', 'worker_rules');
+export type PolicyKind = (typeof POLICY_KINDS)[number];
+
+/** A published version replaces the live one, which becomes `archived`. */
+export const POLICY_STATUSES = values('draft', 'live', 'archived');
+export type PolicyStatus = (typeof POLICY_STATUSES)[number];
+
+export const REPORT_KINDS = values(
+  'revenue',
+  'placements',
+  'workers',
+  'payouts',
+  'complaints',
+  'growth',
+  'daily_ops',
+);
+export type ReportKind = (typeof REPORT_KINDS)[number];
+
+export const REPORT_FREQUENCIES = values('daily', 'weekly', 'monthly');
+export type ReportFrequency = (typeof REPORT_FREQUENCIES)[number];
+
+/** PDF waits on the document renderer; CSV today. */
+export const REPORT_FORMATS = values('csv', 'pdf');
+export type ReportFormat = (typeof REPORT_FORMATS)[number];

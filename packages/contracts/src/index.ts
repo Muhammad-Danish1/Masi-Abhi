@@ -11,3 +11,5 @@ export * as hiring from './hiring';
 export * as placements from './placements';
 export * as communication from './communication';
 export * as support from './support';
+export * as content from './content';
+export * as reports from './reports';
