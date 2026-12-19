@@ -56,9 +56,10 @@ export function createDiskStorage(options: {
     const file = fileFor(bucket, path);
     if (!file) return null;
     try {
+      // Local uploads and their metadata only exist at runtime. Keep them out of the build.
       const [body, meta] = await Promise.all([
-        readFile(file),
-        readFile(`${file}.meta.json`, 'utf8').catch(() => '{}'),
+        readFile(/* turbopackIgnore: true */ file),
+        readFile(/* turbopackIgnore: true */ `${file}.meta.json`, 'utf8').catch(() => '{}'),
       ]);
       const contentType =
         (JSON.parse(meta) as { contentType?: string }).contentType ?? 'application/octet-stream';
@@ -87,7 +88,7 @@ export function createDiskStorage(options: {
     async exists(bucket, path) {
       const file = fileFor(bucket, path);
       if (!file) return false;
-      return stat(file).then(
+      return stat(/* turbopackIgnore: true */ file).then(
         (s) => s.isFile(),
         () => false,
       );

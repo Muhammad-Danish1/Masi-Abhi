@@ -1,4 +1,4 @@
-import base from '@masi/config/eslint/base';
+import { base } from '@masi/config/eslint/base';
 import expo from 'eslint-config-expo/flat.js';
 
 /** Expo's React Native rules, then the shared Masi TypeScript rules. */
