@@ -19,20 +19,31 @@ export function ago(iso: string | null, now = Date.now()): string {
 }
 
 export function shortDate(iso: string): string {
-  return new Intl.DateTimeFormat('en-PK', { day: 'numeric', month: 'short', year: 'numeric', timeZone: TZ }).format(
-    new Date(iso),
-  );
+  return new Intl.DateTimeFormat('en-PK', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: TZ,
+  }).format(new Date(iso));
 }
 
 /** "10:42 AM" today, "Kal 6:12 PM" yesterday, otherwise "3 Dec, 6:12 PM". */
 export function clockTime(iso: string, now = new Date()): string {
   const d = new Date(iso);
   const day = (x: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(x);
-  const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ }).format(d);
+  const time = new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: TZ,
+  }).format(d);
   if (day(d) === day(now)) return time;
   const yesterday = new Date(now.getTime() - 86_400_000);
   if (day(d) === day(yesterday)) return `Kal ${time}`;
-  const date = new Intl.DateTimeFormat('en-PK', { day: 'numeric', month: 'short', timeZone: TZ }).format(d);
+  const date = new Intl.DateTimeFormat('en-PK', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: TZ,
+  }).format(d);
   return `${date}, ${time}`;
 }
 

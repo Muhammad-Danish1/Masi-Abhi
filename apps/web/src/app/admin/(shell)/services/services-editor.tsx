@@ -44,8 +44,17 @@ const FEES: { key: keyof Pricing; label: string; unit: 'pct' | 'rs'; hint?: stri
   { key: 'oneTimeCommissionBps', label: 'One-time commission', unit: 'pct' },
   { key: 'platformFeeOneTimePaisa', label: 'Platform fee per booking', unit: 'rs' },
   { key: 'platformFeeTrialPaisa', label: 'Platform fee per trial', unit: 'rs' },
-  { key: 'lateCancellationFeePaisa', label: 'Late cancellation fee', unit: 'rs', hint: 'Masi assign hone ke baad' },
-  { key: 'lateCancellationWorkerShareBps', label: 'Late cancellation · masi ka hissa', unit: 'pct' },
+  {
+    key: 'lateCancellationFeePaisa',
+    label: 'Late cancellation fee',
+    unit: 'rs',
+    hint: 'Masi assign hone ke baad',
+  },
+  {
+    key: 'lateCancellationWorkerShareBps',
+    label: 'Late cancellation · masi ka hissa',
+    unit: 'pct',
+  },
 ];
 
 const toShown = (unit: 'pct' | 'rs', v: number) => String(unit === 'pct' ? v / 100 : v / 100);
@@ -67,7 +76,9 @@ export function ServicesEditor({
   areas: { id: string; name: string; bps: number; status: string }[] | null;
   courses: { id: string; title: string }[] | null;
 }) {
-  const [pkgDraft, setPkgDraft] = useState<Record<string, { price?: string; active?: boolean }>>({});
+  const [pkgDraft, setPkgDraft] = useState<Record<string, { price?: string; active?: boolean }>>(
+    {},
+  );
   const [svcDraft, setSvcDraft] = useState<Record<string, boolean>>({});
   const [feeDraft, setFeeDraft] = useState<Partial<Record<keyof Pricing, string>>>({});
   const [editingPrice, setEditingPrice] = useState<string | null>(null);
@@ -97,7 +108,8 @@ export function ServicesEditor({
       const change: { id: string; pricePaisa?: number; active?: boolean } = { id: p.id };
       if (d.price !== undefined) {
         const n = Number(d.price);
-        if (!d.price.trim() || !Number.isFinite(n) || n <= 0) errs[`pkg.${p.id}`] = 'Sahi price likhein';
+        if (!d.price.trim() || !Number.isFinite(n) || n <= 0)
+          errs[`pkg.${p.id}`] = 'Sahi price likhein';
         else if (toStored(d.price) !== p.pricePaisa) change.pricePaisa = toStored(d.price);
       }
       if (d.active !== undefined && d.active !== p.active) change.active = d.active;
@@ -119,8 +131,10 @@ export function ServicesEditor({
     const surcharge = feeDraft.nightSundaySurchargeBps;
     if (surcharge !== undefined) {
       const n = Number(surcharge);
-      if (!surcharge.trim() || !Number.isFinite(n) || n < 0 || n > 100) errs['fee.nightSundaySurchargeBps'] = '0–100%';
-      else if (toStored(surcharge) !== pricing.nightSundaySurchargeBps) fees.nightSundaySurchargeBps = toStored(surcharge);
+      if (!surcharge.trim() || !Number.isFinite(n) || n < 0 || n > 100)
+        errs['fee.nightSundaySurchargeBps'] = '0–100%';
+      else if (toStored(surcharge) !== pricing.nightSundaySurchargeBps)
+        fees.nightSundaySurchargeBps = toStored(surcharge);
     }
     return { pkgs, svcs, fees, errs, count: pkgs.length + svcs.length + Object.keys(fees).length };
   }, [packages, services, pkgDraft, svcDraft, feeDraft, pricing]);
@@ -158,7 +172,8 @@ export function ServicesEditor({
       } else setFormError(res.message);
     });
 
-  const feeValue = (key: keyof Pricing, unit: 'pct' | 'rs') => feeDraft[key] ?? toShown(unit, pricing[key]);
+  const feeValue = (key: keyof Pricing, unit: 'pct' | 'rs') =>
+    feeDraft[key] ?? toShown(unit, pricing[key]);
   const fairRate = pricing.fairRatePerHourPaisa;
 
   return (
@@ -195,7 +210,11 @@ export function ServicesEditor({
                 }
               />
               {monthly.length === 0 ? (
-                <EmptyState icon={PackageOpen} title="Koi monthly service nahi" body="+ Service se pehli service banayein." />
+                <EmptyState
+                  icon={PackageOpen}
+                  title="Koi monthly service nahi"
+                  body="+ Service se pehli service banayein."
+                />
               ) : (
                 <Table>
                   <THead>
@@ -222,7 +241,14 @@ export function ServicesEditor({
                       const addon = s.monthlyAddonPaisa;
                       const Icon = serviceIcon(s.icon);
                       return (
-                        <TR key={s.id} className={cn(svcDraft[s.id] !== undefined && svcDraft[s.id] !== s.active && 'bg-primary-tint')}>
+                        <TR
+                          key={s.id}
+                          className={cn(
+                            svcDraft[s.id] !== undefined &&
+                              svcDraft[s.id] !== s.active &&
+                              'bg-primary-tint',
+                          )}
+                        >
                           <TD>
                             <span className="flex items-center gap-2 font-bold">
                               <Icon className="size-4 text-primary" />
@@ -268,13 +294,22 @@ export function ServicesEditor({
               <PanelHeader
                 title="One-time packages · fixed price"
                 actions={
-                  <Button variant="outline" size="sm" onClick={() => setPackageDialog('new')} disabled={services.length === 0}>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setPackageDialog('new')}
+                    disabled={services.length === 0}
+                  >
                     <Plus /> Package
                   </Button>
                 }
               />
               {packages.length === 0 ? (
-                <EmptyState icon={PackageOpen} title="Koi package nahi" body="+ Package se one-time package banayein." />
+                <EmptyState
+                  icon={PackageOpen}
+                  title="Koi package nahi"
+                  body="+ Package se one-time package banayein."
+                />
               ) : (
                 <Table>
                   <THead>
@@ -295,14 +330,23 @@ export function ServicesEditor({
                     {packages.map((p) => {
                       const d = pkgDraft[p.id];
                       const priceText = d?.price ?? String(p.pricePaisa / 100);
-                      const price = d?.price !== undefined && Number(d.price) > 0 ? toStored(d.price) : p.pricePaisa;
-                      const payout = p.perWorker ? p.payoutPerWorkerPaisa : p.payoutPerWorkerPaisa * p.workers;
+                      const price =
+                        d?.price !== undefined && Number(d.price) > 0
+                          ? toStored(d.price)
+                          : p.pricePaisa;
+                      const payout = p.perWorker
+                        ? p.payoutPerWorkerPaisa
+                        : p.payoutPerWorkerPaisa * p.workers;
                       const margin = price - payout;
                       const edited = changes.pkgs.some((c) => c.id === p.id);
                       const active = d?.active ?? p.active;
                       const err = errors[`pkg.${p.id}`];
                       return (
-                        <TR key={p.id} className={cn(edited && 'bg-primary-tint')} data-testid={`pkg-${p.code}`}>
+                        <TR
+                          key={p.id}
+                          className={cn(edited && 'bg-primary-tint')}
+                          data-testid={`pkg-${p.code}`}
+                        >
                           <TD>
                             <span className="flex flex-col">
                               <span className="font-bold">
@@ -313,7 +357,10 @@ export function ServicesEditor({
                                   </Badge>
                                 ) : null}
                               </span>
-                              <span className="text-xs text-muted-foreground">{p.serviceName}{p.isAddon ? ' · add-on' : ''}</span>
+                              <span className="text-xs text-muted-foreground">
+                                {p.serviceName}
+                                {p.isAddon ? ' · add-on' : ''}
+                              </span>
                             </span>
                           </TD>
                           <TD>{minutes(p.durationMinutes)}</TD>
@@ -329,7 +376,10 @@ export function ServicesEditor({
                                 value={priceText}
                                 aria-invalid={!!err}
                                 onChange={(e) =>
-                                  setPkgDraft((x) => ({ ...x, [p.id]: { ...x[p.id], price: e.target.value } }))
+                                  setPkgDraft((x) => ({
+                                    ...x,
+                                    [p.id]: { ...x[p.id], price: e.target.value },
+                                  }))
                                 }
                                 onBlur={() => setEditingPrice(null)}
                                 onKeyDown={(e) => e.key === 'Enter' && setEditingPrice(null)}
@@ -345,7 +395,9 @@ export function ServicesEditor({
                                 {rupees(price)}
                               </button>
                             )}
-                            {err ? <span className="block text-xs font-semibold text-danger">{err}</span> : null}
+                            {err ? (
+                              <span className="block text-xs font-semibold text-danger">{err}</span>
+                            ) : null}
                           </TD>
                           <TD>
                             {rupees(p.payoutPerWorkerPaisa)}
@@ -359,7 +411,9 @@ export function ServicesEditor({
                               aria-label={`${p.name['ur-Latn']} active`}
                               checked={active}
                               disabled={pending}
-                              onCheckedChange={(v) => setPkgDraft((x) => ({ ...x, [p.id]: { ...x[p.id], active: v } }))}
+                              onCheckedChange={(v) =>
+                                setPkgDraft((x) => ({ ...x, [p.id]: { ...x[p.id], active: v } }))
+                              }
                             />
                           </TD>
                           <TD>
@@ -395,10 +449,14 @@ export function ServicesEditor({
                         className={cn(
                           'flex h-11 items-center gap-2 rounded-[12px] border bg-card px-3.5 focus-within:border-primary',
                           err && 'border-destructive',
-                          feeDraft[f.key] !== undefined && Number(feeDraft[f.key]) * 100 !== pricing[f.key] && 'border-marigold',
+                          feeDraft[f.key] !== undefined &&
+                            Number(feeDraft[f.key]) * 100 !== pricing[f.key] &&
+                            'border-marigold',
                         )}
                       >
-                        {f.unit === 'rs' ? <span className="text-[14px] text-muted-foreground">Rs</span> : null}
+                        {f.unit === 'rs' ? (
+                          <span className="text-[14px] text-muted-foreground">Rs</span>
+                        ) : null}
                         <input
                           inputMode="decimal"
                           aria-label={f.label}
@@ -407,14 +465,18 @@ export function ServicesEditor({
                           disabled={pending}
                           onChange={(e) => setFeeDraft((x) => ({ ...x, [f.key]: e.target.value }))}
                         />
-                        {f.unit === 'pct' ? <span className="text-[14px] text-muted-foreground">%</span> : null}
+                        {f.unit === 'pct' ? (
+                          <span className="text-[14px] text-muted-foreground">%</span>
+                        ) : null}
                       </span>
                       {err ? (
                         <span role="alert" className="text-xs font-semibold text-danger">
                           {err}
                         </span>
                       ) : f.hint ? (
-                        <span className="text-[12px] leading-snug text-muted-foreground">{f.hint}</span>
+                        <span className="text-[12px] leading-snug text-muted-foreground">
+                          {f.hint}
+                        </span>
                       ) : null}
                     </label>
                   );
@@ -459,15 +521,23 @@ export function ServicesEditor({
                         'h-8 w-14 rounded-[8px] border bg-card px-2 text-right font-extrabold outline-none focus:border-primary',
                         errors['fee.nightSundaySurchargeBps'] && 'border-destructive',
                       )}
-                      value={feeDraft.nightSundaySurchargeBps ?? toShown('pct', pricing.nightSundaySurchargeBps)}
+                      value={
+                        feeDraft.nightSundaySurchargeBps ??
+                        toShown('pct', pricing.nightSundaySurchargeBps)
+                      }
                       disabled={pending}
-                      onChange={(e) => setFeeDraft((x) => ({ ...x, nightSundaySurchargeBps: e.target.value }))}
+                      onChange={(e) =>
+                        setFeeDraft((x) => ({ ...x, nightSundaySurchargeBps: e.target.value }))
+                      }
                     />
                     %
                   </span>
                 </div>
                 {areas !== null ? (
-                  <Link href="/admin/areas" className="pt-1 text-[12.5px] font-bold text-primary hover:underline">
+                  <Link
+                    href="/admin/areas"
+                    className="pt-1 text-[12.5px] font-bold text-primary hover:underline"
+                  >
                     Areas mein multiplier badlein →
                   </Link>
                 ) : null}
@@ -486,9 +556,13 @@ export function ServicesEditor({
             <span>
               {changes.pkgs.length > 0 ? `${changes.pkgs.length} package · ` : ''}
               {changes.svcs.length > 0 ? `${changes.svcs.length} service · ` : ''}
-              {Object.keys(changes.fees).length > 0 ? `${Object.keys(changes.fees).length} fee` : ''}
+              {Object.keys(changes.fees).length > 0
+                ? `${Object.keys(changes.fees).length} fee`
+                : ''}
             </span>
-            <span>Sab ek saath lagenge. Pehle se bani bookings aur placements purane price pe rahengi.</span>
+            <span>
+              Sab ek saath lagenge. Pehle se bani bookings aur placements purane price pe rahengi.
+            </span>
           </span>
         }
         confirmLabel="Publish"

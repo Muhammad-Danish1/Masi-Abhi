@@ -23,10 +23,14 @@ async function client(token: string | null) {
   });
 }
 
-type Args<E extends AnyEndpoint> = object extends CallArgs<E> ? [args?: CallArgs<E>] : [args: CallArgs<E>];
+type Args<E extends AnyEndpoint> =
+  object extends CallArgs<E> ? [args?: CallArgs<E>] : [args: CallArgs<E>];
 
 /** Calls the API as the signed-in staff member. */
-export async function callApi<E extends AnyEndpoint>(endpoint: E, ...args: Args<E>): Promise<OutputOf<E>> {
+export async function callApi<E extends AnyEndpoint>(
+  endpoint: E,
+  ...args: Args<E>
+): Promise<OutputOf<E>> {
   const session = await readSession();
   const api = await client(session?.accessToken ?? null);
   return (api.call as (e: E, ...a: unknown[]) => Promise<OutputOf<E>>)(endpoint, ...args);
@@ -78,8 +82,7 @@ export async function load<E extends AnyEndpoint>(
 }
 
 export type ActionResult<T = undefined> =
-  | { ok: true; data: T }
-  | { ok: false; message: string; fieldErrors: Record<string, string> };
+  { ok: true; data: T } | { ok: false; message: string; fieldErrors: Record<string, string> };
 
 /** Runs a mutation for a Server Action and turns failures into form-friendly results. */
 export async function act<T>(run: () => Promise<T>): Promise<ActionResult<T>> {
@@ -89,7 +92,8 @@ export async function act<T>(run: () => Promise<T>): Promise<ActionResult<T>> {
     if (error instanceof ApiError && error.status === 401) redirect('/admin/login?expired=1');
     const issues =
       error instanceof ApiError && error.code === 'validation_failed'
-        ? ((error.details as { issues?: { path: string; message: string }[] } | undefined)?.issues ?? [])
+        ? ((error.details as { issues?: { path: string; message: string }[] } | undefined)
+            ?.issues ?? [])
         : [];
     return {
       ok: false,

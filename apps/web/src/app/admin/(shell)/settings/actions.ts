@@ -24,7 +24,10 @@ export async function saveSettings(
       return {
         ...res,
         fieldErrors: Object.fromEntries(
-          Object.entries(res.fieldErrors).map(([k, v]) => [k.startsWith('pricing.') ? k : `pricing.${k}`, v]),
+          Object.entries(res.fieldErrors).map(([k, v]) => [
+            k.startsWith('pricing.') ? k : `pricing.${k}`,
+            v,
+          ]),
         ),
       };
     }

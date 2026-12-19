@@ -115,7 +115,11 @@ export default function WorkerProfile() {
                     area: p.areas[0]?.name ?? 'Lahore',
                   })}
                 </Text>
-                <Tag label={t('worker.level', { n: p.level })} tone="p" style={{ alignSelf: 'flex-start' }} />
+                <Tag
+                  label={t('worker.level', { n: p.level })}
+                  tone="p"
+                  style={{ alignSelf: 'flex-start' }}
+                />
               </Col>
             </Row>
             <Divider />
@@ -179,10 +183,26 @@ export default function WorkerProfile() {
       </List>
 
       <List>
-        <ListItem leading={<IconBox icon={Sparkles} tone="m" size="sm" />} title={t('worker.skills')} onPress={soon} />
-        <ListItem leading={<IconBox icon={Clock3} tone="m" size="sm" />} title={t('worker.myTime')} onPress={soon} />
-        <ListItem leading={<IconBox icon={CalendarCheck} tone="m" size="sm" />} title={t('worker.myAttendance')} onPress={soon} />
-        <ListItem leading={<IconBox icon={LifeBuoy} tone="m" size="sm" />} title={t('worker.help')} onPress={soon} />
+        <ListItem
+          leading={<IconBox icon={Sparkles} tone="m" size="sm" />}
+          title={t('worker.skills')}
+          onPress={soon}
+        />
+        <ListItem
+          leading={<IconBox icon={Clock3} tone="m" size="sm" />}
+          title={t('worker.myTime')}
+          onPress={soon}
+        />
+        <ListItem
+          leading={<IconBox icon={CalendarCheck} tone="m" size="sm" />}
+          title={t('worker.myAttendance')}
+          onPress={soon}
+        />
+        <ListItem
+          leading={<IconBox icon={LifeBuoy} tone="m" size="sm" />}
+          title={t('worker.help')}
+          onPress={soon}
+        />
         <ListItem
           leading={<IconBox icon={UserPlus} tone="a" size="sm" />}
           title={t('worker.referSaheli')}

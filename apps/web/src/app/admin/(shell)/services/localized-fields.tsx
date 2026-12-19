@@ -55,7 +55,11 @@ export function LocalizedFields({
                   onChange={(e) => onChange({ ...value, [l.key]: e.target.value })}
                 />
               ) : (
-                <Input {...common} size="sm" onChange={(e) => onChange({ ...value, [l.key]: e.target.value })} />
+                <Input
+                  {...common}
+                  size="sm"
+                  onChange={(e) => onChange({ ...value, [l.key]: e.target.value })}
+                />
               )}
             </Field>
           );

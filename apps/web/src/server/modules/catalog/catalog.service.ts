@@ -281,7 +281,10 @@ export async function publishCatalog(
 ) {
   return inTransaction(ctx, async (tx) => {
     for (const change of input.packages) {
-      const [current] = await tx.select().from(schema.packages).where(eq(schema.packages.id, change.id));
+      const [current] = await tx
+        .select()
+        .from(schema.packages)
+        .where(eq(schema.packages.id, change.id));
       if (!current) throw notFound('package');
       const set = {
         ...(change.pricePaisa === undefined ? {} : { pricePaisa: change.pricePaisa }),
@@ -305,7 +308,10 @@ export async function publishCatalog(
         entityType: 'package',
         entityId: change.id,
         summary: `${current.name.en}: ${parts.join(', ') || 'no change'}`,
-        metadata: { before: { pricePaisa: current.pricePaisa, active: current.active }, after: set },
+        metadata: {
+          before: { pricePaisa: current.pricePaisa, active: current.active },
+          after: set,
+        },
       });
     }
     for (const change of input.services) {

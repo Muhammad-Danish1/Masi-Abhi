@@ -184,7 +184,11 @@ export function ProfileForm({
           </Pressable>
         </Field>
         {showReferral ? (
-          <Field label={t('setup.referral')} optionalLabel={t('common.optional')} error={referralError}>
+          <Field
+            label={t('setup.referral')}
+            optionalLabel={t('common.optional')}
+            error={referralError}
+          >
             <Input
               value={referral}
               onChangeText={(v) => setReferral(v.toUpperCase())}

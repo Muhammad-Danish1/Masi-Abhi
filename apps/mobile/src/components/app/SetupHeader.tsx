@@ -4,7 +4,15 @@ import { useI18n } from '@/providers/i18n';
 import { colors, size } from '@/theme';
 
 /** Signup app bar with "n / 3" and the three-part progress line. */
-export function SetupHeader({ title, step, onBack }: { title: string; step: 1 | 2 | 3; onBack?: () => void }) {
+export function SetupHeader({
+  title,
+  step,
+  onBack,
+}: {
+  title: string;
+  step: 1 | 2 | 3;
+  onBack?: () => void;
+}) {
   const { t, rtl } = useI18n();
   return (
     <View>

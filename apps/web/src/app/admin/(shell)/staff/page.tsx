@@ -39,7 +39,9 @@ export default async function StaffPage({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const page = Math.max(1, Number(sp.page) || 1);
   const auditPage = Math.max(1, Number(sp.audit) || 1);
-  const role: StaffRole = STAFF_ROLES.includes(sp.role as StaffRole) ? (sp.role as StaffRole) : 'support_agent';
+  const role: StaffRole = STAFF_ROLES.includes(sp.role as StaffRole)
+    ? (sp.role as StaffRole)
+    : 'support_agent';
   const q = sp.q?.trim() || undefined;
 
   const [team, areas, perms, audit] = await Promise.all([
@@ -84,7 +86,11 @@ export default async function StaffPage({ searchParams }: { searchParams: Promis
                 <EmptyState
                   icon={Users}
                   title={q ? `"${q}" se koi nahi mila` : 'Abhi team mein koi nahi'}
-                  body={q ? 'Naam ya email ka koi aur hissa likh kar dekhein.' : 'Pehla member invite karein.'}
+                  body={
+                    q
+                      ? 'Naam ya email ka koi aur hissa likh kar dekhein.'
+                      : 'Pehla member invite karein.'
+                  }
                 />
               ) : (
                 <>
@@ -118,7 +124,9 @@ export default async function StaffPage({ searchParams }: { searchParams: Promis
                                   <>
                                     {m.fullName}
                                     {m.userId === me.id ? (
-                                      <span className="ml-1.5 text-xs font-semibold text-muted-foreground">(aap)</span>
+                                      <span className="ml-1.5 text-xs font-semibold text-muted-foreground">
+                                        (aap)
+                                      </span>
                                     ) : null}
                                   </>
                                 }
@@ -126,7 +134,9 @@ export default async function StaffPage({ searchParams }: { searchParams: Promis
                               />
                             </TD>
                             <TD>
-                              <Badge tone={ROLE_TONES[m.staffRole]}>{ROLE_LABELS[m.staffRole]}</Badge>
+                              <Badge tone={ROLE_TONES[m.staffRole]}>
+                                {ROLE_LABELS[m.staffRole]}
+                              </Badge>
                             </TD>
                             <TD wrap>
                               {m.areaIds.length === 0
@@ -224,7 +234,11 @@ export default async function StaffPage({ searchParams }: { searchParams: Promis
               permissions={perms.data.permissions}
               isDefault={perms.data.isDefault}
               locked={perms.data.locked}
-              roleLinks={STAFF_ROLES.map((r) => ({ role: r, label: ROLE_LABELS[r], href: href({ role: r }) }))}
+              roleLinks={STAFF_ROLES.map((r) => ({
+                role: r,
+                label: ROLE_LABELS[r],
+                href: href({ role: r }),
+              }))}
             />
           )
         }

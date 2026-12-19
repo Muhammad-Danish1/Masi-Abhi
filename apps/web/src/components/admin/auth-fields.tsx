@@ -37,7 +37,11 @@ export function FormNotice({ tone, text }: { tone: 'danger' | 'info'; text: stri
         tone === 'danger' ? 'bg-danger-soft text-danger' : 'bg-info-soft text-info',
       )}
     >
-      {tone === 'danger' ? <CircleAlert className="size-[18px] shrink-0" /> : <Info className="size-[18px] shrink-0" />}
+      {tone === 'danger' ? (
+        <CircleAlert className="size-[18px] shrink-0" />
+      ) : (
+        <Info className="size-[18px] shrink-0" />
+      )}
       <span>{text}</span>
     </div>
   );

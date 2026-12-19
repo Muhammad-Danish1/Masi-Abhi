@@ -11,11 +11,18 @@ export type RefreshOutcome =
  * Trades a refresh token for a new session. Locally this is the dev stand-in
  * for `supabase.auth.refreshSession` on the same origin.
  */
-export async function refreshStaffSession(origin: string, refreshToken: string): Promise<RefreshOutcome> {
+export async function refreshStaffSession(
+  origin: string,
+  refreshToken: string,
+): Promise<RefreshOutcome> {
   try {
     const res = await fetch(new URL('/api/dev/auth/refresh', origin), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Platform': 'admin' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'X-Platform': 'admin',
+      },
       body: JSON.stringify({ refreshToken }),
       cache: 'no-store',
     });

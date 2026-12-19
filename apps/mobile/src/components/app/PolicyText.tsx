@@ -5,7 +5,10 @@ import { Col, Text } from '@/components/ui';
  * (numbered lines stay as written). Enough for c-legal without a renderer.
  */
 export function PolicyText({ source }: { source: string }) {
-  const blocks = source.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+  const blocks = source
+    .split(/\n{2,}/)
+    .map((b) => b.trim())
+    .filter(Boolean);
   return (
     <Col gap={12} testID="policy-text">
       {blocks.map((block, i) => {

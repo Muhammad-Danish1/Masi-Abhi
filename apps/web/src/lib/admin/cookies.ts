@@ -52,7 +52,11 @@ export function safeNext(next: string | null | undefined): string {
   if (!next || !next.startsWith('/admin') || next.startsWith('//') || next.includes('\\')) {
     return '/admin';
   }
-  if (PUBLIC_ADMIN_PATHS.some((p) => next === p || next.startsWith(`${p}/`) || next.startsWith(`${p}?`))) {
+  if (
+    PUBLIC_ADMIN_PATHS.some(
+      (p) => next === p || next.startsWith(`${p}/`) || next.startsWith(`${p}?`),
+    )
+  ) {
     return '/admin';
   }
   return next;

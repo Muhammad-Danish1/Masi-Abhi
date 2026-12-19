@@ -15,7 +15,13 @@ import { Switch } from '@/components/ui/checkbox';
 import { DialogBody, DialogContent, DialogFooter, DialogHeader } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Field } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Table, TBody, TD, TH, THead, TR } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
@@ -59,7 +65,9 @@ export function AddAreaButton({ cities, city }: { cities: City[]; city: string }
       <Button onClick={() => setOpen(true)}>
         <Plus /> Area add karein
       </Button>
-      {open ? <AreaDialog area={null} cities={cities} defaultCity={city} onClose={() => setOpen(false)} /> : null}
+      {open ? (
+        <AreaDialog area={null} cities={cities} defaultCity={city} onClose={() => setOpen(false)} />
+      ) : null}
     </>
   );
 }
@@ -155,7 +163,14 @@ export function AreasTable({ areas, cities }: { areas: Area[]; cities: City[] })
           })}
         </TBody>
       </Table>
-      {editing ? <AreaDialog area={editing} cities={cities} defaultCity={editing.city} onClose={() => setEditing(null)} /> : null}
+      {editing ? (
+        <AreaDialog
+          area={editing}
+          cities={cities}
+          defaultCity={editing.city}
+          onClose={() => setEditing(null)}
+        />
+      ) : null}
       <ConfirmDialog
         open={pausing !== null}
         onOpenChange={(v) => !v && setPausing(null)}
@@ -185,10 +200,14 @@ function AreaDialog({
   const [name, setName] = useState(area?.name ?? '');
   const [city, setCity] = useState(area?.city ?? defaultCity);
   const [status, setStatus] = useState<Area['status']>(area?.status ?? 'coming_soon');
-  const [multiplier, setMultiplier] = useState(((area?.priceMultiplierBps ?? 10_000) / 10_000).toFixed(2));
+  const [multiplier, setMultiplier] = useState(
+    ((area?.priceMultiplierBps ?? 10_000) / 10_000).toFixed(2),
+  );
   const [waitlist, setWaitlist] = useState(area?.waitlistEnabled ?? true);
   const [instant, setInstant] = useState(area?.instantEnabled ?? true);
-  const [boundary, setBoundary] = useState<Polygon | null>((area?.boundary as Polygon | null) ?? null);
+  const [boundary, setBoundary] = useState<Polygon | null>(
+    (area?.boundary as Polygon | null) ?? null,
+  );
   const [geoText, setGeoText] = useState(area?.boundary ? JSON.stringify(area.boundary) : '');
   const [lat, setLat] = useState(start0 ? String(start0.lat) : '');
   const [lng, setLng] = useState(start0 ? String(start0.lng) : '');
@@ -206,7 +225,13 @@ function AreaDialog({
     if (!lat.trim() || !(Math.abs(la) <= 90)) e.lat = 'Latitude (jaise 31.4697)';
     if (!lng.trim() || !(Math.abs(ln) <= 180)) e.lng = 'Longitude (jaise 74.2728)';
     if (!(r >= 0.2 && r <= 15)) e.radius = '0.2 se 15 km';
-    setErrors((x) => ({ ...x, lat: e.lat ?? '', lng: e.lng ?? '', radius: e.radius ?? '', boundary: '' }));
+    setErrors((x) => ({
+      ...x,
+      lat: e.lat ?? '',
+      lng: e.lng ?? '',
+      radius: e.radius ?? '',
+      boundary: '',
+    }));
     if (Object.keys(e).length > 0) return;
     const p = circle(la, ln, r);
     setBoundary(p);
@@ -262,16 +287,28 @@ function AreaDialog({
   return (
     <Dialog.Root open onOpenChange={(v) => !v && !pending && onClose()}>
       <DialogContent wide>
-        <DialogHeader title={area ? `Area · ${area.name}` : 'Naya area'} description="Hadood banayein — saved addresses khud is area mein aa jayenge" />
+        <DialogHeader
+          title={area ? `Area · ${area.name}` : 'Naya area'}
+          description="Hadood banayein — saved addresses khud is area mein aa jayenge"
+        />
         <DialogBody>
           {formError ? (
-            <p role="alert" className="rounded-[12px] bg-danger-soft px-3 py-2.5 text-[13px] font-semibold text-danger">
+            <p
+              role="alert"
+              className="rounded-[12px] bg-danger-soft px-3 py-2.5 text-[13px] font-semibold text-danger"
+            >
               {formError}
             </p>
           ) : null}
           <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
             <Field label="Area naam" htmlFor="area-name" error={errors.name}>
-              <Input id="area-name" value={name} onChange={(e) => setName(e.target.value)} disabled={pending} aria-invalid={!!errors.name} />
+              <Input
+                id="area-name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                disabled={pending}
+                aria-invalid={!!errors.name}
+              />
             </Field>
             <Field label="City">
               <Select value={city} onValueChange={setCity} disabled={pending}>
@@ -291,11 +328,24 @@ function AreaDialog({
 
           <div className="relative h-[220px] overflow-hidden rounded-[16px] bg-[#F1E1CB]">
             <span className="absolute top-3 left-3 rounded-full bg-white px-2.5 py-1 text-[11.5px] font-bold">
-              {boundary ? `${points} points · ${areaKm2(boundary).toFixed(1)} km²` : 'Hadood abhi nahi'}
+              {boundary
+                ? `${points} points · ${areaKm2(boundary).toFixed(1)} km²`
+                : 'Hadood abhi nahi'}
             </span>
             {boundary ? (
-              <svg viewBox="0 0 560 220" className="size-full" aria-label="Area boundary preview" role="img">
-                <path d={previewPath(boundary, 560, 220, 28)} fill="#C9CAB4" stroke="#0E5A52" strokeWidth={2} strokeDasharray="6 4" />
+              <svg
+                viewBox="0 0 560 220"
+                className="size-full"
+                aria-label="Area boundary preview"
+                role="img"
+              >
+                <path
+                  d={previewPath(boundary, 560, 220, 28)}
+                  fill="#C9CAB4"
+                  stroke="#0E5A52"
+                  strokeWidth={2}
+                  strokeDasharray="6 4"
+                />
               </svg>
             ) : (
               <div className="flex size-full items-center justify-center text-[13px] font-semibold text-[#7A6A52]">
@@ -329,20 +379,45 @@ function AreaDialog({
           {mode === 'circle' ? (
             <div className="grid grid-cols-[1fr_1fr_120px_auto] items-end gap-3 max-md:grid-cols-1">
               <Field label="Centre latitude" htmlFor="area-lat" error={errors.lat || undefined}>
-                <Input id="area-lat" size="sm" inputMode="decimal" value={lat} onChange={(e) => setLat(e.target.value)} disabled={pending} />
+                <Input
+                  id="area-lat"
+                  size="sm"
+                  inputMode="decimal"
+                  value={lat}
+                  onChange={(e) => setLat(e.target.value)}
+                  disabled={pending}
+                />
               </Field>
               <Field label="Centre longitude" htmlFor="area-lng" error={errors.lng || undefined}>
-                <Input id="area-lng" size="sm" inputMode="decimal" value={lng} onChange={(e) => setLng(e.target.value)} disabled={pending} />
+                <Input
+                  id="area-lng"
+                  size="sm"
+                  inputMode="decimal"
+                  value={lng}
+                  onChange={(e) => setLng(e.target.value)}
+                  disabled={pending}
+                />
               </Field>
               <Field label="Radius (km)" htmlFor="area-radius" error={errors.radius || undefined}>
-                <Input id="area-radius" size="sm" inputMode="decimal" value={radius} onChange={(e) => setRadius(e.target.value)} disabled={pending} />
+                <Input
+                  id="area-radius"
+                  size="sm"
+                  inputMode="decimal"
+                  value={radius}
+                  onChange={(e) => setRadius(e.target.value)}
+                  disabled={pending}
+                />
               </Field>
               <Button variant="soft" size="sm" onClick={draw} disabled={pending}>
                 Hadood banayein
               </Button>
             </div>
           ) : (
-            <Field label="Boundary (GeoJSON Polygon, [lng, lat])" htmlFor="area-geo" error={errors.boundary || undefined}>
+            <Field
+              label="Boundary (GeoJSON Polygon, [lng, lat])"
+              htmlFor="area-geo"
+              error={errors.boundary || undefined}
+            >
               <Textarea
                 id="area-geo"
                 rows={4}
@@ -362,10 +437,21 @@ function AreaDialog({
 
           <div className="grid grid-cols-4 gap-3 max-md:grid-cols-2">
             <Field label="Price ×" htmlFor="area-mult" error={errors.priceMultiplierBps}>
-              <Input id="area-mult" size="sm" inputMode="decimal" value={multiplier} onChange={(e) => setMultiplier(e.target.value)} disabled={pending} />
+              <Input
+                id="area-mult"
+                size="sm"
+                inputMode="decimal"
+                value={multiplier}
+                onChange={(e) => setMultiplier(e.target.value)}
+                disabled={pending}
+              />
             </Field>
             <Field label="Status">
-              <Select value={status} onValueChange={(v) => setStatus(v as Area['status'])} disabled={pending}>
+              <Select
+                value={status}
+                onValueChange={(v) => setStatus(v as Area['status'])}
+                disabled={pending}
+              >
                 <SelectTrigger aria-label="Status">
                   <SelectValue />
                 </SelectTrigger>
@@ -379,13 +465,23 @@ function AreaDialog({
             <label className="flex flex-col gap-2">
               <span className="text-[13px] font-bold">Waitlist</span>
               <span className="flex h-10 items-center">
-                <Switch checked={waitlist} onCheckedChange={setWaitlist} aria-label="Waitlist" disabled={pending} />
+                <Switch
+                  checked={waitlist}
+                  onCheckedChange={setWaitlist}
+                  aria-label="Waitlist"
+                  disabled={pending}
+                />
               </span>
             </label>
             <label className="flex flex-col gap-2">
               <span className="text-[13px] font-bold">Instant booking</span>
               <span className="flex h-10 items-center">
-                <Switch checked={instant} onCheckedChange={setInstant} aria-label="Instant booking" disabled={pending} />
+                <Switch
+                  checked={instant}
+                  onCheckedChange={setInstant}
+                  aria-label="Instant booking"
+                  disabled={pending}
+                />
               </span>
             </label>
           </div>

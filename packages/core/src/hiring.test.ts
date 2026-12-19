@@ -141,7 +141,10 @@ describe('monthlySalaryTiers', () => {
       fullDay: 4_000_000,
       liveIn: 4_000_000,
     });
-    const cook = { code: 'khana', monthlyAddonPaisa: { partTime: 300_000, fullDay: 500_000, liveIn: 500_000 } };
+    const cook = {
+      code: 'khana',
+      monthlyAddonPaisa: { partTime: 300_000, fullDay: 500_000, liveIn: 500_000 },
+    };
     const tiers = monthlySalaryTiers(cook, pricing);
     expect(tiers.partTime).toBeGreaterThan(1_500_000);
     expect(tiers.fullDay).toBeGreaterThan(4_000_000);

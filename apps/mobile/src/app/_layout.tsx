@@ -26,7 +26,9 @@ export default function RootLayout() {
     <AppProviders>
       <StatusBar style="dark" />
       <OfflineSpace>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
+        <Stack
+          screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}
+        />
         <Gate />
         <AppBlocker />
       </OfflineSpace>

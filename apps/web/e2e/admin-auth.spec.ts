@@ -3,7 +3,9 @@ import { base, CODE, PASSWORD, signInAs, STAFF } from './admin';
 import { shot } from './shots';
 
 test.describe('admin sign-in (a-login, a-2fa, a-forgot)', () => {
-  test('a deep link asks to sign in, checks the password and 2-step, then returns there', async ({ page }, testInfo) => {
+  test('a deep link asks to sign in, checks the password and 2-step, then returns there', async ({
+    page,
+  }, testInfo) => {
     await page.goto('/admin/staff');
     await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin%2Fstaff/);
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
@@ -69,7 +71,10 @@ test.describe('admin sign-in (a-login, a-2fa, a-forgot)', () => {
     await expect(page).toHaveURL(/\/admin\/login$/);
   });
 
-  test('password reset always answers the same and emails real staff', async ({ page, request }, testInfo) => {
+  test('password reset always answers the same and emails real staff', async ({
+    page,
+    request,
+  }, testInfo) => {
     await page.goto('/admin/login');
     await page.getByRole('link', { name: 'Bhool gaye?' }).click();
     await expect(page.getByRole('heading', { name: 'Password reset' })).toBeVisible();
@@ -93,13 +98,22 @@ test.describe('admin sign-in (a-login, a-2fa, a-forgot)', () => {
     expect(((await none.json()) as { items: unknown[] }).items).toHaveLength(0);
   });
 
-  test('an expired session goes back to sign-in with a notice', async ({ page, context, baseURL }) => {
+  test('an expired session goes back to sign-in with a notice', async ({
+    page,
+    context,
+    baseURL,
+  }) => {
     await signInAs(context, baseURL, STAFF.ops);
     await page.goto('/admin');
     await expect(page.getByRole('heading', { name: /Omar/ })).toBeVisible();
     // The refresh token is revoked/garbled: the proxy can't renew it.
     await context.addCookies([
-      { name: 'masi_staff_rt', value: 'garbage', domain: new URL(base(baseURL)).hostname, path: '/' },
+      {
+        name: 'masi_staff_rt',
+        value: 'garbage',
+        domain: new URL(base(baseURL)).hostname,
+        path: '/',
+      },
       { name: 'masi_staff_exp', value: '0', domain: new URL(base(baseURL)).hostname, path: '/' },
     ]);
     await page.goto('/admin/areas');

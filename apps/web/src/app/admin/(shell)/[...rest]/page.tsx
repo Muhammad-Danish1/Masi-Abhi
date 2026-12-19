@@ -31,7 +31,11 @@ const COMING: Record<string, string> = {
 
 const items = NAV_GROUPS.flatMap((g) => g.items);
 
-export async function generateMetadata({ params }: { params: Promise<{ rest: string[] }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ rest: string[] }>;
+}): Promise<Metadata> {
   const { rest } = await params;
   return { title: items.find((i) => i.key === rest[0])?.label ?? 'Admin' };
 }

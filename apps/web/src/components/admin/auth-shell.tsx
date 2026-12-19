@@ -38,10 +38,14 @@ export function AuthShell({
           </span>
         </div>
         <div className="relative flex max-w-[460px] flex-col gap-4">
-          <h1 className="text-[40px] leading-[1.1] font-extrabold tracking-[-0.02em]">{headline}</h1>
+          <h1 className="text-[40px] leading-[1.1] font-extrabold tracking-[-0.02em]">
+            {headline}
+          </h1>
           <p className="text-[15px] leading-normal text-[#CFE3DF]">{sub}</p>
         </div>
-        <span className="relative text-xs text-[#8DB5AE]">© 2026 Masi Abhi · Internal use only</span>
+        <span className="relative text-xs text-[#8DB5AE]">
+          © 2026 Masi Abhi · Internal use only
+        </span>
       </section>
       <section className="flex flex-[999_1_480px] items-center justify-center bg-background px-6 py-12">
         <div className="flex w-full max-w-[440px] flex-col gap-5 rounded-[24px] border bg-card p-9">

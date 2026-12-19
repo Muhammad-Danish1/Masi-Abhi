@@ -18,7 +18,10 @@ export function currentRequest(): RequestScope | undefined {
 }
 
 /** First address in X-Forwarded-For / X-Real-IP; null when absent or not an IP. */
-export function clientIp(forwardedFor: string | undefined, realIp: string | undefined): string | null {
+export function clientIp(
+  forwardedFor: string | undefined,
+  realIp: string | undefined,
+): string | null {
   const first = (forwardedFor?.split(',')[0] ?? realIp ?? '').trim();
   if (!first || first.length > 45 || !/^[0-9a-fA-F:.]+$/.test(first)) return null;
   return first;

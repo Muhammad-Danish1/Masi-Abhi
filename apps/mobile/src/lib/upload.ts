@@ -58,6 +58,7 @@ export async function uploadFile(
   } catch {
     throw new ApiError(0, 'network', 'Upload failed', 'network.offline');
   }
-  if (!response.ok) throw new ApiError(response.status, 'internal', 'Upload failed', 'upload.missing');
+  if (!response.ok)
+    throw new ApiError(response.status, 'internal', 'Upload failed', 'upload.missing');
   return ticket.path;
 }

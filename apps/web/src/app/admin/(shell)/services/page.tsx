@@ -32,7 +32,14 @@ export default async function ServicesPage() {
     <ServicesEditor
       services={cat.data.items}
       pricing={pricing.data}
-      areas={areas?.data?.items.map((a) => ({ id: a.id, name: a.name, bps: a.priceMultiplierBps, status: a.status })) ?? null}
+      areas={
+        areas?.data?.items.map((a) => ({
+          id: a.id,
+          name: a.name,
+          bps: a.priceMultiplierBps,
+          status: a.status,
+        })) ?? null
+      }
       courses={courses?.data?.items.map((c) => ({ id: c.id, title: c.title['ur-Latn'] })) ?? null}
     />
   );

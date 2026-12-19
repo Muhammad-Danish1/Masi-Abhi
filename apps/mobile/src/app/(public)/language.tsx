@@ -26,7 +26,12 @@ import { colors } from '@/theme';
 
 export const VOICE_KEY = 'masi.voice-help';
 
-const choices: { value: Language; badge: string; title: string; sub: 'enSub' | 'urLatnSub' | 'urSub' }[] = [
+const choices: {
+  value: Language;
+  badge: string;
+  title: string;
+  sub: 'enSub' | 'urLatnSub' | 'urSub';
+}[] = [
   { value: 'en', badge: 'En', title: 'English', sub: 'enSub' },
   { value: 'ur-Latn', badge: 'Ur', title: 'Roman Urdu', sub: 'urLatnSub' },
   { value: 'ur', badge: 'اُ', title: 'اردو', sub: 'urSub' },

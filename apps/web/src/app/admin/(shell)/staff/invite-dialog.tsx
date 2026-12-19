@@ -43,7 +43,12 @@ export function InviteButton({ areas }: { areas: { id: string; name: string }[] 
     setFormError(null);
     if (Object.keys(e).length > 0 || !role) return;
     start(async () => {
-      const res = await inviteMember({ fullName: fullName.trim(), email: email.trim(), staffRole: role, areaIds });
+      const res = await inviteMember({
+        fullName: fullName.trim(),
+        email: email.trim(),
+        staffRole: role,
+        areaIds,
+      });
       if (res.ok) {
         toast(`Invite ${res.data.email} pe bhej diya`);
         setOpen(false);
@@ -70,16 +75,27 @@ export function InviteButton({ areas }: { areas: { id: string; name: string }[] 
         </Button>
       </Dialog.Trigger>
       <DialogContent>
-        <DialogHeader title="Staff invite karein" description="Email pe invite link · 48 ghante valid" />
+        <DialogHeader
+          title="Staff invite karein"
+          description="Email pe invite link · 48 ghante valid"
+        />
         <DialogBody>
           {formError ? (
-            <p role="alert" className="rounded-[12px] bg-danger-soft px-3 py-2.5 text-[13px] font-semibold text-danger">
+            <p
+              role="alert"
+              className="rounded-[12px] bg-danger-soft px-3 py-2.5 text-[13px] font-semibold text-danger"
+            >
               {formError}
             </p>
           ) : null}
           <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1">
             <Field label="Naam" htmlFor="inv-name" error={errors.fullName}>
-              <Input id="inv-name" value={fullName} onChange={(e) => setFullName(e.target.value)} aria-invalid={!!errors.fullName} />
+              <Input
+                id="inv-name"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                aria-invalid={!!errors.fullName}
+              />
             </Field>
             <Field label="Work email" htmlFor="inv-email" error={errors.email}>
               <Input
@@ -103,7 +119,9 @@ export function InviteButton({ areas }: { areas: { id: string; name: string }[] 
                 onClick={() => setRole(r)}
                 className={cn(
                   'flex items-center gap-3 rounded-[16px] border bg-card px-4 py-3 text-left transition-colors',
-                  role === r ? 'border-primary bg-primary-tint shadow-[0_0_0_1px_var(--masi-primary)]' : 'hover:bg-muted/50',
+                  role === r
+                    ? 'border-primary bg-primary-tint shadow-[0_0_0_1px_var(--masi-primary)]'
+                    : 'hover:bg-muted/50',
                 )}
               >
                 <span
@@ -129,7 +147,8 @@ export function InviteButton({ areas }: { areas: { id: string; name: string }[] 
           {areas.length > 0 ? (
             <div className="flex flex-col gap-2">
               <span className="text-[13px] font-bold">
-                Areas <span className="font-medium text-muted-foreground">(khaali = sab areas)</span>
+                Areas{' '}
+                <span className="font-medium text-muted-foreground">(khaali = sab areas)</span>
               </span>
               <div className="flex flex-wrap gap-2">
                 {areas.map((a) => {
@@ -139,10 +158,14 @@ export function InviteButton({ areas }: { areas: { id: string; name: string }[] 
                       key={a.id}
                       type="button"
                       aria-pressed={on}
-                      onClick={() => setAreaIds((ids) => (on ? ids.filter((i) => i !== a.id) : [...ids, a.id]))}
+                      onClick={() =>
+                        setAreaIds((ids) => (on ? ids.filter((i) => i !== a.id) : [...ids, a.id]))
+                      }
                       className={cn(
                         'h-8 rounded-full border px-3 text-[12.5px] font-bold',
-                        on ? 'border-primary bg-primary text-white' : 'bg-card text-foreground hover:bg-muted',
+                        on
+                          ? 'border-primary bg-primary text-white'
+                          : 'bg-card text-foreground hover:bg-muted',
                       )}
                     >
                       {a.name}
@@ -154,7 +177,8 @@ export function InviteButton({ areas }: { areas: { id: string; name: string }[] 
           ) : null}
           <div className="flex items-center gap-2.5 rounded-[14px] bg-primary-soft p-3 text-[12.5px] text-[#2C4F4A]">
             <ShieldCheck className="size-[18px] shrink-0 text-primary" />
-            2-step verification har staff ke liye lazmi hai — pehli login pe authenticator lagana hoga.
+            2-step verification har staff ke liye lazmi hai — pehli login pe authenticator lagana
+            hoga.
           </div>
         </DialogBody>
         <DialogFooter>

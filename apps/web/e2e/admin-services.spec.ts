@@ -8,14 +8,21 @@ test.describe('a-services: services, pricing & commission', () => {
     await signInAs(context, baseURL, STAFF.finance);
   });
 
-  test('stages price, switch and fee edits, then publishes them together', async ({ page }, testInfo) => {
+  test('stages price, switch and fee edits, then publishes them together', async ({
+    page,
+  }, testInfo) => {
     await page.goto('/admin/services');
-    await expect(page.getByRole('heading', { name: 'Services, pricing & commission' })).toBeVisible();
-    await expect(page.getByText(/Monthly services · fair salary \(Rs 192 \/ ghanta\)/)).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Services, pricing & commission' }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/Monthly services · fair salary \(Rs 192 \/ ghanta\)/),
+    ).toBeVisible();
     await shot(page, testInfo, 'a-services');
 
     const fridge = page.getByTestId('pkg-fridge_addon');
-    const before = (await fridge.getByRole('button', { name: /price badlein/ }).textContent()) ?? '';
+    const before =
+      (await fridge.getByRole('button', { name: /price badlein/ }).textContent()) ?? '';
     const next = before.includes('900') ? '850' : '900';
 
     // Edit a price inline and switch another package off.

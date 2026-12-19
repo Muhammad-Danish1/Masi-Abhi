@@ -33,7 +33,8 @@ function CodeBoxes({
     const digits = raw.replace(/\D/g, '');
     if (!digits) return;
     const chars = value.padEnd(LENGTH, ' ').split('');
-    for (let k = 0; k < digits.length && index + k < LENGTH; k++) chars[index + k] = digits[k] ?? ' ';
+    for (let k = 0; k < digits.length && index + k < LENGTH; k++)
+      chars[index + k] = digits[k] ?? ' ';
     const nextValue = chars.join('').trimEnd();
     onChange(nextValue.replace(/ /g, ''));
     focus(index + digits.length);
@@ -63,7 +64,10 @@ function CodeBoxes({
             // Typing over a filled box: keep just the new digit.
             const raw = e.target.value;
             const old = value[i];
-            put(i, old && raw.length > 1 ? (raw.startsWith(old) ? raw.slice(1) : raw.slice(0, -1)) : raw);
+            put(
+              i,
+              old && raw.length > 1 ? (raw.startsWith(old) ? raw.slice(1) : raw.slice(0, -1)) : raw,
+            );
           }}
           onPaste={(e) => {
             e.preventDefault();
@@ -101,7 +105,10 @@ export function TwoStepForm({ next }: { next: string }) {
   return (
     <div className="flex flex-col gap-5">
       <form action={cancelSignIn}>
-        <button type="submit" className="inline-flex items-center gap-1.5 text-[13px] font-bold text-primary hover:underline">
+        <button
+          type="submit"
+          className="inline-flex items-center gap-1.5 text-[13px] font-bold text-primary hover:underline"
+        >
           <ChevronLeft className="size-4" /> Wapas
         </button>
       </form>
@@ -114,7 +121,12 @@ export function TwoStepForm({ next }: { next: string }) {
         </div>
         <input type="hidden" name="next" value={next} />
         <input type="hidden" name="code" value={code} />
-        <CodeBoxes value={code} onChange={setCode} invalid={!!error} resetKey={state.error ? state : null} />
+        <CodeBoxes
+          value={code}
+          onChange={setCode}
+          invalid={!!error}
+          resetKey={state.error ? state : null}
+        />
         {error ? <FormNotice tone="danger" text={error} /> : null}
         <label className="flex items-center gap-2.5 text-[13px] font-medium">
           <Checkbox

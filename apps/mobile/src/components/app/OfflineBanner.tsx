@@ -48,7 +48,11 @@ export function OfflineBanner() {
       accessibilityRole="alert"
       style={[
         styles.bar,
-        { paddingTop: insets.top, height: insets.top + BAR_HEIGHT, flexDirection: rtl ? 'row-reverse' : 'row' },
+        {
+          paddingTop: insets.top,
+          height: insets.top + BAR_HEIGHT,
+          flexDirection: rtl ? 'row-reverse' : 'row',
+        },
       ]}
     >
       <StatusBar style="light" />

@@ -70,10 +70,7 @@ export default function CustomerProfile() {
         />
       </Row>
 
-      <QueryState
-        query={me}
-        skeleton={<Skeleton height={96} radius={20} />}
-      >
+      <QueryState query={me} skeleton={<Skeleton height={96} radius={20} />}>
         {(data) => {
           const c = data.customer;
           const cnic = c?.cnicStatus ?? 'none';
@@ -142,9 +139,21 @@ export default function CustomerProfile() {
           onPress={() => router.push('/customer/addresses')}
           testID="profile-addresses"
         />
-        <ListItem leading={<IconBox icon={House} tone="p" size="sm" />} title={t('profile.household')} onPress={soon} />
-        <ListItem leading={<IconBox icon={Heart} tone="p" size="sm" />} title={t('profile.favourites')} onPress={soon} />
-        <ListItem leading={<IconBox icon={CreditCard} tone="p" size="sm" />} title={t('profile.payments')} onPress={soon} />
+        <ListItem
+          leading={<IconBox icon={House} tone="p" size="sm" />}
+          title={t('profile.household')}
+          onPress={soon}
+        />
+        <ListItem
+          leading={<IconBox icon={Heart} tone="p" size="sm" />}
+          title={t('profile.favourites')}
+          onPress={soon}
+        />
+        <ListItem
+          leading={<IconBox icon={CreditCard} tone="p" size="sm" />}
+          title={t('profile.payments')}
+          onPress={soon}
+        />
       </List>
 
       <List>
@@ -154,8 +163,16 @@ export default function CustomerProfile() {
           trailing={<Tag label="Rs 500" tone="a" />}
           onPress={soon}
         />
-        <ListItem leading={<IconBox icon={ShieldAlert} tone="d" size="sm" />} title={t('profile.safety')} onPress={soon} />
-        <ListItem leading={<IconBox icon={LifeBuoy} tone="m" size="sm" />} title={t('profile.help')} onPress={soon} />
+        <ListItem
+          leading={<IconBox icon={ShieldAlert} tone="d" size="sm" />}
+          title={t('profile.safety')}
+          onPress={soon}
+        />
+        <ListItem
+          leading={<IconBox icon={LifeBuoy} tone="m" size="sm" />}
+          title={t('profile.help')}
+          onPress={soon}
+        />
         <ListItem
           leading={<IconBox icon={LogOut} tone="d" size="sm" />}
           title={t('profile.logout')}

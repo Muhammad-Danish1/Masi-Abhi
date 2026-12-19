@@ -31,7 +31,6 @@ import { colors, radius, size } from '@/theme';
 
 type Tab = 'monthly' | 'one_time';
 
-
 /** c-service-detail — what's included, fair monthly salary, packages, how it works. */
 export default function ServiceDetailScreen() {
   const params = useLocalSearchParams<{ code: string; tab?: string }>();
@@ -51,7 +50,12 @@ export default function ServiceDetailScreen() {
     return (
       <Screen header={<AppBar />}>
         {gone ? (
-          <EmptyState icon={PackageSearch} tone="m" title={t('services.notFound')} testID="service-gone" />
+          <EmptyState
+            icon={PackageSearch}
+            tone="m"
+            title={t('services.notFound')}
+            testID="service-gone"
+          />
         ) : service.error ? (
           <QueryError error={service.error} query={service} />
         ) : (
@@ -91,14 +95,18 @@ export default function ServiceDetailScreen() {
       edges={['bottom']}
       footer={
         <Footer>
-          <Button label={cta.label} size="lg" fullWidth onPress={cta.onPress} testID="service-cta" />
+          <Button
+            label={cta.label}
+            size="lg"
+            fullWidth
+            onPress={cta.onPress}
+            testID="service-cta"
+          />
         </Footer>
       }
     >
       <View style={styles.hero}>
-        <AppBar
-          right={<IconButton icon={Share2} accessibilityLabel="Share" onPress={share} />}
-        />
+        <AppBar right={<IconButton icon={Share2} accessibilityLabel="Share" onPress={share} />} />
         <View style={styles.heroIcon}>
           <Icon icon={serviceIcon(s.icon)} size="xxl" color="accentIcon" />
         </View>
@@ -155,8 +163,16 @@ export default function ServiceDetailScreen() {
             <Text variant="h2">{t('services.fairSalary')}</Text>
             <Card padding={0} testID="salary-tiers">
               {[
-                { title: t('services.partTime'), sub: t('services.partTimeSub'), paisa: tiers.partTime },
-                { title: t('services.fullDay'), sub: t('services.fullDaySub'), paisa: tiers.fullDay },
+                {
+                  title: t('services.partTime'),
+                  sub: t('services.partTimeSub'),
+                  paisa: tiers.partTime,
+                },
+                {
+                  title: t('services.fullDay'),
+                  sub: t('services.fullDaySub'),
+                  paisa: tiers.fullDay,
+                },
                 { title: t('services.liveIn'), sub: t('services.liveInSub'), paisa: tiers.liveIn },
               ].map((row, i) => (
                 <Row key={row.title} gap={12} style={[styles.tier, i > 0 && styles.divider]}>
@@ -181,7 +197,9 @@ export default function ServiceDetailScreen() {
             <Text variant="h2">{t('services.packagesTitle')}</Text>
             {packages.length === 0 && s.hourlyRatePaisa ? (
               <Card>
-                <Text variant="h3">{t('services.hourly', { price: rupees(s.hourlyRatePaisa) })}</Text>
+                <Text variant="h3">
+                  {t('services.hourly', { price: rupees(s.hourlyRatePaisa) })}
+                </Text>
               </Card>
             ) : null}
             {packages.map((p) => (

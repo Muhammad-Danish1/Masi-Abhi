@@ -41,6 +41,8 @@ export function loadEnv(source: Record<string, string | undefined> = process.env
   const present = Object.fromEntries(
     Object.entries(source).filter(([, v]) => v !== undefined && v !== ''),
   );
+  // A production build must never silently enable local sign-in or development keys.
+  if (source.NODE_ENV === 'production' && !present.APP_ENV) present.APP_ENV = 'production';
   const parsed = envSchema.safeParse(present);
   if (!parsed.success) {
     const problems = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');

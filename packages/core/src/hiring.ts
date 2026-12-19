@@ -269,12 +269,20 @@ export function quoteTrial(input: {
  * each with the service's add-on.
  */
 export function monthlySalaryTiers(
-  service: { code: string; monthlyAddonPaisa: { partTime: number; fullDay: number; liveIn: number } },
+  service: {
+    code: string;
+    monthlyAddonPaisa: { partTime: number; fullDay: number; liveIn: number };
+  },
   pricing: { fairRatePerHourPaisa: number; salaryRoundingPaisa: number },
 ): { partTime: Paisa; fullDay: Paisa; liveIn: Paisa } {
   const quote = (workType: 'part_time' | 'full_day' | 'live_in', hours: number, addon: number) =>
     monthlySalary({
-      schedule: { workType, weekdays: [1, 2, 3, 4, 5, 6], startMinute: 9 * 60, endMinute: (9 + hours) * 60 },
+      schedule: {
+        workType,
+        weekdays: [1, 2, 3, 4, 5, 6],
+        startMinute: 9 * 60,
+        endMinute: (9 + hours) * 60,
+      },
       addons: [{ code: service.code, amountPaisa: addon }],
       fairRatePerHourPaisa: pricing.fairRatePerHourPaisa,
       roundingPaisa: pricing.salaryRoundingPaisa,

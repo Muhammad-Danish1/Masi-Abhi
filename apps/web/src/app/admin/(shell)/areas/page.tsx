@@ -12,7 +12,11 @@ import { AddAreaButton, AreasTable, CityPicker } from './areas-client';
 
 export const metadata: Metadata = { title: 'Areas & coverage' };
 
-export default async function AreasPage({ searchParams }: { searchParams: Promise<{ city?: string }> }) {
+export default async function AreasPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ city?: string }>;
+}) {
   const me = await getStaffMe();
   if ('error' in me) return null;
   if (!me.permissions.has('areas.manage')) return <NoAccess what="Areas aur coverage" />;
@@ -44,7 +48,10 @@ export default async function AreasPage({ searchParams }: { searchParams: Promis
       actions={
         <>
           <CityPicker cities={cityList.map((c) => ({ code: c.code, name: c.name }))} value={city} />
-          <AddAreaButton cities={cityList.map((c) => ({ code: c.code, name: c.name }))} city={city} />
+          <AddAreaButton
+            cities={cityList.map((c) => ({ code: c.code, name: c.name }))}
+            city={city}
+          />
         </>
       }
     >
@@ -52,13 +59,27 @@ export default async function AreasPage({ searchParams }: { searchParams: Promis
         <Kpi
           label="Live cities"
           value={liveCities.length}
-          note={topWaitlist ? `${topWaitlist.name} · waitlist ${topWaitlist.waitlist.toLocaleString('en-PK')}` : undefined}
+          note={
+            topWaitlist
+              ? `${topWaitlist.name} · waitlist ${topWaitlist.waitlist.toLocaleString('en-PK')}`
+              : undefined
+          }
         />
-        <Kpi label={`Live areas · ${cityName}`} value={live.length} note={`${comingSoon.length} coming soon`} />
+        <Kpi
+          label={`Live areas · ${cityName}`}
+          value={live.length}
+          note={`${comingSoon.length} coming soon`}
+        />
         <Kpi
           label="Live areas bina masi ke"
-          value={<span className={empty.length > 0 ? 'text-danger' : undefined}>{empty.length}</span>}
-          note={empty.length > 0 ? empty.map((a) => a.name).join(', ') : 'Har live area mein masiyan hain'}
+          value={
+            <span className={empty.length > 0 ? 'text-danger' : undefined}>{empty.length}</span>
+          }
+          note={
+            empty.length > 0
+              ? empty.map((a) => a.name).join(', ')
+              : 'Har live area mein masiyan hain'
+          }
           tone={empty.length > 0 ? 'down' : 'up'}
         />
       </KpiGrid>
@@ -73,11 +94,11 @@ export default async function AreasPage({ searchParams }: { searchParams: Promis
       </Panel>
 
       <Panel>
-        <PanelHeader title={`Areas · ${cityName}`} description="Live switch band karne se area paused ho jata hai — wahan nayi requests nahi aayengi." />
-        <AreasTable
-          areas={inCity}
-          cities={cityList.map((c) => ({ code: c.code, name: c.name }))}
+        <PanelHeader
+          title={`Areas · ${cityName}`}
+          description="Live switch band karne se area paused ho jata hai — wahan nayi requests nahi aayengi."
         />
+        <AreasTable areas={inCity} cities={cityList.map((c) => ({ code: c.code, name: c.name }))} />
       </Panel>
     </AdminPage>
   );

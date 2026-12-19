@@ -42,7 +42,13 @@ const persister = createAsyncStoragePersister({ storage: AsyncStorage, key: 'mas
  * Last-known data survives restarts so screens open instantly (and offline)
  * from cache while fresh data loads. Only successful queries are stored.
  */
-export function QueryProvider({ children, persist = true }: { children: ReactNode; persist?: boolean }) {
+export function QueryProvider({
+  children,
+  persist = true,
+}: {
+  children: ReactNode;
+  persist?: boolean;
+}) {
   const [client] = useState(createQueryClient);
   if (!persist) return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
   return (

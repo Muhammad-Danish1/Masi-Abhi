@@ -7,7 +7,9 @@ test.describe('a-settings', () => {
     await signInAs(context, baseURL, STAFF.superAdmin);
   });
 
-  test('edits policies and helplines, validates, saves and keeps them', async ({ page }, testInfo) => {
+  test('edits policies and helplines, validates, saves and keeps them', async ({
+    page,
+  }, testInfo) => {
     await page.goto('/admin/settings');
     await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
     const save = page.getByRole('button', { name: 'Save', exact: true });

@@ -17,7 +17,14 @@ export default function EditAddressScreen() {
     return (
       <AddressEditor
         initial={address}
-        header={<IconButton icon={ChevronLeft} accessibilityLabel={t('common.back')} round onPress={back} />}
+        header={
+          <IconButton
+            icon={ChevronLeft}
+            accessibilityLabel={t('common.back')}
+            round
+            onPress={back}
+          />
+        }
         onSaved={back}
       />
     );

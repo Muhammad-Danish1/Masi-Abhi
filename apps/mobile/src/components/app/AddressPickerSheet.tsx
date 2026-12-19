@@ -2,7 +2,17 @@ import { identity } from '@masi/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { Briefcase, Heart, Home, MapPin, Navigation, Plus } from 'lucide-react-native';
-import { Button, Col, IconBox, ListItem, Option, Sheet, SkeletonList, Tag, useToast } from '@/components/ui';
+import {
+  Button,
+  Col,
+  IconBox,
+  ListItem,
+  Option,
+  Sheet,
+  SkeletonList,
+  Tag,
+  useToast,
+} from '@/components/ui';
 import { api } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { keys, useAddresses } from '@/lib/queries';
@@ -68,7 +78,13 @@ export function AddressPickerSheet({ open, onClose }: { open: boolean; onClose: 
               onPress={() => (a.isDefault ? onClose() : makeDefault.mutate(a.id))}
               title={a.name ?? t(`address.${a.label}`)}
               subtitle={`${a.line1}, ${a.areaText}`}
-              leading={<IconBox icon={labelIcon[a.label] ?? MapPin} tone={a.isDefault ? 'pp' : 'm'} size="md" />}
+              leading={
+                <IconBox
+                  icon={labelIcon[a.label] ?? MapPin}
+                  tone={a.isDefault ? 'pp' : 'm'}
+                  size="md"
+                />
+              }
               trailing={a.served ? undefined : <Tag label={t('address.comingSoon')} tone="a" />}
               testID={`sheet-address-${a.id}`}
             />

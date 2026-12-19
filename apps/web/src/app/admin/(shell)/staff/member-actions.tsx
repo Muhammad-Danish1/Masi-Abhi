@@ -26,7 +26,9 @@ export function MemberActions({
   status: 'invited' | 'active' | 'disabled';
 }) {
   const [pending, start] = useTransition();
-  const [confirm, setConfirm] = useState<null | { kind: 'role'; role: StaffRole } | { kind: 'disable' }>(null);
+  const [confirm, setConfirm] = useState<
+    null | { kind: 'role'; role: StaffRole } | { kind: 'disable' }
+  >(null);
 
   const run = (patch: { staffRole?: StaffRole; status?: 'active' | 'disabled' }, done: string) =>
     start(async () => {
@@ -78,7 +80,11 @@ export function MemberActions({
         open={confirm !== null}
         onOpenChange={(v) => !v && setConfirm(null)}
         pending={pending}
-        title={confirm?.kind === 'disable' ? `${name} ka account band karein?` : `${name} ka role badlein?`}
+        title={
+          confirm?.kind === 'disable'
+            ? `${name} ka account band karein?`
+            : `${name} ka role badlein?`
+        }
         body={
           confirm?.kind === 'disable'
             ? 'Woh foran sign out ho jayenge aur admin nahi khol sakenge. Baad mein dobara active kar sakte hain.'
@@ -90,7 +96,8 @@ export function MemberActions({
         confirmLabel={confirm?.kind === 'disable' ? 'Band karein' : 'Role badlein'}
         onConfirm={() => {
           if (confirm?.kind === 'disable') run({ status: 'disabled' }, `${name} ka account band`);
-          else if (confirm?.kind === 'role') run({ staffRole: confirm.role }, `${name} ab ${STAFF_ROLE_LABELS[confirm.role]}`);
+          else if (confirm?.kind === 'role')
+            run({ staffRole: confirm.role }, `${name} ab ${STAFF_ROLE_LABELS[confirm.role]}`);
         }}
       />
     </>

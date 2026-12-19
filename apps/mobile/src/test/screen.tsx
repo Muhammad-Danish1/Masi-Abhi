@@ -33,7 +33,10 @@ export async function renderScreen(
     await sessionStore.clear();
   }
   const client = new QueryClient({
-    defaultOptions: { queries: { retry: false, gcTime: Infinity }, mutations: { retry: false, gcTime: Infinity } },
+    defaultOptions: {
+      queries: { retry: false, gcTime: Infinity },
+      mutations: { retry: false, gcTime: Infinity },
+    },
   });
   function Wrapper({ children }: { children: ReactNode }) {
     return (

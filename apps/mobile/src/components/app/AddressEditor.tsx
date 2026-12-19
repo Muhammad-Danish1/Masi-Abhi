@@ -189,7 +189,11 @@ export function AddressEditor({
           </View>
         </View>
         {searching ? (
-          <Card padding={0} style={[styles.results, { top: insets.top + 72 }]} testID="area-results">
+          <Card
+            padding={0}
+            style={[styles.results, { top: insets.top + 72 }]}
+            testID="area-results"
+          >
             {matches.map((a) => (
               <Pressable
                 key={a.id}

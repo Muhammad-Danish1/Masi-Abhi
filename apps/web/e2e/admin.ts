@@ -36,9 +36,21 @@ export async function signInAs(
     headers: { authorization: `Bearer ${half.accessToken}` },
   });
   expect(step2.ok()).toBeTruthy();
-  const s = (await step2.json()) as { accessToken: string; refreshToken: string; expiresIn: number; aal: string };
+  const s = (await step2.json()) as {
+    accessToken: string;
+    refreshToken: string;
+    expiresIn: number;
+    aal: string;
+  };
   const url = new URL(origin);
-  const cookie = (name: string, value: string) => ({ name, value, domain: url.hostname, path: '/', httpOnly: true, sameSite: 'Lax' as const });
+  const cookie = (name: string, value: string) => ({
+    name,
+    value,
+    domain: url.hostname,
+    path: '/',
+    httpOnly: true,
+    sameSite: 'Lax' as const,
+  });
   await context.addCookies([
     cookie('masi_staff_at', s.accessToken),
     cookie('masi_staff_rt', s.refreshToken),

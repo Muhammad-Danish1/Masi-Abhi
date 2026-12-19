@@ -9,7 +9,13 @@ import { Checkbox, Switch } from '@/components/ui/checkbox';
 import { DialogBody, DialogContent, DialogFooter, DialogHeader } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Field } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { rupees } from '@/lib/admin/format';
 import { TASK_LABELS } from '@/lib/admin/service-icons';
 import { cn } from '@/lib/utils';
@@ -52,15 +58,20 @@ export function PackageDialog({
   const margin = pricePaisa - totalPayout;
 
   const submit = () => {
-    const e: Record<string, string> = { ...checkLocalized('name', name), ...checkLocalized('description', description) };
+    const e: Record<string, string> = {
+      ...checkLocalized('name', name),
+      ...checkLocalized('description', description),
+    };
     if (!pkg && !/^[a-z0-9_]{2,40}$/.test(code)) e.code = 'Chhote harf, number aur _';
     if (!serviceId) e.serviceId = 'Service chunein';
     const mins = Math.round(num(hours) * 60);
     if (!(mins >= 30 && mins <= 16 * 60)) e.durationMinutes = '0.5 se 16 ghante';
     if (!(w >= 1 && w <= 6)) e.workers = '1 se 6';
     if (!(pricePaisa > 0)) e.pricePaisa = 'Price likhein';
-    if (!(payoutPaisa >= 0) || payout.trim() === '') e.payoutPerWorkerPaisa = 'Masi ki payout likhein';
-    else if (totalPayout > pricePaisa) e.payoutPerWorkerPaisa = 'Payout price se zyada nahi ho sakti';
+    if (!(payoutPaisa >= 0) || payout.trim() === '')
+      e.payoutPerWorkerPaisa = 'Masi ki payout likhein';
+    else if (totalPayout > pricePaisa)
+      e.payoutPerWorkerPaisa = 'Payout price se zyada nahi ho sakti';
     setErrors(e);
     setFormError(null);
     if (Object.keys(e).length > 0) return;
@@ -89,7 +100,13 @@ export function PackageDialog({
     });
   };
 
-  const money = (id: string, label: string, value: string, set: (v: string) => void, hint?: string) => (
+  const money = (
+    id: string,
+    label: string,
+    value: string,
+    set: (v: string) => void,
+    hint?: string,
+  ) => (
     <Field label={label} htmlFor={id} error={errors[id]} hint={hint}>
       <span
         className={cn(
@@ -119,7 +136,10 @@ export function PackageDialog({
         />
         <DialogBody>
           {formError ? (
-            <p role="alert" className="rounded-[12px] bg-danger-soft px-3 py-2.5 text-[13px] font-semibold text-danger">
+            <p
+              role="alert"
+              className="rounded-[12px] bg-danger-soft px-3 py-2.5 text-[13px] font-semibold text-danger"
+            >
               {formError}
             </p>
           ) : null}
@@ -138,7 +158,12 @@ export function PackageDialog({
                 </SelectContent>
               </Select>
             </Field>
-            <Field label="Code" htmlFor="pkg-code" error={errors.code} hint={pkg ? 'Badla nahi ja sakta' : 'Jaise kitchen_deep'}>
+            <Field
+              label="Code"
+              htmlFor="pkg-code"
+              error={errors.code}
+              hint={pkg ? 'Badla nahi ja sakta' : 'Jaise kitchen_deep'}
+            >
               <Input
                 id="pkg-code"
                 size="sm"
@@ -149,7 +174,14 @@ export function PackageDialog({
               />
             </Field>
           </div>
-          <LocalizedFields id="name" label="Naam" value={name} onChange={setName} errors={errors} disabled={pending} />
+          <LocalizedFields
+            id="name"
+            label="Naam"
+            value={name}
+            onChange={setName}
+            errors={errors}
+            disabled={pending}
+          />
           <LocalizedFields
             id="description"
             label="Kya shamil hai"
@@ -161,22 +193,51 @@ export function PackageDialog({
           />
           <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
             <Field label="Duration (ghante)" htmlFor="pkg-hours" error={errors.durationMinutes}>
-              <Input id="pkg-hours" size="sm" inputMode="decimal" value={hours} disabled={pending} onChange={(e) => setHours(e.target.value)} />
+              <Input
+                id="pkg-hours"
+                size="sm"
+                inputMode="decimal"
+                value={hours}
+                disabled={pending}
+                onChange={(e) => setHours(e.target.value)}
+              />
             </Field>
             <Field label="Masiyan" htmlFor="pkg-workers" error={errors.workers}>
-              <Input id="pkg-workers" size="sm" inputMode="numeric" value={workers} disabled={pending} onChange={(e) => setWorkers(e.target.value)} />
+              <Input
+                id="pkg-workers"
+                size="sm"
+                inputMode="numeric"
+                value={workers}
+                disabled={pending}
+                onChange={(e) => setWorkers(e.target.value)}
+              />
             </Field>
             <label className="flex items-end gap-2.5 pb-2 text-[13px] font-semibold">
-              <Checkbox checked={perWorker} onCheckedChange={(v) => setPerWorker(v === true)} disabled={pending} aria-label="Price per masi" />
+              <Checkbox
+                checked={perWorker}
+                onCheckedChange={(v) => setPerWorker(v === true)}
+                disabled={pending}
+                aria-label="Price per masi"
+              />
               Price per masi (customer jitni chahe)
             </label>
           </div>
           <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
-            {money('pricePaisa', perWorker ? 'Customer price (per masi)' : 'Customer price', price, setPrice)}
+            {money(
+              'pricePaisa',
+              perWorker ? 'Customer price (per masi)' : 'Customer price',
+              price,
+              setPrice,
+            )}
             {money('payoutPerWorkerPaisa', 'Masi gets (har masi)', payout, setPayout)}
             <div className="flex flex-col gap-2">
               <span className="text-[13px] font-bold">Our margin</span>
-              <span className={cn('flex h-10 items-center text-[15px] font-extrabold', margin < 0 && 'text-danger')}>
+              <span
+                className={cn(
+                  'flex h-10 items-center text-[15px] font-extrabold',
+                  margin < 0 && 'text-danger',
+                )}
+              >
                 {rupees(margin)} · {pricePaisa > 0 ? Math.round((margin / pricePaisa) * 100) : 0}%
               </span>
             </div>
@@ -206,11 +267,21 @@ export function PackageDialog({
           </div>
           <label className="flex items-center justify-between gap-3">
             <span className="text-[13.5px] font-bold">Add-on (kisi aur package ke saath hi)</span>
-            <Switch checked={isAddon} onCheckedChange={setIsAddon} aria-label="Add-on" disabled={pending} />
+            <Switch
+              checked={isAddon}
+              onCheckedChange={setIsAddon}
+              aria-label="Add-on"
+              disabled={pending}
+            />
           </label>
           <label className="flex items-center justify-between gap-3">
             <span className="text-[13.5px] font-bold">App mein dikhayein (active)</span>
-            <Switch checked={active} onCheckedChange={setActive} aria-label="Package active" disabled={pending} />
+            <Switch
+              checked={active}
+              onCheckedChange={setActive}
+              aria-label="Package active"
+              disabled={pending}
+            />
           </label>
         </DialogBody>
         <DialogFooter>

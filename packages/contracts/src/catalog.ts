@@ -176,18 +176,27 @@ export const publishCatalog = endpoint({
   input: z
     .object({
       packages: z
-        .array(z.object({ id: s.id, pricePaisa: s.paisa.optional(), active: z.boolean().optional() }))
+        .array(
+          z.object({ id: s.id, pricePaisa: s.paisa.optional(), active: z.boolean().optional() }),
+        )
         .max(200)
         .default([]),
-      services: z.array(z.object({ id: s.id, active: z.boolean() })).max(100).default([]),
+      services: z
+        .array(z.object({ id: s.id, active: z.boolean() }))
+        .max(100)
+        .default([]),
       /** Fee changes (`settings.pricing` keys). */
       pricing: z.record(z.string(), z.int().min(0)).optional(),
     })
-    .refine((v) => v.packages.length + v.services.length > 0 || Object.keys(v.pricing ?? {}).length > 0, {
-      message: 'Nothing to publish',
-    }),
+    .refine(
+      (v) => v.packages.length + v.services.length > 0 || Object.keys(v.pricing ?? {}).length > 0,
+      {
+        message: 'Nothing to publish',
+      },
+    ),
   output: z.object({ packages: z.int(), services: z.int(), pricing: z.int() }),
-  summary: 'Publishes staged catalog and fee changes atomically. New prices apply to new requests only.',
+  summary:
+    'Publishes staged catalog and fee changes atomically. New prices apply to new requests only.',
 });
 
 // ─── Areas ───────────────────────────────────────────────────────────────────

@@ -42,7 +42,10 @@ export function AppBlocker() {
     <View
       testID={outdated ? 'blocker-update' : 'blocker-maintenance'}
       accessibilityViewIsModal
-      style={[styles.cover, { paddingTop: insets.top + space[6], paddingBottom: insets.bottom + space[5] }]}
+      style={[
+        styles.cover,
+        { paddingTop: insets.top + space[6], paddingBottom: insets.bottom + space[5] },
+      ]}
     >
       <View style={styles.body}>
         <IconBox icon={outdated ? Download : Wrench} tone="p" size="xxl" />
@@ -55,7 +58,12 @@ export function AppBlocker() {
       </View>
       <View style={styles.actions}>
         {outdated ? (
-          <Button label={t('update.action')} iconLeft={Download} onPress={() => void Linking.openURL(STORE_URL)} testID="blocker-store" />
+          <Button
+            label={t('update.action')}
+            iconLeft={Download}
+            onPress={() => void Linking.openURL(STORE_URL)}
+            testID="blocker-store"
+          />
         ) : (
           <Button
             label={t('maintenance.retry')}

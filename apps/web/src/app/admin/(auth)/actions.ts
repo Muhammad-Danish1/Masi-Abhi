@@ -29,7 +29,8 @@ function messageFor(error: unknown): string {
       case 'auth.wrong_role':
         return 'Yeh account staff ka nahi hai.';
     }
-    if (error.code === 'rate_limited') return 'Bohat koshishein ho gayin — thori der baad dobara karein.';
+    if (error.code === 'rate_limited')
+      return 'Bohat koshishein ho gayin — thori der baad dobara karein.';
     if (error.code === 'network') return 'Server se rabta nahi ho saka. Internet check karein.';
   }
   return adminErrorMessage(error);
@@ -37,7 +38,9 @@ function messageFor(error: unknown): string {
 
 /** a-login step 1: email + password → a half (aal1) session → 2-step. */
 export async function signIn(_prev: AuthFormState, form: FormData): Promise<AuthFormState> {
-  const email = String(form.get('email') ?? '').trim().toLowerCase();
+  const email = String(form.get('email') ?? '')
+    .trim()
+    .toLowerCase();
   const password = String(form.get('password') ?? '');
   const next = safeNext(String(form.get('next') ?? ''));
   const fieldErrors: AuthFormState['fieldErrors'] = {};
@@ -51,7 +54,9 @@ export async function signIn(_prev: AuthFormState, form: FormData): Promise<Auth
   } catch (error) {
     return { error: messageFor(error), email };
   }
-  redirect(next === '/admin' ? '/admin/login/2fa' : `/admin/login/2fa?next=${encodeURIComponent(next)}`);
+  redirect(
+    next === '/admin' ? '/admin/login/2fa' : `/admin/login/2fa?next=${encodeURIComponent(next)}`,
+  );
 }
 
 /** a-login-2fa: authenticator code → full (aal2) session. */
@@ -85,7 +90,9 @@ export async function signOut() {
 
 /** a-forgot: always says "sent" so the form never reveals who is staff. */
 export async function requestReset(_prev: AuthFormState, form: FormData): Promise<AuthFormState> {
-  const email = String(form.get('email') ?? '').trim().toLowerCase();
+  const email = String(form.get('email') ?? '')
+    .trim()
+    .toLowerCase();
   if (!EMAIL_RE.test(email)) return { fieldErrors: { email: 'Sahi work email likhein' }, email };
   try {
     await callPublicApi(dev.staffPasswordReset, { input: { email } });

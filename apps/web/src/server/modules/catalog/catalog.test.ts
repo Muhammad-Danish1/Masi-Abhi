@@ -136,7 +136,13 @@ describe('publish', () => {
   it('applies package, service and fee changes together, or none of them', async () => {
     const api = h.as(admin.id);
     const svc = await api.call(catalog.createService, {
-      input: { code: 'pub_svc', name: text('Pub'), summary: text('Pub'), icon: 'sparkles', offersOneTime: true },
+      input: {
+        code: 'pub_svc',
+        name: text('Pub'),
+        summary: text('Pub'),
+        icon: 'sparkles',
+        offersOneTime: true,
+      },
     });
     const pkg = await api.call(catalog.createPackage, {
       input: {
@@ -195,7 +201,9 @@ describe('publish', () => {
     expect(empty.code).toBe('validation_failed');
     const agent = await h.factories.staff('support_agent');
     const denied = await rejection(
-      h.as(agent.id).call(catalog.publishCatalog, { input: { services: [{ id: svc.id, active: true }] } }),
+      h
+        .as(agent.id)
+        .call(catalog.publishCatalog, { input: { services: [{ id: svc.id, active: true }] } }),
     );
     expect(denied.reason).toBe('auth.missing_permission');
   });
@@ -246,11 +254,21 @@ describe('areas', () => {
       activePlacements: 0,
     });
 
-    await h.as(null).call(identity.joinWaitlist, { input: { phone: '+923001112233', city: 'karachi' } });
-    await h.as(null).call(identity.joinWaitlist, { input: { phone: '+923001112234', city: 'Karachi' } });
+    await h
+      .as(null)
+      .call(identity.joinWaitlist, { input: { phone: '+923001112233', city: 'karachi' } });
+    await h
+      .as(null)
+      .call(identity.joinWaitlist, { input: { phone: '+923001112234', city: 'Karachi' } });
     const cities = await api.call(catalog.listCities);
-    expect(cities.items.find((c) => c.code === 'lahore')).toMatchObject({ live: true, liveAreas: 1 });
-    expect(cities.items.find((c) => c.code === 'karachi')).toMatchObject({ live: false, waitlist: 2 });
+    expect(cities.items.find((c) => c.code === 'lahore')).toMatchObject({
+      live: true,
+      liveAreas: 1,
+    });
+    expect(cities.items.find((c) => c.code === 'karachi')).toMatchObject({
+      live: false,
+      waitlist: 2,
+    });
 
     const logs = await h.ctx.db.query.auditLogs.findMany({
       where: (t, { eq }) => eq(t.entityId, area.id),

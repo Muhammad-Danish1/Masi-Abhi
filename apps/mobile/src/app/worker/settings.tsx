@@ -3,7 +3,17 @@ import { router } from 'expo-router';
 import { LogOut } from 'lucide-react-native';
 import { useState } from 'react';
 import { Linking } from 'react-native';
-import { AppBar, Col, Icon, List, ListItem, Screen, Segmented, Text, useToast } from '@/components/ui';
+import {
+  AppBar,
+  Col,
+  Icon,
+  List,
+  ListItem,
+  Screen,
+  Segmented,
+  Text,
+  useToast,
+} from '@/components/ui';
 import { DeleteAccountModal, LogoutModal } from '@/components/app/AccountModals';
 import { LinkRow, SettingsGroup, ToggleRow } from '@/components/app/SettingsRows';
 import { errorMessage } from '@/lib/errors';
@@ -31,7 +41,8 @@ export default function WorkerSettings() {
       onError: (e) => toast.show(errorMessage(e, language), 'error'),
     });
 
-  const toggle = (key: 'voiceHelp' | 'jobAlarm' | 'whatsappJobAlerts' | 'autoOfflineAt21') =>
+  const toggle =
+    (key: 'voiceHelp' | 'jobAlarm' | 'whatsappJobAlerts' | 'autoOfflineAt21') =>
     async (next: boolean) => {
       if (key === 'jobAlarm' && next && !(await ensurePushPermission())) {
         toast.show(t('settings.pushDenied'), 'error');

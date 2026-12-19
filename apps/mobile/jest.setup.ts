@@ -85,8 +85,14 @@ jest.mock('expo-network', () => {
 jest.mock('expo-location', () => ({
   PermissionStatus: { GRANTED: 'granted', DENIED: 'denied', UNDETERMINED: 'undetermined' },
   Accuracy: { Balanced: 3, High: 4 },
-  getForegroundPermissionsAsync: jest.fn(async () => ({ status: 'undetermined', canAskAgain: true })),
-  requestForegroundPermissionsAsync: jest.fn(async () => ({ status: 'granted', canAskAgain: true })),
+  getForegroundPermissionsAsync: jest.fn(async () => ({
+    status: 'undetermined',
+    canAskAgain: true,
+  })),
+  requestForegroundPermissionsAsync: jest.fn(async () => ({
+    status: 'granted',
+    canAskAgain: true,
+  })),
   getCurrentPositionAsync: jest.fn(async () => ({
     coords: { latitude: 31.4697, longitude: 74.4105, accuracy: 12 },
   })),

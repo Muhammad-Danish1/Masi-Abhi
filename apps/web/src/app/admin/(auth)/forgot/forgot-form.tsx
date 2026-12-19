@@ -13,7 +13,10 @@ export function ForgotForm() {
   const [state, action, pending] = useActionState<AuthFormState, FormData>(requestReset, {});
   return (
     <form action={action} className="flex flex-col gap-5" noValidate>
-      <Link href="/admin/login" className="inline-flex items-center gap-1.5 text-[13px] font-bold text-primary hover:underline">
+      <Link
+        href="/admin/login"
+        className="inline-flex items-center gap-1.5 text-[13px] font-bold text-primary hover:underline"
+      >
         <ChevronLeft className="size-4" /> Sign in pe wapas
       </Link>
       <div className="flex flex-col gap-1.5">
@@ -22,10 +25,14 @@ export function ForgotForm() {
       </div>
       {state.error ? <FormNotice tone="danger" text={state.error} /> : null}
       {state.sent ? (
-        <div role="status" className="flex items-start gap-2.5 rounded-[14px] bg-success-soft p-3 text-[13px] font-semibold text-success-ink">
+        <div
+          role="status"
+          className="flex items-start gap-2.5 rounded-[14px] bg-success-soft p-3 text-[13px] font-semibold text-success-ink"
+        >
           <MailCheck className="size-[18px] shrink-0" />
           <span>
-            Agar {state.email} staff account hai to reset link bhej diya gaya hai. Email 15 minute tak chalega.
+            Agar {state.email} staff account hai to reset link bhej diya gaya hai. Email 15 minute
+            tak chalega.
           </span>
         </div>
       ) : null}

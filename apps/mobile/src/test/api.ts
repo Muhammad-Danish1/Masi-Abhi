@@ -34,7 +34,5 @@ export const mockCall = jest.fn(async (endpoint: AnyEndpoint, args?: Args) => {
 
 /** The calls made to one endpoint, with their arguments. */
 export function callsTo(endpoint: AnyEndpoint): Args[] {
-  return mockCall.mock.calls
-    .filter(([e]) => keyOf(e) === keyOf(endpoint))
-    .map(([, a]) => a ?? {});
+  return mockCall.mock.calls.filter(([e]) => keyOf(e) === keyOf(endpoint)).map(([, a]) => a ?? {});
 }

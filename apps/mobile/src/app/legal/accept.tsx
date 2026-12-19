@@ -1,7 +1,17 @@
 import { content } from '@masi/contracts';
 import { useMutation, useQueries, useQueryClient } from '@tanstack/react-query';
 import { FileCheck2 } from 'lucide-react-native';
-import { Button, Card, Col, Footer, IconBox, Screen, SkeletonList, Text, useToast } from '@/components/ui';
+import {
+  Button,
+  Card,
+  Col,
+  Footer,
+  IconBox,
+  Screen,
+  SkeletonList,
+  Text,
+  useToast,
+} from '@/components/ui';
 import { PolicyText } from '@/components/app/PolicyText';
 import { QueryError } from '@/components/app/QueryState';
 import { api } from '@/lib/api';
@@ -48,7 +58,12 @@ export default function AcceptPoliciesScreen() {
             onPress={() => accept.mutate()}
             testID="accept-policies"
           />
-          <Button label={t('profile.logout')} variant="ghost" size="sm" onPress={() => void signOut()} />
+          <Button
+            label={t('profile.logout')}
+            variant="ghost"
+            size="sm"
+            onPress={() => void signOut()}
+          />
         </Footer>
       }
     >
@@ -62,7 +77,13 @@ export default function AcceptPoliciesScreen() {
         </Text>
       </Col>
       {failed ? (
-        <QueryError error={failed.error} query={{ refetch: () => docs.forEach((d) => void d.refetch()), isFetching: docs.some((d) => d.isFetching) }} />
+        <QueryError
+          error={failed.error}
+          query={{
+            refetch: () => docs.forEach((d) => void d.refetch()),
+            isFetching: docs.some((d) => d.isFetching),
+          }}
+        />
       ) : loading ? (
         <SkeletonList rows={3} />
       ) : (

@@ -4,7 +4,11 @@ import { TwoStepForm } from './two-step-form';
 
 export const metadata: Metadata = { title: '2-step verification' };
 
-export default async function TwoStepPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+export default async function TwoStepPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
   const { next } = await searchParams;
   return (
     <AuthShell

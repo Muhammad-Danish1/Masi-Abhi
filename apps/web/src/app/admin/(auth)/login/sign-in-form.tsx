@@ -23,7 +23,11 @@ export function SignInForm({
         <h2 className="text-2xl font-extrabold tracking-[-0.01em]">Sign in</h2>
         <p className="text-[13.5px] text-muted-foreground">Sirf authorized staff ke liye</p>
       </div>
-      {state.error ? <FormNotice tone="danger" text={state.error} /> : notice ? <FormNotice {...notice} /> : null}
+      {state.error ? (
+        <FormNotice tone="danger" text={state.error} />
+      ) : notice ? (
+        <FormNotice {...notice} />
+      ) : null}
       <input type="hidden" name="next" value={next} />
       <Field label="Work email" htmlFor="email" error={state.fieldErrors?.email}>
         <IconInput
@@ -61,7 +65,9 @@ export function SignInForm({
           </p>
         ) : null}
       </div>
-      <Hint icon={<ShieldCheck />}>Agle qadam pe aap ke authenticator app ka 2-step code chahiye hoga</Hint>
+      <Hint icon={<ShieldCheck />}>
+        Agle qadam pe aap ke authenticator app ka 2-step code chahiye hoga
+      </Hint>
       <Button type="submit" size="block" disabled={pending}>
         {pending ? 'Sign in ho raha hai…' : 'Sign in'}
       </Button>

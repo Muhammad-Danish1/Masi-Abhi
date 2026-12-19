@@ -58,12 +58,7 @@ export default function ServicesScreen() {
       if (filter === 'one_time' && !s.offersOneTime) return false;
       if (filter === 'packages' && !s.packages.some((p) => !p.isAddon)) return false;
       if (!q) return true;
-      const hay = [
-        ...Object.values(s.name),
-        ...Object.values(s.summary),
-        ...s.tasks,
-        s.code,
-      ]
+      const hay = [...Object.values(s.name), ...Object.values(s.summary), ...s.tasks, s.code]
         .join(' ')
         .toLowerCase();
       return hay.includes(q);
@@ -142,7 +137,10 @@ export default function ServicesScreen() {
                   <Pressable
                     key={s.id}
                     onPress={() =>
-                      router.push({ pathname: '/customer/services/[code]', params: { code: s.code } })
+                      router.push({
+                        pathname: '/customer/services/[code]',
+                        params: { code: s.code },
+                      })
                     }
                     accessibilityRole="button"
                     accessibilityLabel={loc(s.name, language)}

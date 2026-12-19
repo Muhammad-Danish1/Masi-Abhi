@@ -29,12 +29,18 @@ export function ConfirmDialog({
     <Dialog.Root open={open} onOpenChange={(v) => !pending && onOpenChange(v)}>
       <DialogContent>
         <DialogHeader title={title} />
-        <DialogBody className="text-[14px] leading-relaxed text-muted-foreground">{body}</DialogBody>
+        <DialogBody className="text-[14px] leading-relaxed text-muted-foreground">
+          {body}
+        </DialogBody>
         <DialogFooter>
           <Button variant="outline" disabled={pending} onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button variant={tone === 'destructive' ? 'destructive' : 'default'} disabled={pending} onClick={onConfirm}>
+          <Button
+            variant={tone === 'destructive' ? 'destructive' : 'default'}
+            disabled={pending}
+            onClick={onConfirm}
+          >
             {pending ? 'Ho raha hai…' : confirmLabel}
           </Button>
         </DialogFooter>

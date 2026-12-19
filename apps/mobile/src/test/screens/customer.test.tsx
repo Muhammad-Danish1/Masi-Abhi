@@ -42,7 +42,11 @@ describe('c-home', () => {
         addressFixture({
           areaText: 'Bahria Town',
           served: false,
-          area: { id: '00000000-0000-4000-8000-0000000000d2', name: 'Bahria Town', status: 'coming_soon' },
+          area: {
+            id: '00000000-0000-4000-8000-0000000000d2',
+            name: 'Bahria Town',
+            status: 'coming_soon',
+          },
         }),
       ],
     });

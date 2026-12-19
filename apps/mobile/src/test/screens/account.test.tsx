@@ -133,7 +133,11 @@ describe('c-settings', () => {
 
 describe('policy acceptance', () => {
   it('accepts the pending versions', async () => {
-    const pending = { id: '00000000-0000-4000-8000-0000000000e1', kind: 'privacy' as const, version: 2 };
+    const pending = {
+      id: '00000000-0000-4000-8000-0000000000e1',
+      kind: 'privacy' as const,
+      version: 2,
+    };
     onCall(identity.getMe, meFixture({ pendingPolicies: [pending] }));
     onCall(content.getPolicy, {
       id: pending.id,

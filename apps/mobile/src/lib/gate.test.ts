@@ -49,7 +49,10 @@ describe('routeFor', () => {
       '/role',
     );
     expect(
-      routeFor({ ...base, me: me({ pendingPolicies: [{ id: 'p', kind: 'privacy', version: 2 }] }) }),
+      routeFor({
+        ...base,
+        me: me({ pendingPolicies: [{ id: 'p', kind: 'privacy', version: 2 }] }),
+      }),
     ).toBe('/legal/accept');
   });
 
@@ -123,4 +126,3 @@ describe('allowedAt', () => {
     expect(allowedAt('/blocked', '/customer')).toBe(false);
   });
 });
-

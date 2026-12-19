@@ -9,7 +9,13 @@ import { Checkbox, Switch } from '@/components/ui/checkbox';
 import { DialogBody, DialogContent, DialogFooter, DialogHeader } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Field } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { rupees } from '@/lib/admin/format';
 import { SERVICE_ICONS, TASK_LABELS } from '@/lib/admin/service-icons';
 import { cn } from '@/lib/utils';
@@ -57,7 +63,10 @@ export function ServiceDialog({
 
   const base = monthlySalaryTiers(
     { code: code || 'x', monthlyAddonPaisa: { partTime: 0, fullDay: 0, liveIn: 0 } },
-    { fairRatePerHourPaisa: pricing.fairRatePerHourPaisa, salaryRoundingPaisa: pricing.salaryRoundingPaisa },
+    {
+      fairRatePerHourPaisa: pricing.fairRatePerHourPaisa,
+      salaryRoundingPaisa: pricing.salaryRoundingPaisa,
+    },
   );
 
   const submit = () => {
@@ -65,10 +74,12 @@ export function ServiceDialog({
       ...checkLocalized('name', name),
       ...checkLocalized('summary', summary),
     };
-    if (!service && !/^[a-z0-9_]{2,40}$/.test(code)) e.code = 'Chhote harf, number aur _ (jaise khana)';
+    if (!service && !/^[a-z0-9_]{2,40}$/.test(code))
+      e.code = 'Chhote harf, number aur _ (jaise khana)';
     for (const [k, v] of Object.entries(addons)) if (!validMoney(v)) e[`addon.${k}`] = 'Sahi raqam';
     if (!validMoney(trial)) e.trial = 'Sahi raqam';
-    if (oneTime && (!hourly.trim() || !validMoney(hourly) || Number(hourly) <= 0)) e.hourly = 'Ghante ka rate likhein';
+    if (oneTime && (!hourly.trim() || !validMoney(hourly) || Number(hourly) <= 0))
+      e.hourly = 'Ghante ka rate likhein';
     if (!monthly && !oneTime) e.kind = 'Monthly ya one-time — kam az kam ek';
     setErrors(e);
     setFormError(null);
@@ -82,7 +93,11 @@ export function ServiceDialog({
         tasks: tasks as (typeof TASKS)[number][],
         offersMonthly: monthly,
         offersOneTime: oneTime,
-        monthlyAddonPaisa: { partTime: paisa(addons.partTime), fullDay: paisa(addons.fullDay), liveIn: paisa(addons.liveIn) },
+        monthlyAddonPaisa: {
+          partTime: paisa(addons.partTime),
+          fullDay: paisa(addons.fullDay),
+          liveIn: paisa(addons.liveIn),
+        },
         minLevel: Number(minLevel) as 1 | 2 | 3,
         requiredCourseId: course === NO_COURSE ? null : course,
         trialFeePaisa: trial.trim() ? paisa(trial) : null,
@@ -128,11 +143,21 @@ export function ServiceDialog({
         />
         <DialogBody>
           {formError ? (
-            <p role="alert" className="rounded-[12px] bg-danger-soft px-3 py-2.5 text-[13px] font-semibold text-danger">
+            <p
+              role="alert"
+              className="rounded-[12px] bg-danger-soft px-3 py-2.5 text-[13px] font-semibold text-danger"
+            >
               {formError}
             </p>
           ) : null}
-          <LocalizedFields id="name" label="Naam" value={name} onChange={setName} errors={errors} disabled={pending} />
+          <LocalizedFields
+            id="name"
+            label="Naam"
+            value={name}
+            onChange={setName}
+            errors={errors}
+            disabled={pending}
+          />
           <LocalizedFields
             id="summary"
             label="Chhota taaruf (app mein)"
@@ -143,7 +168,12 @@ export function ServiceDialog({
             multiline
           />
           <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
-            <Field label="Code" htmlFor="svc-code" error={errors.code} hint={service ? 'Badla nahi ja sakta' : 'Jaise khana'}>
+            <Field
+              label="Code"
+              htmlFor="svc-code"
+              error={errors.code}
+              hint={service ? 'Badla nahi ja sakta' : 'Jaise khana'}
+            >
               <Input
                 id="svc-code"
                 size="sm"
@@ -187,14 +217,24 @@ export function ServiceDialog({
             <span className="text-[13px] font-bold">Kaam ki qisam & skill add-on</span>
             <div className="rounded-[16px] border">
               <label className="flex items-center gap-3 border-b border-line-2 px-4 py-3">
-                <Checkbox checked={monthly} onCheckedChange={(v) => setMonthly(v === true)} aria-label="Monthly" disabled={pending} />
+                <Checkbox
+                  checked={monthly}
+                  onCheckedChange={(v) => setMonthly(v === true)}
+                  aria-label="Monthly"
+                  disabled={pending}
+                />
                 <span className="text-[13.5px] font-bold">Monthly hiring</span>
               </label>
               {tier('partTime', 'Part-time · 3 h', `Fair rate se: ${rupees(base.partTime)}`)}
               {tier('fullDay', 'Full day · 8 h', `Fair rate se: ${rupees(base.fullDay)}`)}
               {tier('liveIn', 'Live-in', `${rupees(base.liveIn)} + khana, kamra`)}
               <div className="flex items-center gap-3 px-4 py-3">
-                <Checkbox checked={oneTime} onCheckedChange={(v) => setOneTime(v === true)} aria-label="One-time" disabled={pending} />
+                <Checkbox
+                  checked={oneTime}
+                  onCheckedChange={(v) => setOneTime(v === true)}
+                  aria-label="One-time"
+                  disabled={pending}
+                />
                 <span className="flex-1 text-[13.5px] font-bold">One-time (per ghanta)</span>
                 <span className="flex h-10 w-[130px] items-center gap-1 rounded-[12px] border bg-card px-3 text-[13.5px] focus-within:border-primary">
                   Rs
@@ -209,7 +249,11 @@ export function ServiceDialog({
                 </span>
               </div>
             </div>
-            {[errors.kind, errors.hourly, ...['partTime', 'fullDay', 'liveIn'].map((k) => errors[`addon.${k}`])]
+            {[
+              errors.kind,
+              errors.hourly,
+              ...['partTime', 'fullDay', 'liveIn'].map((k) => errors[`addon.${k}`]),
+            ]
               .filter(Boolean)
               .map((m) => (
                 <p key={m} role="alert" className="text-xs font-semibold text-danger">
@@ -217,12 +261,18 @@ export function ServiceDialog({
                 </p>
               ))}
             <p className="text-[12px] text-muted-foreground">
-              Base rate Settings mein ({rupees(pricing.fairRatePerHourPaisa)} / ghanta). Yahan sirf is kaam ka add-on.
+              Base rate Settings mein ({rupees(pricing.fairRatePerHourPaisa)} / ghanta). Yahan sirf
+              is kaam ka add-on.
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
-            <Field label="Trial fee" htmlFor="svc-trial" error={errors.trial} hint="Khaali = trial nahi">
+            <Field
+              label="Trial fee"
+              htmlFor="svc-trial"
+              error={errors.trial}
+              hint="Khaali = trial nahi"
+            >
               <span className="flex h-10 items-center gap-1 rounded-[12px] border bg-card px-3 text-[13.5px] focus-within:border-primary">
                 Rs
                 <input
@@ -235,8 +285,15 @@ export function ServiceDialog({
                 />
               </span>
             </Field>
-            <Field label="Training required" hint={courses === null ? 'Courses dekhne ki ijazat nahi' : undefined}>
-              <Select value={course} onValueChange={setCourse} disabled={pending || courses === null}>
+            <Field
+              label="Training required"
+              hint={courses === null ? 'Courses dekhne ki ijazat nahi' : undefined}
+            >
+              <Select
+                value={course}
+                onValueChange={setCourse}
+                disabled={pending || courses === null}
+              >
                 <SelectTrigger aria-label="Training required">
                   <SelectValue />
                 </SelectTrigger>
@@ -281,7 +338,12 @@ export function ServiceDialog({
 
           <label className="flex items-center justify-between gap-3">
             <span className="text-[13.5px] font-bold">App mein dikhayein (active)</span>
-            <Switch checked={active} onCheckedChange={setActive} aria-label="App mein dikhayein (active)" disabled={pending} />
+            <Switch
+              checked={active}
+              onCheckedChange={setActive}
+              aria-label="App mein dikhayein (active)"
+              disabled={pending}
+            />
           </label>
         </DialogBody>
         <DialogFooter>

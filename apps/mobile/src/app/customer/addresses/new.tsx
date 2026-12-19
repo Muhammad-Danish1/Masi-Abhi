@@ -26,7 +26,9 @@ export default function NewAddressScreen() {
   return (
     <AddressEditor
       start={start}
-      header={<IconButton icon={ChevronLeft} accessibilityLabel={t('common.back')} round onPress={back} />}
+      header={
+        <IconButton icon={ChevronLeft} accessibilityLabel={t('common.back')} round onPress={back} />
+      }
       onSaved={back}
     />
   );

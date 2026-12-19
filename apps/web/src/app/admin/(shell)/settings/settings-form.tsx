@@ -40,10 +40,25 @@ const NUMBER_FIELDS: {
   min?: number;
   pricing?: boolean;
 }[] = [
-  { path: 'policy.minWorkerAge', label: 'Worker ki kam az kam umar', sub: 'Is se kam pe registration auto-block', min: 16 },
-  { path: 'policy.replacementGuaranteeDays', label: 'Replacement guarantee', sub: 'Placement ke baad din', min: 0 },
+  {
+    path: 'policy.minWorkerAge',
+    label: 'Worker ki kam az kam umar',
+    sub: 'Is se kam pe registration auto-block',
+    min: 16,
+  },
+  {
+    path: 'policy.replacementGuaranteeDays',
+    label: 'Replacement guarantee',
+    sub: 'Placement ke baad din',
+    min: 0,
+  },
   { path: 'policy.replacementSlaHours', label: 'Replacement SLA', sub: 'Ghante', min: 1 },
-  { path: 'policy.freeCancellationHours', label: 'Free cancellation window', sub: 'Booking se pehle ghante', min: 0 },
+  {
+    path: 'policy.freeCancellationHours',
+    label: 'Free cancellation window',
+    sub: 'Booking se pehle ghante',
+    min: 0,
+  },
   {
     path: 'pricing.fairRatePerHourPaisa',
     label: 'Fair rate',
@@ -56,12 +71,42 @@ const NUMBER_FIELDS: {
 ];
 
 const MORE_FIELDS: typeof NUMBER_FIELDS = [
-  { path: 'policy.shortlistDelayHours', label: 'Shortlist late hone pe alert', sub: 'Ghante baad customer ko update', min: 1 },
-  { path: 'policy.policeRegistrationDays', label: 'Police indraj ki muddat', sub: 'Placement ke baad din', min: 1 },
-  { path: 'policy.faceMatchMinScore', label: 'Face match kam az kam score', sub: '0–100 · check-in selfie', min: 0 },
-  { path: 'policy.checkInRadiusMeters', label: 'Check-in radius', sub: 'Meter · ghar se fasla', min: 10 },
-  { path: 'policy.lateAfterMinutes', label: 'Late kab', sub: 'Shift shuru hone ke baad minute', min: 1 },
-  { path: 'policy.noShowAfterMinutes', label: 'No-show kab', sub: 'Shift shuru hone ke baad minute', min: 1 },
+  {
+    path: 'policy.shortlistDelayHours',
+    label: 'Shortlist late hone pe alert',
+    sub: 'Ghante baad customer ko update',
+    min: 1,
+  },
+  {
+    path: 'policy.policeRegistrationDays',
+    label: 'Police indraj ki muddat',
+    sub: 'Placement ke baad din',
+    min: 1,
+  },
+  {
+    path: 'policy.faceMatchMinScore',
+    label: 'Face match kam az kam score',
+    sub: '0–100 · check-in selfie',
+    min: 0,
+  },
+  {
+    path: 'policy.checkInRadiusMeters',
+    label: 'Check-in radius',
+    sub: 'Meter · ghar se fasla',
+    min: 10,
+  },
+  {
+    path: 'policy.lateAfterMinutes',
+    label: 'Late kab',
+    sub: 'Shift shuru hone ke baad minute',
+    min: 1,
+  },
+  {
+    path: 'policy.noShowAfterMinutes',
+    label: 'No-show kab',
+    sub: 'Shift shuru hone ke baad minute',
+    min: 1,
+  },
 ];
 
 const LOCKED_RULES = [
@@ -71,10 +116,18 @@ const LOCKED_RULES = [
 ];
 
 const INTEGRATION_INFO: Record<string, { name: string; sub: string; icon: LucideIcon }> = {
-  payments: { name: 'JazzCash / Easypaisa', sub: 'Customer payments, wallet top-up', icon: CreditCard },
+  payments: {
+    name: 'JazzCash / Easypaisa',
+    sub: 'Customer payments, wallet top-up',
+    icon: CreditCard,
+  },
   payouts: { name: 'Wallet payouts', sub: 'Masiyon ki payouts', icon: Wallet },
   identity: { name: 'NADRA Verisys', sub: 'CNIC verification', icon: ShieldCheck },
-  messaging: { name: 'SMS / WhatsApp Business API', sub: 'OTP, templates, email', icon: MessageSquare },
+  messaging: {
+    name: 'SMS / WhatsApp Business API',
+    sub: 'OTP, templates, email',
+    icon: MessageSquare,
+  },
   calls: { name: 'Number masking (calls)', sub: 'Virtual numbers pool', icon: Phone },
   maps: { name: 'Maps', sub: 'Location, ETA, geofence', icon: MapPin },
   push: { name: 'Push notifications', sub: 'Expo / FCM', icon: Smartphone },
@@ -94,8 +147,10 @@ function read(settings: Settings, path: string): unknown {
 
 function initialDraft(settings: Settings): Draft {
   const d: Draft = {};
-  for (const f of [...NUMBER_FIELDS, ...MORE_FIELDS]) d[f.path] = String(Number(read(settings, f.path)) / (f.scale ?? 1));
-  d['bench.ratio'] = `${settings.bench.placementsPerBenchMin}-${settings.bench.placementsPerBenchMax}`;
+  for (const f of [...NUMBER_FIELDS, ...MORE_FIELDS])
+    d[f.path] = String(Number(read(settings, f.path)) / (f.scale ?? 1));
+  d['bench.ratio'] =
+    `${settings.bench.placementsPerBenchMin}-${settings.bench.placementsPerBenchMax}`;
   d['policy.customerCnicForMonthly'] = settings.policy.customerCnicForMonthly;
   d['app.minVersion'] = settings.app.minVersion;
   d['app.maintenance'] = settings.app.maintenance;
@@ -119,7 +174,8 @@ function buildPatch(draft: Draft, base: Draft) {
   for (const f of [...NUMBER_FIELDS, ...MORE_FIELDS]) {
     if (draft[f.path] === base[f.path]) continue;
     const n = Number(String(draft[f.path]).trim());
-    if (!Number.isFinite(n) || String(draft[f.path]).trim() === '') errors[f.path] = 'Number likhein';
+    if (!Number.isFinite(n) || String(draft[f.path]).trim() === '')
+      errors[f.path] = 'Number likhein';
     else if (f.min !== undefined && n < f.min) errors[f.path] = `Kam az kam ${f.min}`;
     else put(f.path, Math.round(n * (f.scale ?? 1)));
   }
@@ -131,7 +187,10 @@ function buildPatch(draft: Draft, base: Draft) {
       put('bench.placementsPerBenchMax', Number(m[2]));
     }
   }
-  if (draft['app.minVersion'] !== base['app.minVersion'] && !/^\d+\.\d+\.\d+$/.test(String(draft['app.minVersion']).trim())) {
+  if (
+    draft['app.minVersion'] !== base['app.minVersion'] &&
+    !/^\d+\.\d+\.\d+$/.test(String(draft['app.minVersion']).trim())
+  ) {
     errors['app.minVersion'] = 'Jaise 1.2.0';
   }
   for (const path of [
@@ -151,7 +210,17 @@ function buildPatch(draft: Draft, base: Draft) {
   return { errors, patch, pricing };
 }
 
-function Row({ label, sub, children, error }: { label: string; sub?: string; children: React.ReactNode; error?: string }) {
+function Row({
+  label,
+  sub,
+  children,
+  error,
+}: {
+  label: string;
+  sub?: string;
+  children: React.ReactNode;
+  error?: string;
+}) {
   return (
     <div className="flex items-center gap-4 border-b border-line-2 px-4 py-3 last:border-b-0">
       <div className="flex min-w-0 flex-1 flex-col">
@@ -231,11 +300,15 @@ export function SettingsForm({
       actions={
         <>
           {dirty ? (
-            <Button variant="outline" disabled={pending} onClick={() => {
-              setDraft(base);
-              setErrors({});
-              setFormError(null);
-            }}>
+            <Button
+              variant="outline"
+              disabled={pending}
+              onClick={() => {
+                setDraft(base);
+                setErrors({});
+                setFormError(null);
+              }}
+            >
               Discard
             </Button>
           ) : null}
@@ -250,7 +323,11 @@ export function SettingsForm({
         <Panel>
           <PanelHeader title="Policies" />
           {NUMBER_FIELDS.map(numberInput)}
-          <Row label="Bench ratio" sub="Har itne placements pe 1 standby masi" error={errors['bench.ratio']}>
+          <Row
+            label="Bench ratio"
+            sub="Har itne placements pe 1 standby masi"
+            error={errors['bench.ratio']}
+          >
             <Input
               size="sm"
               aria-label="Bench ratio"
@@ -263,7 +340,10 @@ export function SettingsForm({
           </Row>
           {LOCKED_RULES.map((r) => (
             <Row key={r.label} label={r.label} sub={r.sub}>
-              <span className="inline-flex items-center gap-1.5 text-[12px] font-bold text-muted-foreground" title="Masi Abhi ka bunyadi usool — badla nahi ja sakta">
+              <span
+                className="inline-flex items-center gap-1.5 text-[12px] font-bold text-muted-foreground"
+                title="Masi Abhi ka bunyadi usool — badla nahi ja sakta"
+              >
                 <Lock className="size-3.5" /> Hamesha on
               </span>
             </Row>
@@ -288,7 +368,10 @@ export function SettingsForm({
         </Panel>
 
         <Panel>
-          <PanelHeader title="Integrations" description="Kaunsa vendor asal hai aur kaun abhi stand-in pe chal raha hai." />
+          <PanelHeader
+            title="Integrations"
+            description="Kaunsa vendor asal hai aur kaun abhi stand-in pe chal raha hai."
+          />
           {integrationsError !== null ? (
             <div className="p-5">
               <ErrorPanel message={integrationsError} />
@@ -298,7 +381,10 @@ export function SettingsForm({
               const info = INTEGRATION_INFO[it.key] ?? { name: it.key, sub: '', icon: HardDrive };
               const mode = MODE[it.mode];
               return (
-                <div key={it.key} className="flex items-center gap-3 border-b border-line-2 px-4 py-3 last:border-b-0">
+                <div
+                  key={it.key}
+                  className="flex items-center gap-3 border-b border-line-2 px-4 py-3 last:border-b-0"
+                >
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-primary-soft text-primary">
                     <info.icon className="size-5" />
                   </span>
@@ -318,7 +404,11 @@ export function SettingsForm({
           <Row label="Languages" sub="Roman Urdu (default), English, اردو">
             <span className="text-[12px] font-bold text-muted-foreground">3 languages</span>
           </Row>
-          <Row label="Minimum app version" sub="Purani app pe update lazmi" error={errors['app.minVersion']}>
+          <Row
+            label="Minimum app version"
+            sub="Purani app pe update lazmi"
+            error={errors['app.minVersion']}
+          >
             <Input
               size="sm"
               aria-label="Minimum app version"
@@ -334,13 +424,18 @@ export function SettingsForm({
               aria-label="Maintenance mode"
               checked={draft['app.maintenance'] === true}
               disabled={pending}
-              onCheckedChange={(v) => (v ? setConfirmMaintenance(true) : set('app.maintenance', false))}
+              onCheckedChange={(v) =>
+                v ? setConfirmMaintenance(true) : set('app.maintenance', false)
+              }
             />
           </Row>
         </Panel>
 
         <Panel>
-          <PanelHeader title="Helplines" description="Apps mein help aur SOS screens pe yehi numbers dikhte hain." />
+          <PanelHeader
+            title="Helplines"
+            description="Apps mein help aur SOS screens pe yehi numbers dikhte hain."
+          />
           {(
             [
               ['app.customerHelpline', 'Customer helpline'],

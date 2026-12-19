@@ -1,7 +1,15 @@
 import { identity } from '@masi/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { EllipsisVertical, MapPin, MapPinOff, Pencil, Plus, Star, Trash2 } from 'lucide-react-native';
+import {
+  EllipsisVertical,
+  MapPin,
+  MapPinOff,
+  Pencil,
+  Plus,
+  Star,
+  Trash2,
+} from 'lucide-react-native';
 import { useState } from 'react';
 import {
   AppBar,

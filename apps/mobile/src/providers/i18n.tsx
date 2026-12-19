@@ -1,5 +1,13 @@
 import { DEFAULT_LANGUAGE, isRtl, translate, type Language, type MessageKey } from '@masi/i18n';
-import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 import { setApiLanguage } from '@/lib/api';
 import { prefsStore } from '@/lib/storage';
 import type { Script } from '@/theme';

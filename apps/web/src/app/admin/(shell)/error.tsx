@@ -7,7 +7,13 @@ import { ErrorPanel } from '@/components/admin/states';
 import { Button } from '@/components/ui/button';
 
 /** A page that crashed or couldn't reach the server: say so and offer a retry. */
-export default function AdminError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function AdminError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
   useEffect(() => {
     console.error(error);
   }, [error]);

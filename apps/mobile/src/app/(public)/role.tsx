@@ -56,7 +56,12 @@ export default function RoleScreen() {
             onPress={() => choose.mutate(role)}
             testID="role-next"
           />
-          <Button label={t('profile.logout')} variant="ghost" size="sm" onPress={() => void signOut()} />
+          <Button
+            label={t('profile.logout')}
+            variant="ghost"
+            size="sm"
+            onPress={() => void signOut()}
+          />
         </Footer>
       }
     >

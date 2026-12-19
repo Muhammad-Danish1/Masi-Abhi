@@ -16,6 +16,10 @@ import { createFakeProviders } from './providers/fakes';
 /** Builds the runtime context from environment variables (once per server instance). */
 export function buildContext(): AppContext {
   const env = loadEnv();
+  // Replace this guard with production adapters before accepting live transactions.
+  if (env.APP_ENV === 'production') {
+    throw new Error('Production providers are unavailable. Refusing to use simulated services.');
+  }
   const config = configFor(env.APP_ENV, {
     adminOrigin: env.ADMIN_ORIGIN,
     cronSecret: env.CRON_SECRET ?? null,
@@ -33,9 +37,6 @@ export function buildContext(): AppContext {
   // Vendors (SMS, wallets, NADRA, maps …) are not contracted yet; every
   // provider is the in-memory fake until its adapter lands.
   const providers = createFakeProviders(systemClock);
-  if (config.environment === 'production') {
-    consoleLogger.warn('providers.fake_in_production', {});
-  }
 
   // Local development: sign in without Supabase Auth (fixed OTP) and keep
   // uploads on disk so files survive restarts. Never in staging/production.

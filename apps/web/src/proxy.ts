@@ -35,14 +35,16 @@ export async function proxy(request: NextRequest) {
 
   // The app sent them here because the session died or the account was disabled:
   // drop the cookies so the sign-in page doesn't bounce them back in.
-  const ended = request.nextUrl.searchParams.has('expired') || request.nextUrl.searchParams.has('disabled');
+  const ended =
+    request.nextUrl.searchParams.has('expired') || request.nextUrl.searchParams.has('disabled');
   if (ended && pathname === '/admin/login') {
     return refreshToken ? clearAll(NextResponse.next()) : NextResponse.next();
   }
 
   if (!refreshToken) {
     if (isPublic(pathname) && !twoStep) return NextResponse.next();
-    const next: Record<string, string> = pathname === '/admin' || twoStep ? {} : { next: pathname + search };
+    const next: Record<string, string> =
+      pathname === '/admin' || twoStep ? {} : { next: pathname + search };
     return redirectTo(request, '/admin/login', next);
   }
 
@@ -67,7 +69,11 @@ export async function proxy(request: NextRequest) {
 
   let response: NextResponse;
   if (aal === 'aal1' && !isPublic(pathname)) {
-    response = redirectTo(request, '/admin/login/2fa', pathname === '/admin' ? {} : { next: pathname + search });
+    response = redirectTo(
+      request,
+      '/admin/login/2fa',
+      pathname === '/admin' ? {} : { next: pathname + search },
+    );
   } else if (aal === 'aal2' && isPublic(pathname)) {
     response = redirectTo(request, '/admin');
   } else if (fresh) {

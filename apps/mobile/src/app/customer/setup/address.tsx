@@ -18,7 +18,9 @@ export default function SetupAddressScreen() {
           icon={ChevronLeft}
           accessibilityLabel={t('common.back')}
           round
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/customer/setup/location'))}
+          onPress={() =>
+            router.canGoBack() ? router.back() : router.replace('/customer/setup/location')
+          }
         />
       }
       onSaved={() => undefined}

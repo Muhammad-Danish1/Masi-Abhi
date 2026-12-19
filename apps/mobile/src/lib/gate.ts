@@ -75,7 +75,9 @@ export function allowedAt(target: GateRoute, pathname: string): boolean {
     case '/intro':
       return pathname === '/intro' || pathname === '/language';
     case '/login':
-      return PUBLIC_WHILE_SIGNED_OUT.some((p) => under(pathname, p)) && pathname !== '/legal/accept';
+      return (
+        PUBLIC_WHILE_SIGNED_OUT.some((p) => under(pathname, p)) && pathname !== '/legal/accept'
+      );
     case '/role':
       return pathname === '/role';
     case '/blocked':

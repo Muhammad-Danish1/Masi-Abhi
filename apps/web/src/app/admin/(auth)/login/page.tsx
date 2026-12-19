@@ -11,7 +11,10 @@ export default async function LoginPage({
 }) {
   const sp = await searchParams;
   const notice = sp.disabled
-    ? { tone: 'danger' as const, text: 'Yeh account band kar diya gaya hai. Super admin se rabta karein.' }
+    ? {
+        tone: 'danger' as const,
+        text: 'Yeh account band kar diya gaya hai. Super admin se rabta karein.',
+      }
     : sp.expired
       ? { tone: 'info' as const, text: 'Aap ka session khatam ho gaya — dobara sign in karein.' }
       : null;

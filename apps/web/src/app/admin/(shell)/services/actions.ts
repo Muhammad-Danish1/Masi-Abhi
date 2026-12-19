@@ -19,10 +19,16 @@ export async function publishChanges(input: PublishInput): Promise<ActionResult>
 
 export type ServiceForm = InputOf<typeof catalog.createService>;
 
-export async function saveService(serviceId: string | null, input: ServiceForm): Promise<ActionResult> {
+export async function saveService(
+  serviceId: string | null,
+  input: ServiceForm,
+): Promise<ActionResult> {
   const res = await act(() =>
     serviceId
-      ? callApi(catalog.updateService, { params: { serviceId }, input: (({ code: _code, ...rest }) => rest)(input) })
+      ? callApi(catalog.updateService, {
+          params: { serviceId },
+          input: (({ code: _code, ...rest }) => rest)(input),
+        })
       : callApi(catalog.createService, { input }),
   );
   if (!res.ok) return res;
@@ -32,7 +38,10 @@ export async function saveService(serviceId: string | null, input: ServiceForm):
 
 export type PackageForm = InputOf<typeof catalog.createPackage>;
 
-export async function savePackage(packageId: string | null, input: PackageForm): Promise<ActionResult> {
+export async function savePackage(
+  packageId: string | null,
+  input: PackageForm,
+): Promise<ActionResult> {
   const res = await act(() => {
     if (!packageId) return callApi(catalog.createPackage, { input });
     const { serviceId: _s, code: _c, ...rest } = input;

@@ -28,9 +28,16 @@ export default function WorkerOnboard() {
   const points = [
     { icon: Banknote, title: t('worker.onboardPay'), sub: t('worker.onboardPaySub') },
     { icon: MapPin, title: t('worker.onboardNear'), sub: t('worker.onboardNearSub') },
-    { icon: ShieldCheck, title: t('worker.onboardSafe'), sub: t('worker.onboardSafeSub'), danger: true },
+    {
+      icon: ShieldCheck,
+      title: t('worker.onboardSafe'),
+      sub: t('worker.onboardSafeSub'),
+      danger: true,
+    },
   ];
-  const spoken = [t('worker.onboardTitle'), ...points.map((p) => `${p.title}. ${p.sub}`)].join('. ');
+  const spoken = [t('worker.onboardTitle'), ...points.map((p) => `${p.title}. ${p.sub}`)].join(
+    '. ',
+  );
   return (
     <Screen
       scroll
@@ -48,7 +55,10 @@ export default function WorkerOnboard() {
           <Text variant="cap" color="muted" align="center">
             {t('worker.onboardMeta')}
           </Text>
-          <Link label={t('worker.onboardInvited')} onPress={() => toast.show(t('home.soon'), 'info')} />
+          <Link
+            label={t('worker.onboardInvited')}
+            onPress={() => toast.show(t('home.soon'), 'info')}
+          />
           <Link label={t('profile.logout')} color="muted" onPress={() => setLogout(true)} />
         </Footer>
       }

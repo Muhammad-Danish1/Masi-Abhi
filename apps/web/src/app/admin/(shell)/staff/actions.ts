@@ -49,11 +49,17 @@ export async function changeMember(
   return { ok: true, data: undefined };
 }
 
-export async function saveRolePermissions(role: string, permissions: string[]): Promise<ActionResult> {
+export async function saveRolePermissions(
+  role: string,
+  permissions: string[],
+): Promise<ActionResult> {
   if (!isRole(role)) return { ok: false, message: 'Role chunein', fieldErrors: {} };
   const valid = permissions.filter((p): p is Permission => PERMISSIONS.includes(p as Permission));
   const res = await act(() =>
-    callApi(staff.setRolePermissions, { params: { staffRole: role }, input: { permissions: valid } }),
+    callApi(staff.setRolePermissions, {
+      params: { staffRole: role },
+      input: { permissions: valid },
+    }),
   );
   if (!res.ok) return res;
   revalidatePath('/admin/staff');

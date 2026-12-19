@@ -38,8 +38,7 @@ export function RolePanel({
   const [selected, setSelected] = useState(() => new Set(permissions));
   const [pending, start] = useTransition();
   const label = roleLinks.find((r) => r.role === role)?.label ?? role;
-  const dirty =
-    selected.size !== permissions.length || permissions.some((p) => !selected.has(p));
+  const dirty = selected.size !== permissions.length || permissions.some((p) => !selected.has(p));
 
   const toggle = (p: Permission, on: boolean) =>
     setSelected((prev) => {
@@ -62,7 +61,10 @@ export function RolePanel({
     <Panel>
       <div className="flex items-center justify-between gap-3 border-b border-line-2 px-5 py-4">
         <DropdownMenu>
-          <DropdownMenuTrigger className="text-left text-base font-extrabold hover:text-primary" aria-label="Role chunein">
+          <DropdownMenuTrigger
+            className="text-left text-base font-extrabold hover:text-primary"
+            aria-label="Role chunein"
+          >
             Role: {label} <span className="text-muted-foreground">▾</span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
@@ -80,7 +82,11 @@ export function RolePanel({
             <Lock /> Locked
           </Badge>
         ) : editing ? null : (
-          <button type="button" className="text-[13px] font-bold text-primary hover:underline" onClick={() => setEditing(true)}>
+          <button
+            type="button"
+            className="text-[13px] font-bold text-primary hover:underline"
+            onClick={() => setEditing(true)}
+          >
             Edit
           </button>
         )}

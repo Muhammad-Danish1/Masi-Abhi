@@ -33,14 +33,19 @@ export function areaKm2(p: Polygon): number {
 }
 
 /** Parses pasted GeoJSON (a Polygon, or a Feature with one); returns an error in words otherwise. */
-export function parsePolygon(text: string): { ok: true; polygon: Polygon } | { ok: false; error: string } {
+export function parsePolygon(
+  text: string,
+): { ok: true; polygon: Polygon } | { ok: false; error: string } {
   let value: unknown;
   try {
     value = JSON.parse(text);
   } catch {
     return { ok: false, error: 'GeoJSON theek nahi — JSON parse nahi hua' };
   }
-  const geom = (value as { type?: string; geometry?: unknown })?.type === 'Feature' ? (value as { geometry: unknown }).geometry : value;
+  const geom =
+    (value as { type?: string; geometry?: unknown })?.type === 'Feature'
+      ? (value as { geometry: unknown }).geometry
+      : value;
   const g = geom as { type?: string; coordinates?: unknown };
   if (g?.type !== 'Polygon' || !Array.isArray(g.coordinates) || !Array.isArray(g.coordinates[0])) {
     return { ok: false, error: 'Sirf Polygon chahiye (type: "Polygon")' };
@@ -48,16 +53,30 @@ export function parsePolygon(text: string): { ok: true; polygon: Polygon } | { o
   const ring = g.coordinates[0] as unknown[];
   if (ring.length < 4) return { ok: false, error: 'Kam az kam 3 points (aur band ring) chahiye' };
   for (const pt of ring) {
-    if (!Array.isArray(pt) || pt.length < 2 || !pt.every((n) => typeof n === 'number' && Number.isFinite(n))) {
+    if (
+      !Array.isArray(pt) ||
+      pt.length < 2 ||
+      !pt.every((n) => typeof n === 'number' && Number.isFinite(n))
+    ) {
       return { ok: false, error: 'Har point [lng, lat] number hona chahiye' };
     }
     const [lng = 0, lat = 0] = pt as number[];
-    if (Math.abs(lng) > 180 || Math.abs(lat) > 90) return { ok: false, error: 'Point dunya se bahar hai — [lng, lat] order check karein' };
+    if (Math.abs(lng) > 180 || Math.abs(lat) > 90)
+      return { ok: false, error: 'Point dunya se bahar hai — [lng, lat] order check karein' };
   }
   const first = ring[0] as number[];
   const last = ring[ring.length - 1] as number[];
-  if (first[0] !== last[0] || first[1] !== last[1]) return { ok: false, error: 'Ring band karein — aakhri point pehle jaisa ho' };
-  return { ok: true, polygon: { type: 'Polygon', coordinates: (g.coordinates as number[][][]).map((r) => r.map(([a = 0, b = 0]) => [a, b] as [number, number])) } };
+  if (first[0] !== last[0] || first[1] !== last[1])
+    return { ok: false, error: 'Ring band karein — aakhri point pehle jaisa ho' };
+  return {
+    ok: true,
+    polygon: {
+      type: 'Polygon',
+      coordinates: (g.coordinates as number[][][]).map((r) =>
+        r.map(([a = 0, b = 0]) => [a, b] as [number, number]),
+      ),
+    },
+  };
 }
 
 /** SVG path for a preview box of `w`×`h`, keeping the shape's proportions. */
@@ -68,13 +87,21 @@ export function previewPath(p: Polygon, w: number, h: number, pad = 16): string 
   const k = Math.cos((lat0 * Math.PI) / 180);
   const xs = ring.map(([lng]) => lng * k);
   const ys = ring.map(([, lat]) => lat);
-  const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const [minX, maxX, minY, maxY] = [
+    Math.min(...xs),
+    Math.max(...xs),
+    Math.min(...ys),
+    Math.max(...ys),
+  ];
   const scale = Math.min((w - pad * 2) / (maxX - minX || 1), (h - pad * 2) / (maxY - minY || 1));
   const ox = (w - (maxX - minX) * scale) / 2;
   const oy = (h - (maxY - minY) * scale) / 2;
   return (
     ring
-      .map(([lng, lat], i) => `${i === 0 ? 'M' : 'L'}${(ox + (lng * k - minX) * scale).toFixed(1)} ${(oy + (maxY - lat) * scale).toFixed(1)}`)
+      .map(
+        ([lng, lat], i) =>
+          `${i === 0 ? 'M' : 'L'}${(ox + (lng * k - minX) * scale).toFixed(1)} ${(oy + (maxY - lat) * scale).toFixed(1)}`,
+      )
       .join(' ') + ' Z'
   );
 }

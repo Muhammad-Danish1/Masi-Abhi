@@ -160,7 +160,13 @@ export default function CustomerHome() {
       )}
 
       <Grid columns={2}>
-        <Card padding={12} onPress={() => router.push({ pathname: '/customer/services', params: { kind: 'one_time' } })} accessibilityLabel={t('home.now')}>
+        <Card
+          padding={12}
+          onPress={() =>
+            router.push({ pathname: '/customer/services', params: { kind: 'one_time' } })
+          }
+          accessibilityLabel={t('home.now')}
+        >
           <Row gap={10}>
             <IconBox icon={Zap} tone="a" size="md" />
             <Col grow>
@@ -171,7 +177,13 @@ export default function CustomerHome() {
             </Col>
           </Row>
         </Card>
-        <Card padding={12} onPress={() => router.push({ pathname: '/customer/services', params: { kind: 'one_time' } })} accessibilityLabel={t('home.schedule')}>
+        <Card
+          padding={12}
+          onPress={() =>
+            router.push({ pathname: '/customer/services', params: { kind: 'one_time' } })
+          }
+          accessibilityLabel={t('home.schedule')}
+        >
           <Row gap={10}>
             <IconBox icon={CalendarDays} tone="p" size="md" />
             <Col grow>
