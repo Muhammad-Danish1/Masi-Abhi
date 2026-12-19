@@ -19,6 +19,6 @@ for (const name of await readdir(MIGRATIONS_FOLDER)) {
   const fixed = sql.replace(QUOTED_POSTGIS, '$1');
   if (fixed !== sql) {
     await writeFile(file, fixed);
-    console.log(`fixed PostGIS types in ${name}`);
+    console.info(`fixed PostGIS types in ${name}`);
   }
 }

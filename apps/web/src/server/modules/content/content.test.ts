@@ -314,6 +314,8 @@ describe('dashboard and reports', () => {
 
   it('exports a report and emails scheduled ones', async () => {
     const staff = h.as(admin.id);
+    // Seed a signup within the report window, independently of other tests and PostgreSQL's now().
+    await h.factories.user({ role: 'customer', createdAt: h.clock.now() });
     const growth = await staff.call(reports.getReport, {
       params: { report: 'growth' },
       input: { from: '2026-12-01', to: '2026-12-06' },
