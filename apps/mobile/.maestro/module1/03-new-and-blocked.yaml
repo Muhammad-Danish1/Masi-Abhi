@@ -1,0 +1,23 @@
+# Module ①: a new number picks a role and accepts the policies; a blocked account is told so.
+appId: pk.masiabhi.app
+env:
+  PHONE: '3459876543'
+---
+- runFlow: ../shared/signin.yaml
+- assertVisible:
+    id: role-customer
+- takeScreenshot: e-role
+- tapOn:
+    id: role-customer
+- tapOn:
+    id: role-next
+- tapOn:
+    id: accept-policies
+- assertVisible: Poora naam
+- takeScreenshot: e-c-setup-profile
+- runFlow:
+    file: ../shared/signin.yaml
+    env:
+      PHONE: '3131234442'
+- assertVisible: Yeh account band hai.*
+- takeScreenshot: e-blocked

@@ -119,6 +119,8 @@ export const auditLogEntry = z.object({
   entityId: z.string().nullable(),
   summary: z.string(),
   metadata: z.record(z.string(), z.unknown()),
+  /** Caller IP, masked (`39.45.•.•`); null for jobs and old rows. */
+  ip: z.string().nullable(),
   createdAt: s.timestamp,
 });
 
@@ -217,6 +219,15 @@ export const updateSettings = endpoint({
   summary: 'Changes business settings (pricing has its own permission).',
 });
 
+export const getPricing = endpoint({
+  method: 'GET',
+  path: '/v1/admin/pricing',
+  audience: 'staff',
+  permission: 'pricing.manage',
+  output: settingsSchema.shape.pricing,
+  summary: 'Fees and rates (a-services), for staff who manage pricing but not all settings.',
+});
+
 export const updatePricing = endpoint({
   method: 'PATCH',
   path: '/v1/admin/pricing',
@@ -225,4 +236,33 @@ export const updatePricing = endpoint({
   input: z.record(z.string(), z.unknown()) as unknown as z.ZodType<PricingPatch, PricingPatch>,
   output: settingsSchema,
   summary: 'Changes fees and rates (a-services pricing). New prices apply to new requests only.',
+});
+
+// ─── Integrations ────────────────────────────────────────────────────────────
+
+/** Vendors behind the provider ports (a-settings integrations panel). */
+export const INTEGRATIONS = [
+  'payments',
+  'payouts',
+  'identity',
+  'messaging',
+  'calls',
+  'maps',
+  'push',
+  'storage',
+] as const;
+
+export const integration = z.object({
+  key: z.enum(INTEGRATIONS),
+  /** `live` = real vendor adapter, `fake` = in-memory stand-in, `local` = disk (dev). */
+  mode: z.enum(['live', 'fake', 'local']),
+});
+
+export const listIntegrations = endpoint({
+  method: 'GET',
+  path: '/v1/admin/integrations',
+  audience: 'staff',
+  permission: 'settings.manage',
+  output: s.list(integration),
+  summary: 'Which vendor integrations are live and which still run on stand-ins (a-settings).',
 });

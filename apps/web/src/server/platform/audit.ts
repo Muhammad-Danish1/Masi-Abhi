@@ -1,4 +1,5 @@
 import { schema, type Executor } from '@masi/db';
+import { currentRequest } from './request-scope';
 
 export interface AuditEntry {
   actorId: string | null;
@@ -9,6 +10,7 @@ export interface AuditEntry {
   /** One human sentence shown in the a-staff audit log. */
   summary: string;
   metadata?: Record<string, unknown>;
+  /** Defaults to the current request's caller IP. */
   ip?: string | null;
 }
 
@@ -21,6 +23,6 @@ export async function audit(executor: Executor, entry: AuditEntry): Promise<void
     entityId: entry.entityId ?? null,
     summary: entry.summary,
     metadata: entry.metadata ?? {},
-    ip: entry.ip ?? null,
+    ip: entry.ip ?? currentRequest()?.ip ?? null,
   });
 }

@@ -1,6 +1,6 @@
-import { Redirect } from 'expo-router';
+import { View } from 'react-native';
 
-/** Session-aware routing (customer vs worker home) arrives with auth in Phase 4. */
+/** The gate (in the root layout) decides where "/" goes and shows the splash meanwhile. */
 export default function Index() {
-  return <Redirect href="/welcome" />;
+  return <View testID="index" />;
 }

@@ -24,6 +24,12 @@ design-source/ The approved design (193 screens) — the reference for all UI
 
 ## Getting started
 
+This branch supports local development. The mobile and admin sign-in flows use
+local accounts. Payments, identity checks and messaging use simulated providers.
+The API refuses to run with those providers in production. A production build
+defaults to production settings. Set `APP_ENV=local` only for a local preview
+with a disposable database.
+
 Requirements: Node 22 (`.nvmrc`), pnpm 10 (`corepack enable`), Docker.
 
 ```bash

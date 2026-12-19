@@ -1,0 +1,31 @@
+# Module ①, customer: sign in, profile, addresses, settings, language.
+appId: pk.masiabhi.app
+env:
+  PHONE: '3001234567'
+---
+- runFlow: ../shared/signin.yaml
+- extendedWaitUntil:
+    visible: 'DHA Phase 5, Lahore'
+    timeout: 20000
+- takeScreenshot: e-c-home
+- tapOn: Profile
+- assertVisible:
+    id: customer-profile
+- assertVisible: Ayesha Khan
+- takeScreenshot: e-c-profile
+- tapOn:
+    id: profile-addresses
+- assertVisible: Ghar
+- takeScreenshot: e-c-addresses
+- back
+- tapOn:
+    id: open-settings
+- takeScreenshot: e-c-settings
+- tapOn:
+    id: settings-language
+- tapOn:
+    id: language-en
+- tapOn:
+    id: language-continue
+- assertVisible: Settings
+- takeScreenshot: e-c-settings-en

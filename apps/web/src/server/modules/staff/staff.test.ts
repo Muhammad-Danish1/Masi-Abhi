@@ -120,10 +120,35 @@ describe('invites', () => {
       'Usman: role Support agent → Safety officer',
     ]);
     expect(logs.items[0]?.actor).toEqual({ id: admin.id, name: 'Sadia Admin' });
+    // No X-Forwarded-For in this client → no IP recorded.
+    expect(logs.items[0]?.ip).toBeNull();
 
     const list = await api.call(staff.listStaff, { input: { q: 'usman' } });
     expect(list.items).toHaveLength(1);
     expect(list.total).toBe(1);
+  });
+});
+
+describe('audit IP', () => {
+  it('records the caller IP from X-Forwarded-For and shows it masked', async () => {
+    const agent = await h.factories.staff('finance', { fullName: 'Iqra' });
+    const res = await h.http(`/api/v1/admin/staff/${agent.id}`, {
+      method: 'PATCH',
+      headers: {
+        authorization: `Bearer ${admin.id}:aal2`,
+        'content-type': 'application/json',
+        'x-forwarded-for': '39.45.112.8, 10.0.0.1',
+      },
+      body: JSON.stringify({ staffRole: 'safety' }),
+    });
+    expect(res.status).toBe(200);
+    const [row] = await h.ctx.db
+      .select({ ip: schema.auditLogs.ip })
+      .from(schema.auditLogs)
+      .where(eq(schema.auditLogs.entityId, agent.id));
+    expect(row?.ip).toBe('39.45.112.8');
+    const logs = await h.as(admin.id).call(staff.listAuditLogs, { input: { entityId: agent.id } });
+    expect(logs.items[0]?.ip).toBe('39.45.•.•');
   });
 });
 
@@ -198,6 +223,14 @@ describe('notes', () => {
 });
 
 describe('settings', () => {
+  it('lets pricing managers read fees without all settings', async () => {
+    const finance = await h.factories.staff('finance');
+    const pricing = await h.as(finance.id).call(staff.getPricing);
+    expect(pricing.fairRatePerHourPaisa).toBe(19_200);
+    const settings = await rejection(h.as(finance.id).call(staff.getSettings));
+    expect(settings.reason).toBe('auth.missing_permission');
+  });
+
   it('patches sections, validates, keeps pricing separate and audits', async () => {
     const api = h.as(admin.id);
     const updated = await api.call(staff.updateSettings, {
@@ -226,5 +259,13 @@ describe('settings', () => {
     const logs = await api.call(staff.listAuditLogs, { input: { entityType: 'settings' } });
     expect(logs.items.map((l) => l.action)).toEqual(['pricing.updated', 'settings.updated']);
     await api.call(staff.updateSettings, { input: { app: { maintenance: false } } });
+  });
+});
+
+describe('integrations', () => {
+  it('lists every vendor integration and whether it is live', async () => {
+    const result = await h.as(admin.id).call(staff.listIntegrations);
+    expect(result.items.map((i) => i.key)).toEqual([...staff.INTEGRATIONS]);
+    expect(result.items.every((i) => i.mode === 'fake')).toBe(true);
   });
 });

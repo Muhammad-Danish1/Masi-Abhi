@@ -1,5 +1,7 @@
 import { Hono } from 'hono';
 import type { AppContext } from '../context';
+import { registerDevRoutes } from '../dev/routes';
+import { clientIp, runInRequestScope } from '../platform/request-scope';
 import { AppError } from './errors';
 import { registerRoutes } from './routes';
 import type { AppEnv } from './types';
@@ -12,7 +14,8 @@ export function createApp(ctx: AppContext): Hono<AppEnv> {
     c.set('ctx', ctx);
     c.set('principal', null);
     c.set('requestId', c.req.header('x-request-id') ?? crypto.randomUUID());
-    await next();
+    const ip = clientIp(c.req.header('x-forwarded-for'), c.req.header('x-real-ip'));
+    await runInRequestScope({ requestId: c.var.requestId, ip }, next);
     c.header('x-request-id', c.var.requestId);
     c.header('cache-control', 'no-store');
   });
@@ -37,5 +40,7 @@ export function createApp(ctx: AppContext): Hono<AppEnv> {
   );
 
   registerRoutes(app);
+  const local = ctx.config.environment === 'local' || ctx.config.environment === 'test';
+  if (ctx.dev && local) registerDevRoutes(app);
   return app;
 }

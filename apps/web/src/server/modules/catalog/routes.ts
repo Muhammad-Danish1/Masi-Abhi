@@ -22,7 +22,12 @@ export function registerCatalogRoutes(app: Hono<AppEnv>): void {
     svc.updatePackage(ctx, principal, params.packageId, input),
   );
 
+  route(app, catalog.publishCatalog, ({ ctx, principal, input }) =>
+    svc.publishCatalog(ctx, principal, input),
+  );
+
   route(app, catalog.listAreas, ({ ctx }) => svc.listAreas(ctx));
+  route(app, catalog.listCities, ({ ctx }) => svc.listCities(ctx));
   route(app, catalog.createArea, ({ ctx, principal, input }) =>
     svc.createArea(ctx, principal, input),
   );

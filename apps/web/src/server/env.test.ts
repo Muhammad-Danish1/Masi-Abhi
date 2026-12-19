@@ -22,6 +22,13 @@ describe('server env', () => {
     expect(env.DATABASE_POOLED).toBe(true);
   });
 
+  it('does not default a production build to local auth when APP_ENV is absent or blank', () => {
+    for (const APP_ENV of [undefined, '']) {
+      expect(() => loadEnv({ NODE_ENV: 'production', APP_ENV })).toThrow(/DATA_ENCRYPTION_KEYS/);
+    }
+    expect(loadEnv({ NODE_ENV: 'production', APP_ENV: 'local' }).APP_ENV).toBe('local');
+  });
+
   it('parses versioned encryption keys', () => {
     expect(Object.keys(parseEncryptionKeys(`1:${key}, 2:${key}`))).toEqual(['1', '2']);
     expect(() => parseEncryptionKeys('1:short')).toThrow();

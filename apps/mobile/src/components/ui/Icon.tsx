@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react-native';
+import { Platform } from 'react-native';
 import { colors, size as sizes, type ColorToken } from '@/theme';
 
 type IconSize = keyof typeof sizes.icon;
@@ -18,8 +19,9 @@ export function Icon({ icon: Glyph, size = 'default', color = 'ink', bold }: Ico
       size={sizes.icon[size]}
       color={colors[color]}
       strokeWidth={bold ? 2.4 : 2}
-      accessible={false}
-      importantForAccessibility="no"
+      {...(Platform.OS === 'web'
+        ? {}
+        : { accessible: false, importantForAccessibility: 'no' as const })}
     />
   );
 }

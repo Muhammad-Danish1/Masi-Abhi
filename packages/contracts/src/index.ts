@@ -13,3 +13,4 @@ export * as communication from './communication';
 export * as support from './support';
 export * as content from './content';
 export * as reports from './reports';
+export * as dev from './dev';

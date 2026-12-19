@@ -10,7 +10,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: 'Masi Abhi',
   slug: 'masi-abhi',
   scheme: 'masiabhi',
-  version: '0.1.0',
+  version: '1.0.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   backgroundColor: colors.bg,

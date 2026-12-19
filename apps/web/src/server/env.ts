@@ -23,6 +23,8 @@ const envSchema = z
     /** Bearer token Supabase Cron sends to `/api/jobs/*`. */
     CRON_SECRET: z.string().min(16).optional(),
     ADMIN_ORIGIN: z.url().default('http://localhost:3000'),
+    /** Local only: origin signed dev-storage URLs use (e.g. http://10.0.2.2:3000 for the emulator). */
+    DEV_PUBLIC_ORIGIN: z.url().optional(),
   })
   .superRefine((env, ctx) => {
     if (env.APP_ENV !== 'staging' && env.APP_ENV !== 'production') return;
@@ -39,6 +41,8 @@ export function loadEnv(source: Record<string, string | undefined> = process.env
   const present = Object.fromEntries(
     Object.entries(source).filter(([, v]) => v !== undefined && v !== ''),
   );
+  // A production build must never silently enable local sign-in or development keys.
+  if (source.NODE_ENV === 'production' && !present.APP_ENV) present.APP_ENV = 'production';
   const parsed = envSchema.safeParse(present);
   if (!parsed.success) {
     const problems = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');

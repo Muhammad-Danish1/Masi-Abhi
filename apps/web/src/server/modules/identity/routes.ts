@@ -3,6 +3,7 @@ import type { Hono } from 'hono';
 import { route } from '../../http/route';
 import type { AppEnv } from '../../http/types';
 import { createUploadTicket } from '../../platform/uploads';
+import * as account from './account.service';
 import * as customer from './customer.service';
 import * as svc from './identity.service';
 import { loadMe } from './me.service';
@@ -23,6 +24,11 @@ export function registerIdentityRoutes(app: Hono<AppEnv>): void {
   route(app, identity.removeDevice, ({ ctx, principal, params }) =>
     svc.removeDevice(ctx, principal, params.deviceId),
   );
+
+  route(app, identity.getDeletionCheck, ({ ctx, principal }) =>
+    account.deletionCheck(ctx, principal),
+  );
+  route(app, identity.deleteAccount, ({ ctx, principal }) => account.deleteAccount(ctx, principal));
 
   route(app, identity.listEmergencyContacts, ({ ctx, principal }) =>
     svc.listEmergencyContacts(ctx, principal),

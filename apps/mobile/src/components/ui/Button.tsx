@@ -1,5 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import type { LucideIcon } from 'lucide-react-native';
+import { useRef } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -40,6 +41,7 @@ export type ButtonVariant = keyof typeof variants;
 export type ButtonSize = keyof typeof shapes;
 
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
+  testID?: string;
   label: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -63,10 +65,13 @@ export function Button({
   style,
   ...rest
 }: ButtonProps) {
+  const lastPress = useRef(0);
   const v = variants[variant];
   const shape = shapes[size];
   const inactive = disabled || loading;
-  const fg: ColorToken = inactive ? 'disabledInk' : v.fg;
+  // A loading button keeps its colour (it is busy, not unavailable).
+  const greyed = Boolean(disabled) && !loading;
+  const fg: ColorToken = greyed ? 'disabledInk' : v.fg;
 
   return (
     <Pressable
@@ -75,6 +80,10 @@ export function Button({
       accessibilityState={{ disabled: inactive, busy: loading }}
       disabled={inactive}
       onPress={(event) => {
+        // Ignore a second tap within 600 ms (double submit).
+        const now = Date.now();
+        if (now - lastPress.current < 600) return;
+        lastPress.current = now;
         void Haptics.selectionAsync();
         onPress?.(event);
       }}
@@ -84,8 +93,9 @@ export function Button({
           height: shape.height,
           paddingHorizontal: shape.paddingHorizontal,
           borderRadius: shape.borderRadius,
-          backgroundColor: inactive ? colors.disabledBg : v.bg ? colors[v.bg] : 'transparent',
-          borderColor: inactive ? colors.disabledBg : v.border ? colors[v.border] : 'transparent',
+          backgroundColor: greyed ? colors.disabledBg : v.bg ? colors[v.bg] : 'transparent',
+          borderColor: greyed ? colors.disabledBg : v.border ? colors[v.border] : 'transparent',
+          opacity: loading ? 0.85 : 1,
         },
         fullWidth && styles.fullWidth,
         pressed && styles.pressed,

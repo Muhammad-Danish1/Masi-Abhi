@@ -21,6 +21,8 @@ export const appConfig = z.object({
   maintenance: z.boolean(),
   helplines: z.object({ customer: z.string(), worker: z.string(), safety: z.string() }),
   supportHours: z.string(),
+  /** Fair salary inputs, so c-services/c-service-detail can show monthly salaries. */
+  pricing: z.object({ fairRatePerHourPaisa: s.paisa, salaryRoundingPaisa: s.paisa }),
   cities: z.array(z.object({ code: z.string(), name: z.string(), live: z.boolean() })),
   areas: z.array(
     z.object({
@@ -28,6 +30,8 @@ export const appConfig = z.object({
       name: z.string(),
       status: z.enum(['live', 'coming_soon', 'paused']),
       instantEnabled: z.boolean(),
+      /** Centre of the area, for placing the map pin when picked from search. */
+      center: z.object({ lat: z.number(), lng: z.number() }).nullable(),
     }),
   ),
 });
@@ -159,6 +163,43 @@ export const removeDevice = endpoint({
   params: z.object({ deviceId: s.id }),
   output: s.ok,
   summary: 'Forgets a device on logout.',
+});
+
+// ─── Account deletion ────────────────────────────────────────────────────────
+
+export const DELETION_BLOCKERS = [
+  'wallet_balance',
+  'salary_due',
+  'active_placement',
+  'open_booking',
+  'open_job',
+  'worker_dues',
+  'worker_advance',
+] as const;
+
+export const deletionBlocker = z.object({
+  kind: z.enum(DELETION_BLOCKERS),
+  /** Money to settle first, when the blocker is an amount. */
+  amountPaisa: z.int().nullable(),
+  /** Who it concerns (e.g. the masi whose salary is due). */
+  name: z.string().nullable(),
+});
+
+export const getDeletionCheck = endpoint({
+  method: 'GET',
+  path: '/v1/me/deletion',
+  audience: 'authenticated',
+  output: z.object({ canDelete: z.boolean(), blockers: z.array(deletionBlocker) }),
+  summary: 'What must be settled before the account can be deleted (c-modal-delete).',
+});
+
+export const deleteAccount = endpoint({
+  method: 'DELETE',
+  path: '/v1/me',
+  audience: 'authenticated',
+  input: z.object({ confirm: z.literal('DELETE') }),
+  output: s.ok,
+  summary: 'Deletes the account for good once nothing is owed either way (c-modal-delete).',
 });
 
 // ─── Emergency contacts ──────────────────────────────────────────────────────
